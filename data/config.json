@@ -1,0 +1,23 @@
+{
+  "seed": { "value": 4102042, "min": 1, "max": 9999999, "step": 1 },
+  "volume": { "value": 0.35, "min": 0, "max": 1, "step": 0.05 },
+  "timing": {
+    "wiper_seconds": { "value": 120, "min": 60, "max": 240, "step": 10 },
+    "watchdog_starts_at_remaining": { "value": 95, "min": 30, "max": 180, "step": 5 },
+    "watchdog_respawn_seconds": { "value": 12, "min": 5, "max": 30, "step": 1 },
+    "throttle_bonus_seconds": { "value": 30, "min": 10, "max": 60, "step": 5 },
+    "fake_session_at_remaining": { "value": 65, "min": 20, "max": 120, "step": 5 },
+    "temp_purge_at_remaining": { "value": 30, "min": 10, "max": 60, "step": 5 },
+    "stall_hint_seconds": { "value": 180, "min": 60, "max": 300, "step": 30 },
+    "user_inactivity_seconds": { "value": 30, "min": 10, "max": 90, "step": 5 },
+    "hint_tier_seconds": { "value": 90, "min": 30, "max": 180, "step": 15 },
+    "failed_attempts_to_trigger": { "value": 3, "min": 1, "max": 8, "step": 1 },
+    "failed_attempts_per_tier": { "value": 2, "min": 1, "max": 5, "step": 1 },
+    "loop_trigger_count": { "value": 6, "min": 3, "max": 12, "step": 1 }
+  },
+  "audio": {
+    "local_vault_phrase_hz": { "value": 1450, "min": 500, "max": 3000, "step": 25 },
+    "remote_vault_phrase_hz": { "value": 2150, "min": 500, "max": 3000, "step": 25 },
+    "filter_tolerance_hz": { "value": 70, "min": 25, "max": 150, "step": 5 }
+  }
+}

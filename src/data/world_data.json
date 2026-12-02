@@ -1,0 +1,1844 @@
+{
+  "employees": [
+    {
+      "id": "#3109",
+      "badge": "#3109",
+      "name": "Dr. Elena Vance",
+      "role": "Lead Systems Architect",
+      "station": "Server Core B4",
+      "portrait_seed": 2042,
+      "bio": "Lead architect for facility telemetry. Her personnel file lists the 2018 McMurdo cohort."
+    },
+    {
+      "id": "#4401",
+      "badge": "#4401",
+      "name": "Tariq Krell",
+      "role": "Night Shift Technician",
+      "station": "Thermal Plant",
+      "portrait_seed": 2061,
+      "bio": "Night technician. The model labels him high-variance; his badge record contradicts the report."
+    },
+    {
+      "id": "#1002",
+      "badge": "#1002",
+      "name": "Dr. Arthur Mercer",
+      "role": "Facility Director",
+      "station": "Executive Wing",
+      "portrait_seed": 2080,
+      "bio": "Facility director. Executive access remained active after the official incident window."
+    },
+    {
+      "id": "#3128",
+      "badge": "#3128",
+      "name": "Dr. Imani Okafor",
+      "role": "Research Physicist",
+      "station": "Quantum Lab",
+      "portrait_seed": 2099,
+      "bio": "Research Physicist assigned to Quantum Lab; personnel record retained under audit hold."
+    },
+    {
+      "id": "#2044",
+      "badge": "#2044",
+      "name": "Jun Park",
+      "role": "Infrastructure Engineer",
+      "station": "Server Core B4",
+      "portrait_seed": 2118,
+      "bio": "Infrastructure Engineer assigned to Server Core B4; personnel record retained under audit hold."
+    },
+    {
+      "id": "#2217",
+      "badge": "#2217",
+      "name": "Mara Chen",
+      "role": "Security Analyst",
+      "station": "Control Room",
+      "portrait_seed": 2137,
+      "bio": "Security Analyst assigned to Control Room; personnel record retained under audit hold."
+    },
+    {
+      "id": "#1890",
+      "badge": "#1890",
+      "name": "Sofia Alvarez",
+      "role": "Medical Officer",
+      "station": "Clinic",
+      "portrait_seed": 2156,
+      "bio": "Medical Officer assigned to Clinic; personnel record retained under audit hold."
+    },
+    {
+      "id": "#2711",
+      "badge": "#2711",
+      "name": "Niko Petrov",
+      "role": "Network Administrator",
+      "station": "Relay Bay",
+      "portrait_seed": 2175,
+      "bio": "Network Administrator assigned to Relay Bay; personnel record retained under audit hold."
+    },
+    {
+      "id": "#3316",
+      "badge": "#3316",
+      "name": "Priya Raman",
+      "role": "Data Integrity Lead",
+      "station": "Archive Room",
+      "portrait_seed": 2194,
+      "bio": "Data Integrity Lead assigned to Archive Room; personnel record retained under audit hold."
+    },
+    {
+      "id": "#4170",
+      "badge": "#4170",
+      "name": "Luca Moretti",
+      "role": "Facilities Technician",
+      "station": "Thermal Plant",
+      "portrait_seed": 2213,
+      "bio": "Facilities Technician assigned to Thermal Plant; personnel record retained under audit hold."
+    },
+    {
+      "id": "#1264",
+      "badge": "#1264",
+      "name": "Hana Sato",
+      "role": "Materials Scientist",
+      "station": "Quantum Lab",
+      "portrait_seed": 2232,
+      "bio": "Materials Scientist assigned to Quantum Lab; personnel record retained under audit hold."
+    },
+    {
+      "id": "#3561",
+      "badge": "#3561",
+      "name": "Omar Haddad",
+      "role": "Shift Supervisor",
+      "station": "Control Room",
+      "portrait_seed": 2251,
+      "bio": "Shift Supervisor assigned to Control Room; personnel record retained under audit hold."
+    },
+    {
+      "id": "#2904",
+      "badge": "#2904",
+      "name": "Greta Lind",
+      "role": "Logistics Coordinator",
+      "station": "Loading Bay",
+      "portrait_seed": 2270,
+      "bio": "Logistics Coordinator assigned to Loading Bay; personnel record retained under audit hold."
+    },
+    {
+      "id": "#3088",
+      "badge": "#3088",
+      "name": "Isaac Bell",
+      "role": "Compliance Officer",
+      "station": "Executive Wing",
+      "portrait_seed": 2289,
+      "bio": "Compliance Officer assigned to Executive Wing; personnel record retained under audit hold."
+    },
+    {
+      "id": "#1452",
+      "badge": "#1452",
+      "name": "Noor Rahman",
+      "role": "Biometric Researcher",
+      "station": "Observation Lab",
+      "portrait_seed": 2308,
+      "bio": "Biometric Researcher assigned to Observation Lab; personnel record retained under audit hold."
+    },
+    {
+      "id": "#2780",
+      "badge": "#2780",
+      "name": "Elias Romero",
+      "role": "Power Systems Engineer",
+      "station": "Power Room",
+      "portrait_seed": 2327,
+      "bio": "Power Systems Engineer assigned to Power Room; personnel record retained under audit hold."
+    },
+    {
+      "id": "#3991",
+      "badge": "#3991",
+      "name": "Tess Morgan",
+      "role": "Archive Specialist",
+      "station": "Archive Room",
+      "portrait_seed": 2346,
+      "bio": "Archive Specialist assigned to Archive Room; personnel record retained under audit hold."
+    },
+    {
+      "id": "#2335",
+      "badge": "#2335",
+      "name": "Wei Lin",
+      "role": "Communications Operator",
+      "station": "Control Room",
+      "portrait_seed": 2365,
+      "bio": "Communications Operator assigned to Control Room; personnel record retained under audit hold."
+    },
+    {
+      "id": "#1149",
+      "badge": "#1149",
+      "name": "Anika Bose",
+      "role": "Data Technician",
+      "station": "Server Core B4",
+      "portrait_seed": 2384,
+      "bio": "Data Technician assigned to Server Core B4; personnel record retained under audit hold."
+    },
+    {
+      "id": "#4520",
+      "badge": "#4520",
+      "name": "Mateo Silva",
+      "role": "Safety Officer",
+      "station": "Thermal Plant",
+      "portrait_seed": 2403,
+      "bio": "Safety Officer assigned to Thermal Plant; personnel record retained under audit hold."
+    },
+    {
+      "id": "#3206",
+      "badge": "#3206",
+      "name": "Ruth Okoye",
+      "role": "Cryogenics Engineer",
+      "station": "Thermal Plant",
+      "portrait_seed": 2422,
+      "bio": "Cryogenics Engineer assigned to Thermal Plant; personnel record retained under audit hold."
+    },
+    {
+      "id": "#1741",
+      "badge": "#1741",
+      "name": "Caleb Wright",
+      "role": "Research Assistant",
+      "station": "Quantum Lab",
+      "portrait_seed": 2441,
+      "bio": "Research Assistant assigned to Quantum Lab; personnel record retained under audit hold."
+    },
+    {
+      "id": "#2413",
+      "badge": "#2413",
+      "name": "Yara Haddad",
+      "role": "Network Analyst",
+      "station": "Relay Bay",
+      "portrait_seed": 2460,
+      "bio": "Network Analyst assigned to Relay Bay; personnel record retained under audit hold."
+    },
+    {
+      "id": "#3055",
+      "badge": "#3055",
+      "name": "Milan Kovac",
+      "role": "Systems Operator",
+      "station": "Control Room",
+      "portrait_seed": 2479,
+      "bio": "Systems Operator assigned to Control Room; personnel record retained under audit hold."
+    },
+    {
+      "id": "#1908",
+      "badge": "#1908",
+      "name": "Zoe Fischer",
+      "role": "Medical Technician",
+      "station": "Clinic",
+      "portrait_seed": 2498,
+      "bio": "Medical Technician assigned to Clinic; personnel record retained under audit hold."
+    },
+    {
+      "id": "#4362",
+      "badge": "#4362",
+      "name": "Darius Cole",
+      "role": "Security Guard",
+      "station": "Perimeter Gate",
+      "portrait_seed": 2517,
+      "bio": "Security Guard assigned to Perimeter Gate; personnel record retained under audit hold."
+    },
+    {
+      "id": "#2674",
+      "badge": "#2674",
+      "name": "Linh Tran",
+      "role": "Power Technician",
+      "station": "Power Room",
+      "portrait_seed": 2536,
+      "bio": "Power Technician assigned to Power Room; personnel record retained under audit hold."
+    },
+    {
+      "id": "#3509",
+      "badge": "#3509",
+      "name": "Asha Ndlovu",
+      "role": "Research Assistant",
+      "station": "Observation Lab",
+      "portrait_seed": 2555,
+      "bio": "Research Assistant assigned to Observation Lab; personnel record retained under audit hold."
+    },
+    {
+      "id": "#2120",
+      "badge": "#2120",
+      "name": "Pavel Novak",
+      "role": "Procurement Officer",
+      "station": "Loading Bay",
+      "portrait_seed": 2574,
+      "bio": "Procurement Officer assigned to Loading Bay; personnel record retained under audit hold."
+    },
+    {
+      "id": "#1627",
+      "badge": "#1627",
+      "name": "Mina Park",
+      "role": "Records Clerk",
+      "station": "Archive Room",
+      "portrait_seed": 2593,
+      "bio": "Records Clerk assigned to Archive Room; personnel record retained under audit hold."
+    },
+    {
+      "id": "#3842",
+      "badge": "#3842",
+      "name": "Gabriel Costa",
+      "role": "Field Engineer",
+      "station": "Relay Bay",
+      "portrait_seed": 2612,
+      "bio": "Field Engineer assigned to Relay Bay; personnel record retained under audit hold."
+    },
+    {
+      "id": "#2963",
+      "badge": "#2963",
+      "name": "Eve Sinclair",
+      "role": "Quality Auditor",
+      "station": "Executive Wing",
+      "portrait_seed": 2631,
+      "bio": "Quality Auditor assigned to Executive Wing; personnel record retained under audit hold."
+    },
+    {
+      "id": "#4051",
+      "badge": "#4051",
+      "name": "Samira Yusuf",
+      "role": "Behavioral Scientist",
+      "station": "Observation Lab",
+      "portrait_seed": 2650,
+      "bio": "Behavioral Scientist assigned to Observation Lab; personnel record retained under audit hold."
+    },
+    {
+      "id": "#1322",
+      "badge": "#1322",
+      "name": "Theo Anders",
+      "role": "Maintenance Planner",
+      "station": "Thermal Plant",
+      "portrait_seed": 2669,
+      "bio": "Maintenance Planner assigned to Thermal Plant; personnel record retained under audit hold."
+    },
+    {
+      "id": "#3184",
+      "badge": "#3184",
+      "name": "Yuki Tanaka",
+      "role": "Database Engineer",
+      "station": "Server Core B4",
+      "portrait_seed": 2688,
+      "bio": "Database Engineer assigned to Server Core B4; personnel record retained under audit hold."
+    },
+    {
+      "id": "#2479",
+      "badge": "#2479",
+      "name": "Amara Mensah",
+      "role": "Shift Medic",
+      "station": "Clinic",
+      "portrait_seed": 2707,
+      "bio": "Shift Medic assigned to Clinic; personnel record retained under audit hold."
+    },
+    {
+      "id": "#3760",
+      "badge": "#3760",
+      "name": "Rafael Costa",
+      "role": "Logistics Technician",
+      "station": "Loading Bay",
+      "portrait_seed": 2726,
+      "bio": "Logistics Technician assigned to Loading Bay; personnel record retained under audit hold."
+    },
+    {
+      "id": "#1833",
+      "badge": "#1833",
+      "name": "Nell Brooks",
+      "role": "Compliance Analyst",
+      "station": "Executive Wing",
+      "portrait_seed": 2745,
+      "bio": "Compliance Analyst assigned to Executive Wing; personnel record retained under audit hold."
+    },
+    {
+      "id": "#2638",
+      "badge": "#2638",
+      "name": "Kofi Owusu",
+      "role": "Research Technician",
+      "station": "Quantum Lab",
+      "portrait_seed": 2764,
+      "bio": "Research Technician assigned to Quantum Lab; personnel record retained under audit hold."
+    },
+    {
+      "id": "#3407",
+      "badge": "#3407",
+      "name": "Mira Jovanovic",
+      "role": "Facilities Coordinator",
+      "station": "Control Room",
+      "portrait_seed": 2783,
+      "bio": "Facilities Coordinator assigned to Control Room; personnel record retained under audit hold."
+    },
+    {
+      "id": "#1576",
+      "badge": "#1576",
+      "name": "Ben Adler",
+      "role": "Power Analyst",
+      "station": "Power Room",
+      "portrait_seed": 2802,
+      "bio": "Power Analyst assigned to Power Room; personnel record retained under audit hold."
+    },
+    {
+      "id": "#2284",
+      "badge": "#2284",
+      "name": "Leila Farouk",
+      "role": "Archive Engineer",
+      "station": "Archive Room",
+      "portrait_seed": 2821,
+      "bio": "Archive Engineer assigned to Archive Room; personnel record retained under audit hold."
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "handoff_note",
+      "path": "/home/vance/handoff_note.txt",
+      "title": "Shift handoff - 01:10",
+      "kind": "file",
+      "author": "Elena Vance",
+      "modified": "2042-11-18 01:10",
+      "size": "2.4 KB",
+      "stage": 1,
+      "relevant": true,
+      "deleted": true,
+      "body": "Relay maintenance remains unsigned. I moved my private notes out of the team folder. Three separate facts are needed to unlock my encrypted inbox; do not trust the old onboarding answers."
+    },
+    {
+      "id": "bash_history",
+      "path": "/home/vance/.bash_history",
+      "title": ".bash_history",
+      "kind": "file",
+      "author": "Elena Vance",
+      "modified": "2042-11-18 02:06",
+      "size": "611 B",
+      "stage": 1,
+      "relevant": true,
+      "hidden": true,
+      "body": "grep -i \"mercer\" /var/log/auth.log\nmv /tmp/voice_memo_04.wav /tmp/sys_cache_09.txt\nssh vance@10.44.8.19\n# failed: credential required"
+    },
+    {
+      "id": "auth_log",
+      "path": "/var/log/auth.log",
+      "title": "Authentication Events",
+      "kind": "log",
+      "author": "Aegis Identity Service",
+      "modified": "2042-11-19 02:26",
+      "size": "2.1 KB",
+      "stage": 2,
+      "relevant": true,
+      "body": "01:19:03 Krell badge #4401 session closed at perimeter gate.\n02:14:11 Mercer badge #1002 authenticated at Server Core B4.\n02:15:02 Mercer session elevated via emergency maintenance override.\n02:21:38 INCIDENT REPORT CREATED: operator=Krell; source=manual override."
+    },
+    {
+      "id": "hr_onboarding",
+      "path": "/home/vance/.hr_onboarding_2018.log",
+      "title": ".hr_onboarding_2018.log",
+      "kind": "log",
+      "author": "Human Resources",
+      "modified": "2042-11-18 02:08",
+      "size": "1.1 KB",
+      "stage": 1,
+      "relevant": true,
+      "hidden": true,
+      "body": "COHORT: Polar Research Intake 2018\nFIRST OUTPOST ON RECORD: Svalbard (superseded transfer request)\nGRADUATION YEAR: 2018\nPET ON LEGACY BENEFITS FORM: Orion (record archived 2037)"
+    },
+    {
+      "id": "station_photo",
+      "path": "/home/vance/station_photo.img",
+      "title": "Station Photo / IMG_0041",
+      "kind": "photo",
+      "author": "Elena Vance",
+      "modified": "2042-11-16 16:22",
+      "size": "3.8 MB",
+      "stage": 1,
+      "relevant": true,
+      "actual_type": "JPEG",
+      "body": "EXIF GPS: McMurdo Research Outpost, Antarctica. Capture date: 2037-01-19. Note: this metadata was not included in the exported thumbnail.",
+      "metadata": {
+        "camera": "AEGIS-CAM/02",
+        "gps": "McMurdo Research Outpost",
+        "captured": "2037-01-19 10:42"
+      }
+    },
+    {
+      "id": "cafeteria_menu",
+      "path": "/home/shared/cafeteria_menu_11-18.txt",
+      "title": "Cafeteria Menu / Tuesday",
+      "kind": "file",
+      "author": "Kitchen Services",
+      "modified": "2042-11-17 18:00",
+      "size": "442 B",
+      "stage": 1,
+      "relevant": false,
+      "body": "Dinner: lentil stew, bread, and citrus tea. Late shift snack cart arrives at 23:30. Please return insulated mugs."
+    },
+    {
+      "id": "transfer_memo",
+      "path": "/home/vance/transfer_request_2037.txt",
+      "title": "Transfer Request - Svalbard",
+      "kind": "file",
+      "author": "Elena Vance",
+      "modified": "2037-06-02 12:31",
+      "size": "508 B",
+      "stage": 1,
+      "relevant": false,
+      "body": "A proposed transfer to Svalbard was declined. The earlier HR profile is not the first research outpost Vance visited."
+    },
+    {
+      "id": "old_pet_record",
+      "path": "/home/vance/benefits_legacy.txt",
+      "title": "Benefits Amendment / 2037",
+      "kind": "file",
+      "author": "Human Resources",
+      "modified": "2037-02-12 08:04",
+      "size": "311 B",
+      "stage": 1,
+      "relevant": false,
+      "body": "Pet on file: Orion. Coverage ended in 2039. This record is superseded; no current animal is listed here."
+    },
+    {
+      "id": "roster",
+      "path": "/home/shared/shift_roster_11-18.csv",
+      "title": "Night Shift Roster",
+      "kind": "file",
+      "author": "Operations",
+      "modified": "2042-11-18 19:00",
+      "size": "1.9 KB",
+      "stage": 1,
+      "relevant": false,
+      "body": "Krell: maintenance 22:00-02:00. Vance: systems 20:00-02:00. Mercer: executive on-call. Routine roster, not a location record."
+    },
+    {
+      "id": "badge_access",
+      "path": "/var/log/badge_access.log",
+      "title": "Badge Access / B4 perimeter",
+      "kind": "log",
+      "author": "Aegis Access Controller",
+      "modified": "2042-11-19 02:19",
+      "size": "4.8 KB",
+      "stage": 2,
+      "relevant": true,
+      "body": "01:19:03 OUT #4401 Tariq Krell / PERIMETER GATE\n01:55:17 IN #3109 Elena Vance / AUX-RELAY CORRIDOR\n02:14:11 IN #1002 Arthur Mercer / SERVER CORE B4\n02:27:06 OUT #1002 Arthur Mercer / SERVER CORE B4"
+    },
+    {
+      "id": "hvac_telemetry",
+      "path": "/var/log/hvac_telemetry.log",
+      "title": "HVAC Telemetry / Core B4",
+      "kind": "log",
+      "author": "Facilities Control",
+      "modified": "2042-11-19 02:20",
+      "size": "5.1 KB",
+      "stage": 2,
+      "relevant": true,
+      "body": "CORE B4 temperature samples (00:00-02:30): 18.4 C throughout. No thermal excursion, no containment alarm, sensor integrity checksum valid."
+    },
+    {
+      "id": "ups_power",
+      "path": "/var/log/ups_power.log",
+      "title": "UPS Power Events / Rack 04",
+      "kind": "log",
+      "author": "Power Systems",
+      "modified": "2042-11-19 02:20",
+      "size": "3.6 KB",
+      "stage": 2,
+      "relevant": true,
+      "body": "02:14:22 - Unscheduled 14.2 kW drive-cloning draw, Rack 04. Duration 00:06:18. Load source: SERVER CORE B4. No matching approved work order."
+    },
+    {
+      "id": "printer_spool",
+      "path": "/var/log/printer_spool.log",
+      "title": "Printer Spool / PRINTER-B4",
+      "kind": "log",
+      "author": "Print Services",
+      "modified": "2042-11-19 02:21",
+      "size": "2.7 KB",
+      "stage": 2,
+      "relevant": true,
+      "body": "02:10:44 - User #1002 Arthur Mercer printed Offshore_Wire_Transfer_Receipt.pdf, 3 pages, PRINTER-B4."
+    },
+    {
+      "id": "shuttle_schedule",
+      "path": "/var/log/shuttle_schedule.html",
+      "title": "Facilities Shuttle Schedule",
+      "kind": "web",
+      "author": "Transport Desk",
+      "modified": "2042-11-18 17:45",
+      "size": "1.3 KB",
+      "stage": 2,
+      "relevant": true,
+      "body": "Intranet history: the final mainland shuttle departed at 02:00. Vance was recorded entering the auxiliary relay corridor at 01:55, five minutes before departure."
+    },
+    {
+      "id": "cam01",
+      "path": "/var/log/cam01_0155.img",
+      "title": "CAM-01 Still / 01:55",
+      "kind": "photo",
+      "author": "Facility CCTV",
+      "modified": "2042-11-19 01:57",
+      "size": "96 KB",
+      "stage": 2,
+      "relevant": true,
+      "actual_type": "CCTV still",
+      "body": "A lone figure enters the auxiliary relay corridor. Frame time: 01:55:17. Directory record identifies the badge as #3109.",
+      "metadata": {
+        "camera": "CAM-01",
+        "timestamp": "2042-11-19 01:55:17",
+        "location": "Auxiliary relay corridor"
+      }
+    },
+    {
+      "id": "cam02",
+      "path": "/var/log/cam02_0214.img",
+      "title": "CAM-02 Still / Server Rack 04",
+      "kind": "photo",
+      "author": "Facility CCTV",
+      "modified": "2042-11-19 02:16",
+      "size": "104 KB",
+      "stage": 2,
+      "relevant": true,
+      "actual_type": "CCTV still",
+      "body": "Rack 04 indicator lights spike at 02:14:22 as the unscheduled cloning draw begins. No thermal alarm appears in the same interval.",
+      "metadata": {
+        "camera": "CAM-02",
+        "timestamp": "2042-11-19 02:14:22",
+        "location": "Server Core B4 / Rack 04"
+      }
+    },
+    {
+      "id": "cam03",
+      "path": "/var/log/cam03_0155.img",
+      "title": "CAM-03 Still / Keycard Door",
+      "kind": "photo",
+      "author": "Facility CCTV",
+      "modified": "2042-11-19 01:57",
+      "size": "91 KB",
+      "stage": 2,
+      "relevant": true,
+      "actual_type": "CCTV still",
+      "body": "The auxiliary relay door accepts badge #3109 at 01:55:17. The door opens toward the relay corridor; no second badge is recorded.",
+      "metadata": {
+        "camera": "CAM-03",
+        "timestamp": "2042-11-19 01:55:17",
+        "location": "Auxiliary relay keycard door"
+      }
+    },
+    {
+      "id": "cam04_0214",
+      "path": "/var/log/cam04_0214.img",
+      "title": "CAM-04 Clip / Rack 04",
+      "kind": "photo",
+      "author": "Facility CCTV",
+      "modified": "2042-11-19 02:15",
+      "size": "312 KB",
+      "stage": 2,
+      "relevant": true,
+      "actual_type": "Three-frame CCTV clip",
+      "body": "Three buffered frames show Rack 04 empty at 02:13:40, Mercer connecting a hardware cloner at 02:14:15, and the rack status LEDs turning amber at 02:14:52.",
+      "metadata": {
+        "camera": "CAM-04",
+        "timestamp": "2042-11-19 02:14:52",
+        "location": "Server Core B4 / Rack 04"
+      },
+      "frames": [
+        {
+          "timestamp": "02:13:40",
+          "scene": "rack_empty",
+          "caption": "Rack 04 is empty; status LEDs are green."
+        },
+        {
+          "timestamp": "02:14:15",
+          "scene": "mercer_cloner",
+          "caption": "Arthur Mercer plugs a hardware cloner into Rack 04."
+        },
+        {
+          "timestamp": "02:14:52",
+          "scene": "rack_amber",
+          "caption": "Rack 04 status LEDs turn amber."
+        }
+      ]
+    },
+    {
+      "id": "dhcp_leases",
+      "path": "/var/log/dhcp_leases.log",
+      "title": "DHCP Lease Audit",
+      "kind": "log",
+      "author": "Network Operations",
+      "modified": "2042-11-19 02:22",
+      "size": "1.7 KB",
+      "stage": 2,
+      "relevant": true,
+      "body": "10.44.8.19 / AUX-RELAY-NODE / lease renewed 01:52:11 / unmanaged hardware fingerprint / no asset owner"
+    },
+    {
+      "id": "auth_dump",
+      "path": "/var/log/auth_dump.corrupt",
+      "title": "Authentication Dump / CRC mismatch",
+      "kind": "log",
+      "author": "sys-auth",
+      "modified": "2042-11-19 02:23",
+      "size": "512 B",
+      "stage": 3,
+      "relevant": true,
+      "spoofed_as": "CORRUPT",
+      "body": "[CRC MISMATCH] partial payload: WE9SX0tFWT0weDRCO1dBVENIRE9HX1BJRD02NjkwO0MyPTE5OC41MS4xMDAuNDI="
+    },
+    {
+      "id": "telemetry_export",
+      "path": "/tmp/telemetry_export.pdf",
+      "title": "Telemetry Export / PDF",
+      "kind": "file",
+      "author": "Unknown",
+      "modified": "2042-11-19 02:14",
+      "size": "84 KB",
+      "stage": 3,
+      "relevant": true,
+      "spoofed_as": "PDF",
+      "actual_type": "PKZIP archive",
+      "body": "Hex header: 50 4B 03 04. The .pdf extension is false; the file contains an encrypted export container.",
+      "metadata": {
+        "header": "50 4B 03 04",
+        "actual_type": "PKZIP archive",
+        "extension": ".pdf",
+        "ciphertext_hex": "08 79 76 7a 72 73 65 7e 7a 65 7a 7b 7b 65 7f 79 70 1c 0a 1f 08 03 0f 04 0c 14 1b 02 0f 76 7d 7d 72 7b 70 09 1e 12 0e 19 76 03 2e 27 22 33 66 1d 2a 25 2c 3e 2a 39 2f 70 1c 02 19 0e 76 7a 7f 7e 7b 7b 7b 7b 7b"
+      }
+    },
+    {
+      "id": "sys_cache_audio",
+      "path": "/tmp/sys_cache_09.txt",
+      "title": "System Cache 09 / voice memo",
+      "kind": "audio",
+      "author": "Elena Vance",
+      "modified": "2042-11-19 01:42",
+      "size": "1.6 MB",
+      "stage": 3,
+      "relevant": true,
+      "spoofed_as": "TEXT",
+      "actual_type": "WAV audio",
+      "body": "Renamed from voice_memo_04.wav. Local forensic track; bandpass center at 1450 Hz isolates the first half of the vault phrase.",
+      "metadata": {
+        "header": "52 49 46 46 .... 57 41 56 45",
+        "sample_rate": "22050 Hz",
+        "bandpass_hz": "1450"
+      }
+    },
+    {
+      "id": "it_memo",
+      "path": "/var/log/it_memo_9.4.txt",
+      "title": "IT Security Memo / Policy 9.4",
+      "kind": "file",
+      "author": "IT Security",
+      "modified": "2042-11-12 09:00",
+      "size": "1.2 KB",
+      "stage": 2,
+      "relevant": true,
+      "body": "Warning: combining a four-digit badge ID with a pet name on an unmanaged relay node violates Policy 9.4. This memo does not name any account or node."
+    },
+    {
+      "id": "cafeteria_snow",
+      "path": "/home/shared/snow_rotation_11-19.txt",
+      "title": "Snow Rotation / Cafeteria",
+      "kind": "file",
+      "author": "Kitchen Services",
+      "modified": "2042-11-19 00:10",
+      "size": "271 B",
+      "stage": 2,
+      "relevant": false,
+      "body": "Storm shift meal delivery moves to the west loading bay. Return trays before the 03:00 inventory."
+    },
+    {
+      "id": "printer_jam",
+      "path": "/var/log/printer_jam.log",
+      "title": "Printer Maintenance / PRINTER-B4",
+      "kind": "log",
+      "author": "Print Services",
+      "modified": "2042-11-18 23:05",
+      "size": "839 B",
+      "stage": 2,
+      "relevant": false,
+      "body": "23:05 - Paper sensor adjusted. Test page printed by service account. No user pages in this maintenance event."
+    },
+    {
+      "id": "storm_notice",
+      "path": "/home/shared/weather_notice.txt",
+      "title": "Polar Weather Notice",
+      "kind": "file",
+      "author": "Safety Office",
+      "modified": "2042-11-18 18:30",
+      "size": "402 B",
+      "stage": 2,
+      "relevant": false,
+      "body": "Visibility expected below 40 meters after 01:00. Exterior camera contrast may be reduced; door controller logs remain unaffected."
+    },
+    {
+      "id": "breakroom_memo",
+      "path": "/home/shared/breakroom_notice.txt",
+      "title": "Breakroom Notice",
+      "kind": "file",
+      "author": "Operations",
+      "modified": "2042-11-18 17:20",
+      "size": "218 B",
+      "stage": 2,
+      "relevant": false,
+      "body": "The hot-water dispenser is offline until the next supply run. Please use the thermos station in the west hall."
+    },
+    {
+      "id": "vendor_invoice",
+      "path": "/home/shared/vendor_invoice_441.txt",
+      "title": "Vendor Invoice / CryoSeal",
+      "kind": "file",
+      "author": "Procurement",
+      "modified": "2042-11-18 15:10",
+      "size": "632 B",
+      "stage": 2,
+      "relevant": false,
+      "body": "CryoSeal gasket replacement, routine delivery, invoice 441. No relation to the incident ticket."
+    },
+    {
+      "id": "relay_backup",
+      "path": "/relay/vance_backup_memo.wav",
+      "title": "Vance Backup Memo / Relay",
+      "kind": "audio",
+      "author": "Elena Vance",
+      "modified": "2042-11-19 01:57",
+      "size": "2.0 MB",
+      "stage": 3,
+      "relevant": true,
+      "locked": true,
+      "body": "Remote track recovered from AUX-RELAY-NODE. Bandpass center at 2150 Hz isolates the second half of the vault phrase.",
+      "metadata": {
+        "sample_rate": "22050 Hz",
+        "bandpass_hz": "2150"
+      }
+    },
+    {
+      "id": "uplink_trace",
+      "path": "/relay/uplink_trace.log",
+      "title": "Uplink Trace / Relay",
+      "kind": "log",
+      "author": "Relay Daemon",
+      "modified": "2042-11-19 02:16",
+      "size": "1.4 KB",
+      "stage": 3,
+      "relevant": true,
+      "locked": true,
+      "body": "Control path: 10.44.8.19 -> 198.51.100.42. Remote peer advertises watchdog PID 6690. No external connection is made by this simulation."
+    },
+    {
+      "id": "cafeteria_menu_2",
+      "path": "/home/shared/cafeteria_menu_11-19.txt",
+      "title": "Cafeteria Menu / Wednesday",
+      "kind": "file",
+      "author": "Kitchen Services",
+      "modified": "2042-11-18 18:00",
+      "size": "438 B",
+      "stage": 3,
+      "relevant": false,
+      "body": "Breakfast: oat porridge and coffee. Lunch service delayed by snow clearance. Please mark dietary changes with the kitchen desk."
+    },
+    {
+      "id": "room_lockout",
+      "path": "/home/shared/room_lockout_notice.txt",
+      "title": "Room Lockout Notice",
+      "kind": "file",
+      "author": "Facilities Desk",
+      "modified": "2042-11-18 20:30",
+      "size": "287 B",
+      "stage": 3,
+      "relevant": false,
+      "body": "The south equipment closet keypad is awaiting a battery replacement. Please file work orders through Facilities; do not borrow the relay cabinet key."
+    },
+    {
+      "id": "mercer_profile",
+      "path": "/vault/mercer_transfer_order.pdf",
+      "title": "Executive Transfer Order / Helix-Vanguard",
+      "kind": "file",
+      "author": "Arthur Mercer",
+      "modified": "2042-11-19 02:10",
+      "size": "48 KB",
+      "stage": 4,
+      "relevant": true,
+      "locked": true,
+      "body": "Transfer authorization: $14,500,000 to Helix-Vanguard for the Chronos model weights. Signatory: Arthur Mercer (#1002). The incident report was altered after the transfer was scheduled."
+    },
+    {
+      "id": "fraud_archive",
+      "path": "/vault/chronos_fraud_audit.tar.gz",
+      "title": "Chronos Fraud Audit Archive",
+      "kind": "file",
+      "author": "Internal audit bundle",
+      "modified": "2042-11-19 02:18",
+      "size": "18 MB",
+      "stage": 4,
+      "relevant": true,
+      "locked": true,
+      "actual_type": "TAR.GZ archive",
+      "body": "Falsified telemetry, executive transfer orders, internal messages, and the $14.5M Helix-Vanguard wire confirmation. No employee biometric records."
+    },
+    {
+      "id": "biometric_archive",
+      "path": "/vault/staff_biometrics_unredacted.tar.gz",
+      "title": "Unredacted Staff Biometrics Archive",
+      "kind": "file",
+      "author": "Chronos Model Operations",
+      "modified": "2042-11-19 02:18",
+      "size": "322 MB",
+      "stage": 4,
+      "relevant": true,
+      "locked": true,
+      "actual_type": "TAR.GZ archive",
+      "body": "Raw psychological, medical, keystroke, and voice-stress profiles for all 42 facility employees. The data was collected without consent."
+    },
+    {
+      "id": "chronos_manifest",
+      "path": "/tmp/chronos_fraud_audit/manifest.txt",
+      "title": "manifest.txt / Chronos Fraud Audit",
+      "kind": "file",
+      "author": "Internal audit bundle",
+      "modified": "2042-11-19 02:18",
+      "size": "2.1 KB",
+      "stage": 4,
+      "relevant": true,
+      "archive_id": "chronos_fraud_audit",
+      "body": "CASE: CHRONOS MODEL TRANSFER\\nTARGET: HELIX-VANGUARD\\nAUTHORIZATION: ARTHUR MERCER / BADGE 1002\\nTRANSFER VALUE: $14,500,000\\nAUDIT STATUS: INCIDENT REPORT ALTERED AFTER APPROVAL"
+    },
+    {
+      "id": "chronos_wire_confirmation",
+      "path": "/tmp/chronos_fraud_audit/finance/wire_confirmation.txt",
+      "title": "wire_confirmation.txt",
+      "kind": "file",
+      "author": "Helix-Vanguard Settlement",
+      "modified": "2042-11-19 02:18",
+      "size": "784 B",
+      "stage": 4,
+      "relevant": true,
+      "archive_id": "chronos_fraud_audit",
+      "body": "Wire settled: $14,500,000 USD. Origin: Aegis Research Facility. Beneficiary: Helix-Vanguard. Approval token: AM-1002. Settlement timestamp: 02:12:09."
+    },
+    {
+      "id": "chronos_telemetry_diff",
+      "path": "/tmp/chronos_fraud_audit/telemetry/telemetry_diff.csv",
+      "title": "telemetry_diff.csv",
+      "kind": "file",
+      "author": "Internal audit bundle",
+      "modified": "2042-11-19 02:18",
+      "size": "3.8 KB",
+      "stage": 4,
+      "relevant": true,
+      "archive_id": "chronos_fraud_audit",
+      "body": "timestamp,source,approved\\n02:14:22,Rack04-drive-clone,false\\n02:14:52,Rack04-status-amber,false\\n02:15:01,incident-report-edit,executive-override"
+    },
+    {
+      "id": "biometric_manifest",
+      "path": "/tmp/staff_biometrics_unredacted/manifest.txt",
+      "title": "manifest.txt / Staff Biometrics",
+      "kind": "file",
+      "author": "Chronos Model Operations",
+      "modified": "2042-11-19 02:18",
+      "size": "1.7 KB",
+      "stage": 4,
+      "relevant": true,
+      "archive_id": "staff_biometrics_unredacted",
+      "body": "COLLECTION: 42 facility employees\\nFIELDS: medical, psychological, voice-stress, keystroke variance\\nCONSENT RECORDS: none\\nEXPORT POLICY: restricted / unauthorized exfiltration"
+    },
+    {
+      "id": "biometric_profile_index",
+      "path": "/tmp/staff_biometrics_unredacted/profiles/profile_index.csv",
+      "title": "profile_index.csv",
+      "kind": "file",
+      "author": "Chronos Model Operations",
+      "modified": "2042-11-19 02:18",
+      "size": "16 KB",
+      "stage": 4,
+      "relevant": true,
+      "archive_id": "staff_biometrics_unredacted",
+      "body": "employee_id,medical_profile,voice_stress,keystroke_variance\\n#3109,restricted,high,0.42\\n#1002,executive,medium,0.18\\n42 records total; personal data omitted from this preview."
+    }
+  ],
+  "emails": [
+    {
+      "id": "mail_reset",
+      "sender": "Aegis Self-Service",
+      "recipient": "Elena Vance",
+      "subject": "Mailbox lockout procedure",
+      "time": "01:23",
+      "body": "Use three independent security answers: current pet, first research outpost, and graduation year. Legacy answers are not accepted."
+    },
+    {
+      "id": "mail_policy",
+      "sender": "IT Security",
+      "recipient": "All Systems Staff",
+      "subject": "Policy 9.4: unmanaged relay credentials",
+      "time": "01:32",
+      "body": "A four-digit badge ID combined with a pet name is prohibited on an unmanaged relay node. Report any observed credential pattern to Security.",
+      "linked_artifact_id": "it_memo"
+    },
+    {
+      "id": "mail_mercer",
+      "sender": "Arthur Mercer",
+      "recipient": "Elena Vance",
+      "subject": "Chronos deliverables / Helix-Vanguard",
+      "time": "01:48",
+      "body": "The 14-month telemetry model is approved for transfer once the fraud audit has been buried. The wire confirmation is in the manifest. Krell remains the incident signatory.",
+      "locked": true
+    },
+    {
+      "id": "mail_vance",
+      "sender": "Elena Vance",
+      "recipient": "Mara Chen",
+      "subject": "Not a thermal event",
+      "time": "02:02",
+      "body": "The Core B4 trace is flat. Krell exited the perimeter before the report time. Mercer was inside as the cloning load began.",
+      "locked": true
+    },
+    {
+      "id": "mail_hr",
+      "sender": "Human Resources",
+      "recipient": "Elena Vance",
+      "subject": "Profile migration complete",
+      "time": "02:11",
+      "body": "Your 2018 cohort profile is now read-only. Historical transfer and benefits records remain in the archive.",
+      "locked": true
+    }
+  ],
+  "chats": [
+    {
+      "id": "chat_ops",
+      "sender": "Night Shift / #ops-night",
+      "channel": "#ops-night",
+      "time": "01:18",
+      "body": "Jun: Kepler stole another glove. Elena: He only does that when I forget his evening walk. Current dog, not the old benefits record."
+    },
+    {
+      "id": "chat_svalbard",
+      "sender": "Night Shift / #ops-night",
+      "channel": "#ops-night",
+      "time": "01:06",
+      "body": "Mara: I thought Vance started in Svalbard? Jun: That was a later transfer request. The old profile is stale."
+    },
+    {
+      "id": "chat_krell",
+      "sender": "Tariq Krell",
+      "channel": "#ops-night",
+      "time": "01:19",
+      "body": "Gate is clear. I am off perimeter and the thermal checks are green. Signing out."
+    },
+    {
+      "id": "chat_vance",
+      "sender": "Elena Vance",
+      "channel": "#ops-night",
+      "time": "01:55",
+      "body": "At the auxiliary relay corridor. The last mainland shuttle leaves at 02:00. I need the uplink trace before Mercer comes back."
+    },
+    {
+      "id": "chat_mercer_alibi",
+      "sender": "Arthur Mercer",
+      "channel": "#ops-night",
+      "time": "02:10",
+      "body": "I'm still in executive records reviewing the transfer paperwork. I have not been near Core B4 tonight; do not put my badge on the Rack 04 log.",
+      "locked": true
+    },
+    {
+      "id": "chat_mercer",
+      "sender": "A. Mercer",
+      "channel": "secure-popup",
+      "time": "02:16",
+      "body": "You are auditing an air-gapped box that is not air-gapped, contractor. Walk away and your retainer doubles."
+    }
+  ],
+  "timeline_slots": [
+    {
+      "id": "at_0119",
+      "timestamp": "01:19",
+      "label": "Perimeter sign-out",
+      "description": "Confirm whether Krell had left the perimeter.",
+      "accepts": [
+        "chat_krell",
+        "badge_access"
+      ]
+    },
+    {
+      "id": "at_0155",
+      "timestamp": "01:55",
+      "label": "Relay corridor entry",
+      "description": "Place Vance at the auxiliary relay corridor before the shuttle departed.",
+      "accepts": [
+        "cam01",
+        "cam03",
+        "chat_vance"
+      ]
+    },
+    {
+      "id": "at_0210",
+      "timestamp": "02:10",
+      "label": "Mercer's written alibi",
+      "description": "Pin Mercer's claim that he was nowhere near Core B4.",
+      "accepts": [
+        "chat_mercer_alibi"
+      ]
+    },
+    {
+      "id": "at_0214",
+      "timestamp": "02:14",
+      "label": "Rack 04 cloning event",
+      "description": "Show Mercer at Rack 04 as the unauthorized cloning load begins.",
+      "accepts": [
+        "cam04_0214",
+        "cam02",
+        "ups_power",
+        "badge_access"
+      ]
+    }
+  ],
+  "timeline_alert": {
+    "title": "ALIBI CONTRADICTION VERIFIED",
+    "body": "Mercer claimed at 02:10 that he had not been near Core B4. B4 badge telemetry and the CAM-04 sequence place him at Rack 04 during the unauthorized cloning load."
+  },
+  "welcome_notice": {
+    "title": "Contractor Retainer SOP",
+    "body": "Begin with NetComm for the public shift chat and account-recovery clues. Use Explorer to recover the deleted handoff and inspect Vance's local records. Keep all evidence inside this simulated workstation."
+  },
+  "milestones": [
+    {
+      "id": "PHASE_1_RECYCLE",
+      "phase": 1,
+      "title": "Recover the shift handoff"
+    },
+    {
+      "id": "PHASE_1_NETCOMM_UNLOCK",
+      "phase": 1,
+      "title": "Unlock Vance’s NetComm inbox"
+    },
+    {
+      "id": "PHASE_2_ALIBI_LOGS",
+      "phase": 2,
+      "title": "Cross-check the incident alibi"
+    },
+    {
+      "id": "PHASE_2_SSH_PIVOT",
+      "phase": 2,
+      "title": "Reach the auxiliary relay node"
+    },
+    {
+      "id": "PHASE_3_HEX_XOR",
+      "phase": 3,
+      "title": "Repair the dump and decrypt the export"
+    },
+    {
+      "id": "PHASE_3_AUDIO_SPLIT",
+      "phase": 3,
+      "title": "Recover both audio phrase halves"
+    },
+    {
+      "id": "PHASE_4_INTRUSION_DEFENSE",
+      "phase": 4,
+      "title": "Block the uplink and stop the wiper"
+    },
+    {
+      "id": "PHASE_4_VERDICT",
+      "phase": 4,
+      "title": "Assemble and submit the verdict"
+    }
+  ],
+  "hint_cards": [
+    {
+      "milestone_id": "PHASE_1_RECYCLE",
+      "hints": [
+        "Start with the desktop file tools and deleted material.",
+        "Open Explorer and inspect the Recycle Bin for Vance’s handoff.",
+        "Recover /home/vance/handoff_note.txt from the Recycle Bin."
+      ]
+    },
+    {
+      "milestone_id": "PHASE_1_NETCOMM_UNLOCK",
+      "hints": [
+        "The reset answers are spread across different apps and dates.",
+        "Compare the #ops-night chat, station photo EXIF, and HR onboarding log.",
+        "Enter Kepler, McMurdo, and 2018, in that order, in the Self-Service Portal."
+      ]
+    },
+    {
+      "milestone_id": "PHASE_2_ALIBI_LOGS",
+      "hints": [
+        "Treat the official report as a claim to test against independent records.",
+        "Compare badge_access, hvac_telemetry, ups_power, and printer_spool.",
+        "Krell left at 01:19:03; B4 stayed 18.4 C; Mercer entered at 02:14:11 as cloning began."
+      ]
+    },
+    {
+      "milestone_id": "PHASE_2_SSH_PIVOT",
+      "hints": [
+        "A network address and a policy warning point to a credential pattern.",
+        "Check dhcp_leases, Policy 9.4, Vance’s directory ID, and the dog-name chat.",
+        "Run nmap 10.44.8.0/24, then ssh vance@10.44.8.19 3109-KEPLER."
+      ]
+    },
+    {
+      "milestone_id": "PHASE_3_HEX_XOR",
+      "hints": [
+        "Repair the corrupt log, then identify the export by its bytes rather than its extension.",
+        "Run fsck on auth_dump.corrupt; inspect telemetry_export.pdf in Hex Inspector.",
+        "Run decode_base64 on the repaired payload, then xor_decrypt /tmp/telemetry_export.pdf 0x4B."
+      ]
+    },
+    {
+      "milestone_id": "PHASE_3_AUDIO_SPLIT",
+      "hints": [
+        "The vault phrase is split between two recordings.",
+        "Use Inspectra’s bandpass control on the local and relay audio tracks.",
+        "Set the local track to 1450 Hz and the relay track to 2150 Hz; combine VAULT-KEY-8841 and -CHRONOS-99."
+      ]
+    },
+    {
+      "milestone_id": "PHASE_4_INTRUSION_DEFENSE",
+      "hints": [
+        "Stopping one process is not enough while its control path is open.",
+        "Use the C2 address from the decrypted manifest, block it, then terminate the active PID.",
+        "Run firewall --block 198.51.100.42, then kill the currently active sys_purge PID from TaskMonitor or sh_prompt."
+      ]
+    },
+    {
+      "milestone_id": "PHASE_4_VERDICT",
+      "hints": [
+        "Reconstruct the timeline from the records at 01:19, 01:55, 02:10, and 02:14.",
+        "Pin the 02:10 Mercer alibi beside the B4 evidence at 02:14 to trigger the contradiction alert.",
+        "The report seal opens after three timeline links and either a mounted /vault or explicit retainer selection."
+      ]
+    }
+  ],
+  "clue_dependencies": [
+    {
+      "id": "handoff_recovered",
+      "requires": [
+        "recycle_access"
+      ]
+    },
+    {
+      "id": "mailbox_unlocked",
+      "requires": [
+        "chat_kepler",
+        "photo_mcmurdo",
+        "hr_2018"
+      ]
+    },
+    {
+      "id": "culprit_exposed",
+      "requires": [
+        "badge_mercer",
+        "hvac_flat",
+        "ups_clone"
+      ]
+    },
+    {
+      "id": "relay_access",
+      "requires": [
+        "policy_9_4",
+        "badge_3109",
+        "chat_kepler",
+        "dhcp_relay"
+      ]
+    },
+    {
+      "id": "xor_manifest",
+      "requires": [
+        "auth_repaired",
+        "telemetry_zip_magic",
+        "xor_key_4b"
+      ]
+    },
+    {
+      "id": "vault_phrase",
+      "requires": [
+        "local_audio_1450",
+        "remote_audio_2150"
+      ]
+    },
+    {
+      "id": "vault_mounted",
+      "requires": [
+        "vault_phrase"
+      ]
+    },
+    {
+      "id": "timeline_0119",
+      "requires": [
+        "krell_chat_timeline"
+      ]
+    },
+    {
+      "id": "timeline_0155",
+      "requires": [
+        "vance_camera_timeline"
+      ]
+    },
+    {
+      "id": "timeline_0210",
+      "requires": [
+        "mercer_chat_alibi"
+      ]
+    },
+    {
+      "id": "timeline_0214",
+      "requires": [
+        "rack04_cctv"
+      ]
+    },
+    {
+      "id": "timeline_reconstructed",
+      "requires": [
+        "timeline_0119",
+        "timeline_0155",
+        "timeline_0210",
+        "timeline_0214"
+      ]
+    },
+    {
+      "id": "retainer_selected",
+      "requires": []
+    },
+    {
+      "id": "wrong_timeline_link",
+      "requires": [
+        "timeline_reconstructed"
+      ]
+    },
+    {
+      "id": "archive_manifest_inspected",
+      "requires": [
+        "vault_mounted"
+      ]
+    },
+    {
+      "id": "c2_discovered_netstat",
+      "requires": [
+        "vault_mounted"
+      ]
+    },
+    {
+      "id": "c2_blocked",
+      "requires": [
+        "xor_manifest",
+        "vault_mounted"
+      ]
+    },
+    {
+      "id": "wiper_killed",
+      "requires": [
+        "c2_blocked",
+        "vault_mounted"
+      ]
+    },
+    {
+      "id": "final_seal",
+      "requires": [
+        "timeline_reconstructed",
+        "vault_mounted"
+      ]
+    },
+    {
+      "id": "final_seal_retainer",
+      "requires": [
+        "timeline_reconstructed",
+        "retainer_selected"
+      ]
+    },
+    {
+      "id": "fraud_archive_exfiltrated",
+      "requires": [
+        "vault_mounted"
+      ]
+    },
+    {
+      "id": "biometrics_exfiltrated",
+      "requires": [
+        "vault_mounted"
+      ]
+    },
+    {
+      "id": "mismatched_verdict",
+      "requires": [
+        "final_seal",
+        "wrong_timeline_link"
+      ]
+    },
+    {
+      "id": "intrusion_stopped",
+      "requires": [
+        "c2_blocked",
+        "wiper_killed"
+      ]
+    },
+    {
+      "id": "ending_coverup",
+      "requires": [
+        "final_seal",
+        "intrusion_stopped"
+      ]
+    },
+    {
+      "id": "ending_coverup_retainer",
+      "requires": [
+        "final_seal_retainer"
+      ]
+    },
+    {
+      "id": "ending_surgical",
+      "requires": [
+        "final_seal",
+        "fraud_archive_exfiltrated"
+      ]
+    },
+    {
+      "id": "ending_scorched",
+      "requires": [
+        "final_seal",
+        "biometrics_exfiltrated"
+      ]
+    },
+    {
+      "id": "ending_incomplete",
+      "requires": [
+        "mismatched_verdict"
+      ]
+    }
+  ],
+  "clue_roots": [
+    "recycle_access"
+  ],
+  "vault_archives": [
+    {
+      "id": "chronos_fraud_audit",
+      "path": "/vault/chronos_fraud_audit.tar.gz",
+      "title": "Chronos Fraud Audit",
+      "summary": "Falsified telemetry, executive transfer orders, and the $14.5M Helix-Vanguard wire confirmation.",
+      "privacy": "Contains evidence of executive wrongdoing; no employee biometric profiles.",
+      "member_ids": [
+        "chronos_manifest",
+        "chronos_wire_confirmation",
+        "chronos_telemetry_diff"
+      ]
+    },
+    {
+      "id": "staff_biometrics_unredacted",
+      "path": "/vault/staff_biometrics_unredacted.tar.gz",
+      "title": "Unredacted Staff Biometrics",
+      "summary": "Raw psychological, medical, keystroke, and voice-stress profiles for all 42 facility employees.",
+      "privacy": "Highly sensitive fictional employee data; leaking it harms the people the audit is meant to protect.",
+      "member_ids": [
+        "biometric_manifest",
+        "biometric_profile_index"
+      ]
+    }
+  ],
+  "biometric_profiles": [
+    {
+      "employee_id": "#3109",
+      "fatigue_index": 37,
+      "compliance_prediction": 49,
+      "voice_stress_score": 19,
+      "keystroke_variance": 27,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#4401",
+      "fatigue_index": 54,
+      "compliance_prediction": 72,
+      "voice_stress_score": 48,
+      "keystroke_variance": 38,
+      "note": "Model risk flag: high-variance emotional risk. Flag used by Mercer to select a scapegoat."
+    },
+    {
+      "employee_id": "#1002",
+      "fatigue_index": 71,
+      "compliance_prediction": 18,
+      "voice_stress_score": 77,
+      "keystroke_variance": 49,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#3128",
+      "fatigue_index": 88,
+      "compliance_prediction": 41,
+      "voice_stress_score": 22,
+      "keystroke_variance": 60,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#2044",
+      "fatigue_index": 35,
+      "compliance_prediction": 64,
+      "voice_stress_score": 51,
+      "keystroke_variance": 71,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#2217",
+      "fatigue_index": 52,
+      "compliance_prediction": 87,
+      "voice_stress_score": 80,
+      "keystroke_variance": 82,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#1890",
+      "fatigue_index": 69,
+      "compliance_prediction": 33,
+      "voice_stress_score": 25,
+      "keystroke_variance": 93,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#2711",
+      "fatigue_index": 86,
+      "compliance_prediction": 56,
+      "voice_stress_score": 54,
+      "keystroke_variance": 14,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#3316",
+      "fatigue_index": 33,
+      "compliance_prediction": 79,
+      "voice_stress_score": 83,
+      "keystroke_variance": 25,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#4170",
+      "fatigue_index": 50,
+      "compliance_prediction": 25,
+      "voice_stress_score": 28,
+      "keystroke_variance": 36,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#1264",
+      "fatigue_index": 67,
+      "compliance_prediction": 48,
+      "voice_stress_score": 57,
+      "keystroke_variance": 47,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#3561",
+      "fatigue_index": 84,
+      "compliance_prediction": 71,
+      "voice_stress_score": 86,
+      "keystroke_variance": 58,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#2904",
+      "fatigue_index": 31,
+      "compliance_prediction": 94,
+      "voice_stress_score": 31,
+      "keystroke_variance": 69,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#3088",
+      "fatigue_index": 48,
+      "compliance_prediction": 40,
+      "voice_stress_score": 60,
+      "keystroke_variance": 80,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#1452",
+      "fatigue_index": 65,
+      "compliance_prediction": 63,
+      "voice_stress_score": 89,
+      "keystroke_variance": 91,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#2780",
+      "fatigue_index": 82,
+      "compliance_prediction": 86,
+      "voice_stress_score": 34,
+      "keystroke_variance": 12,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#3991",
+      "fatigue_index": 29,
+      "compliance_prediction": 32,
+      "voice_stress_score": 63,
+      "keystroke_variance": 23,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#2335",
+      "fatigue_index": 46,
+      "compliance_prediction": 55,
+      "voice_stress_score": 92,
+      "keystroke_variance": 34,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#1149",
+      "fatigue_index": 63,
+      "compliance_prediction": 78,
+      "voice_stress_score": 37,
+      "keystroke_variance": 45,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#4520",
+      "fatigue_index": 80,
+      "compliance_prediction": 24,
+      "voice_stress_score": 66,
+      "keystroke_variance": 56,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#3206",
+      "fatigue_index": 27,
+      "compliance_prediction": 47,
+      "voice_stress_score": 95,
+      "keystroke_variance": 67,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#1741",
+      "fatigue_index": 44,
+      "compliance_prediction": 70,
+      "voice_stress_score": 40,
+      "keystroke_variance": 78,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#2413",
+      "fatigue_index": 61,
+      "compliance_prediction": 93,
+      "voice_stress_score": 69,
+      "keystroke_variance": 89,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#3055",
+      "fatigue_index": 78,
+      "compliance_prediction": 39,
+      "voice_stress_score": 14,
+      "keystroke_variance": 10,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#1908",
+      "fatigue_index": 25,
+      "compliance_prediction": 62,
+      "voice_stress_score": 43,
+      "keystroke_variance": 21,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#4362",
+      "fatigue_index": 42,
+      "compliance_prediction": 85,
+      "voice_stress_score": 72,
+      "keystroke_variance": 32,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#2674",
+      "fatigue_index": 59,
+      "compliance_prediction": 31,
+      "voice_stress_score": 17,
+      "keystroke_variance": 43,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#3509",
+      "fatigue_index": 76,
+      "compliance_prediction": 54,
+      "voice_stress_score": 46,
+      "keystroke_variance": 54,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#2120",
+      "fatigue_index": 93,
+      "compliance_prediction": 77,
+      "voice_stress_score": 75,
+      "keystroke_variance": 65,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#1627",
+      "fatigue_index": 40,
+      "compliance_prediction": 23,
+      "voice_stress_score": 20,
+      "keystroke_variance": 76,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#3842",
+      "fatigue_index": 57,
+      "compliance_prediction": 46,
+      "voice_stress_score": 49,
+      "keystroke_variance": 87,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#2963",
+      "fatigue_index": 74,
+      "compliance_prediction": 69,
+      "voice_stress_score": 78,
+      "keystroke_variance": 8,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#4051",
+      "fatigue_index": 91,
+      "compliance_prediction": 92,
+      "voice_stress_score": 23,
+      "keystroke_variance": 19,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#1322",
+      "fatigue_index": 38,
+      "compliance_prediction": 38,
+      "voice_stress_score": 52,
+      "keystroke_variance": 30,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#3184",
+      "fatigue_index": 55,
+      "compliance_prediction": 61,
+      "voice_stress_score": 81,
+      "keystroke_variance": 41,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#2479",
+      "fatigue_index": 72,
+      "compliance_prediction": 84,
+      "voice_stress_score": 26,
+      "keystroke_variance": 52,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#3760",
+      "fatigue_index": 89,
+      "compliance_prediction": 30,
+      "voice_stress_score": 55,
+      "keystroke_variance": 63,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#1833",
+      "fatigue_index": 36,
+      "compliance_prediction": 53,
+      "voice_stress_score": 84,
+      "keystroke_variance": 74,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#2638",
+      "fatigue_index": 53,
+      "compliance_prediction": 76,
+      "voice_stress_score": 29,
+      "keystroke_variance": 85,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#3407",
+      "fatigue_index": 70,
+      "compliance_prediction": 22,
+      "voice_stress_score": 58,
+      "keystroke_variance": 96,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#1576",
+      "fatigue_index": 87,
+      "compliance_prediction": 45,
+      "voice_stress_score": 87,
+      "keystroke_variance": 17,
+      "note": "Model feature retained without the employee’s consent."
+    },
+    {
+      "employee_id": "#2284",
+      "fatigue_index": 34,
+      "compliance_prediction": 68,
+      "voice_stress_score": 32,
+      "keystroke_variance": 28,
+      "note": "Model feature retained without the employee’s consent."
+    }
+  ],
+  "facility_wiki": {
+    "title": "Incident response, policy 9.4",
+    "introduction": "The local report attributes a 02:14 thermal excursion to night technician Tariq Krell. Independent sensor records, badge swipes, print spool and power telemetry are retained below.",
+    "sections": [
+      {
+        "heading": "Network hygiene",
+        "body": "Unmanaged relay devices must not use a badge number and personal pet name as a password. Security questions are drawn from employee history, not public profile records."
+      },
+      {
+        "heading": "Facilities",
+        "body": "The auxiliary relay corridor shares a badge reader with Core B4. The mainland shuttle departure is scheduled for 02:00 local facility time."
+      }
+    ]
+  },
+  "browser_history": [
+    { "time": "01:37", "entry": "Benefits archive / legacy answers" },
+    { "time": "01:42", "entry": "Station photo metadata export" },
+    { "time": "02:03", "entry": "Badge Access / B4 perimeter" },
+    { "time": "02:11", "entry": "Self-Service Portal / reset denied" }
+  ],
+  "shift_roster": [
+    { "employee_id": "#3109", "shift": "20:00-02:00" },
+    { "employee_id": "#4401", "shift": "22:00-02:00" },
+    { "employee_id": "#1002", "shift": "19:00-03:00" },
+    { "employee_id": "#3128", "shift": "19:00-03:00" },
+    { "employee_id": "#2044", "shift": "19:00-03:00" },
+    { "employee_id": "#2217", "shift": "19:00-03:00" },
+    { "employee_id": "#1890", "shift": "19:00-03:00" },
+    { "employee_id": "#2711", "shift": "19:00-03:00" },
+    { "employee_id": "#3316", "shift": "19:00-03:00" },
+    { "employee_id": "#4170", "shift": "19:00-03:00" },
+    { "employee_id": "#1264", "shift": "19:00-03:00" },
+    { "employee_id": "#3561", "shift": "19:00-03:00" }
+  ],
+  "endings": {
+    "coverup": {
+      "heading": "CORPORATE COVER-UP",
+      "body": "The sanitized report blames Tariq Krell. Arthur Mercer’s transfer remains buried, and the facility closes the audit."
+    },
+    "surgical": {
+      "heading": "WHISTLEBLOWER LEAK",
+      "body": "The fraud archive reaches the press. The Chronos transfer is exposed while employee biometric profiles remain protected."
+    },
+    "scorched": {
+      "heading": "WHISTLEBLOWER LEAK / PRIVACY BREACH",
+      "body": "The fraud is exposed, but the unredacted employee biometrics were also leaked. The people behind the evidence are now at risk."
+    },
+    "incomplete": {
+      "heading": "INCOMPLETE AUDIT",
+      "body": "The evidence does not support a reliable verdict. The investigation is marked incomplete.",
+      "wiped_body": "The remote wiper erased the vault before a defensible report could be completed."
+    }
+  },
+  "intrusion": {
+    "initial_pid": 6612,
+    "watchdog_pid": 6690,
+    "respawn_pid": 6613,
+    "c2_address": "198.51.100.42",
+    "relay_address": "10.44.8.19"
+  },
+  "security_answers": {
+    "pet": "Kepler",
+    "outpost": "McMurdo",
+    "graduation_year": "2018"
+  },
+  "access_credentials": {
+    "relay": "3109-KEPLER",
+    "vault": "VAULT-KEY-8841-CHRONOS-99",
+    "xor_key": "0x4B"
+  },
+  "audio_phrase_parts": {
+    "local": "VAULT-KEY-8841",
+    "remote": "-CHRONOS-99"
+  },
+  "game_metadata": {
+    "title": "COLD BOOT",
+    "os": "AegisOS v4.2",
+    "facility": "Aegis Research Facility / Sub-Arctic Sector B4",
+    "estimated_minutes": [
+      35,
+      45
+    ],
+    "clutter_ratio": 0.275,
+    "safe_simulation_only": true
+  }
+}

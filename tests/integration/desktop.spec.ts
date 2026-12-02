@@ -1,0 +1,244 @@
+import { expect, test, type Page } from '@playwright/test';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const build = pathToFileURL(resolve('dist-single/index.html')).href;
+
+async function openDesktop(page: Page) {
+  await page.goto(build);
+  await expect(page.getByRole('heading', { name: 'COLD BOOT' })).toBeVisible({ timeout: 6000 });
+  await page.getByRole('button', { name: 'SIGN IN' }).click();
+  await expect(page.getByRole('heading', { name: 'Contractor Retainer SOP' })).toBeVisible();
+  await page.getByRole('button', { name: 'DISMISS NOTICE' }).click();
+  await expect(page.locator('.desktop')).toBeVisible();
+}
+
+test('boots into AegisOS with bounded, focusable application windows and no console errors @boot', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+  await page.goto(build);
+
+  await expect(page.getByRole('heading', { name: 'COLD BOOT' })).toBeVisible({ timeout: 6000 });
+  await page.getByRole('button', { name: 'SIGN IN' }).click();
+  await expect(page.getByText('LOCAL RECOVERY', { exact: false }).first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Contractor Retainer SOP' })).toBeVisible();
+
+  await page.getByRole('button', { name: 'OPEN EXPLORER' }).click();
+  const explorer = page.getByRole('region', { name: 'Explorer window' });
+  await expect(explorer).toBeVisible();
+  await page.getByRole('button', { name: 'NetComm' }).first().click();
+  const netcomm = page.getByRole('region', { name: 'NetComm window' });
+  await expect(netcomm).toBeVisible();
+  await netcomm.getByLabel('KEYWORD FILTER').fill('policy');
+  await expect(netcomm.getByText('Policy 9.4: unmanaged relay credentials')).toBeVisible();
+
+  const explorerBox = await explorer.boundingBox();
+  const netcommBox = await netcomm.boundingBox();
+  expect(explorerBox).not.toBeNull();
+  expect(netcommBox).not.toBeNull();
+  expect(explorerBox!.x).toBeGreaterThanOrEqual(0);
+  expect(explorerBox!.y).toBeGreaterThanOrEqual(0);
+  expect(explorerBox!.x + explorerBox!.width).toBeLessThanOrEqual(1280);
+  expect(explorerBox!.y + explorerBox!.height).toBeLessThanOrEqual(720);
+  expect(Number(await explorer.evaluate((element) => getComputedStyle(element).zIndex))).toBeLessThan(
+    Number(await netcomm.evaluate((element) => getComputedStyle(element).zIndex)),
+  );
+  expect(await explorer.evaluate((element) => getComputedStyle(element).resize)).toBe('both');
+
+  const titlebar = explorer.locator('.window-titlebar');
+  const before = await explorer.boundingBox();
+  const bar = await titlebar.boundingBox();
+  await page.mouse.move(bar!.x + 12, bar!.y + 17);
+  await page.mouse.down();
+  await page.mouse.move(bar!.x + 62, bar!.y + 47, { steps: 4 });
+  await page.mouse.up();
+  const after = await explorer.boundingBox();
+  expect(after!.x).toBeGreaterThan(before!.x);
+  expect(after!.y).toBeGreaterThan(before!.y);
+
+  await page.getByRole('button', { name: 'Inspectra' }).first().click();
+  await expect(page.locator('.cctv-canvas')).toBeVisible();
+  await page.getByLabel('Select surveillance camera').selectOption('cam04_0214');
+  const cctvFrame = page.getByLabel('CCTV frame');
+  await expect(cctvFrame).toBeVisible();
+  await cctvFrame.press('End');
+  await expect(page.locator('.inspectra-view > p')).toContainText('status LEDs turn amber');
+  await expect(page.locator('.save-status')).toContainText('SESSION SAVED');
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('cold-boot-save-v1'))).toContain('"scene":"desktop"');
+  await page.reload();
+  await expect(page.locator('.desktop-topbar')).toBeVisible();
+  await page.evaluate(() => {
+    const saved = localStorage.getItem('cold-boot-save-v1');
+    if (!saved) throw new Error('Expected the desktop investigation to be saved.');
+    const state = JSON.parse(saved);
+    state.scene = 'ending';
+    state.ending = 'coverup';
+    localStorage.setItem('cold-boot-save-v1', JSON.stringify(state));
+  });
+  await page.reload();
+  await expect(page.locator('.ending-screen')).toBeVisible();
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'EXPORT CASE DOSSIER (.TXT)' }).click(),
+  ]);
+  expect(download.suggestedFilename()).toBe('COLD BOOT Case Dossier.txt');
+  expect(errors).toEqual([]);
+});
+
+test('opens selected Explorer files in a readable preview', async ({ page }) => {
+  await openDesktop(page);
+  await page.getByRole('button', { name: 'Explorer' }).first().click();
+  const explorer = page.getByRole('region', { name: 'Explorer window' });
+  await explorer.getByRole('button', { name: /Station Photo/ }).click();
+  await explorer.getByRole('button', { name: 'OPEN' }).click();
+
+  const preview = page.getByRole('dialog', { name: /Station Photo/ });
+  await expect(preview).toBeVisible();
+  await expect(preview).toContainText('Elena Vance');
+});
+
+test('keeps dragged windows inside the visible desktop area', async ({ page }) => {
+  await openDesktop(page);
+  await page.getByRole('button', { name: 'Explorer' }).first().click();
+  const explorer = page.getByRole('region', { name: 'Explorer window' });
+  const titlebar = explorer.locator('.window-titlebar');
+  const before = await explorer.boundingBox();
+  const bar = await titlebar.boundingBox();
+  await page.mouse.move(bar!.x + 18, bar!.y + 18);
+  await page.mouse.down();
+  await page.mouse.move(1278, 673, { steps: 12 });
+  await page.mouse.up();
+
+  const after = await explorer.boundingBox();
+  expect(after!.x).toBeGreaterThan(before!.x);
+  expect(after!.x).toBeGreaterThanOrEqual(0);
+  expect(after!.y).toBeGreaterThanOrEqual(40);
+  expect(after!.x + after!.width).toBeLessThanOrEqual(1280);
+  expect(after!.y + after!.height).toBeLessThanOrEqual(675);
+});
+
+test('shows case guidance and keeps settings out of the taskbar tray', async ({ page }) => {
+  await openDesktop(page);
+  const caseStatus = page.getByRole('complementary', { name: 'CASE STATUS' });
+  await expect(caseStatus).toContainText('Recover the shift handoff');
+  await expect(caseStatus.getByRole('progressbar')).toHaveAttribute('max', '8');
+  await caseStatus.getByRole('button', { name: 'OPEN FIRST LEAD' }).click();
+  const recycle = page.getByRole('region', { name: 'Recycle Bin window' });
+  await expect(recycle.locator('.path-label')).toHaveText('/.recycle-bin');
+  await expect(recycle.getByRole('button', { name: /Shift handoff/ })).toBeVisible();
+
+  const taskbar = page.locator('.taskbar');
+  await expect(taskbar.getByLabel('System volume')).toHaveCount(0);
+  await taskbar.getByRole('button', { name: 'SETTINGS' }).click();
+  const settings = page.getByRole('region', { name: 'Settings window' });
+  await expect(settings).toBeVisible();
+  await expect(settings.getByLabel('System volume')).toBeVisible();
+  await expect(settings.getByRole('checkbox', { name: 'CRT scanlines' })).toBeVisible();
+});
+
+test('keeps the case panel, Settings, and app windows usable at compact resolution', async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 450 });
+  await openDesktop(page);
+  await expect(page.getByRole('complementary', { name: 'CASE STATUS' })).toBeVisible();
+  await page.locator('.taskbar').getByRole('button', { name: 'SETTINGS' }).click();
+
+  const settings = page.getByRole('region', { name: 'Settings window' });
+  await expect(settings.getByLabel('System volume')).toBeVisible();
+  const bounds = await settings.boundingBox();
+  expect(bounds).not.toBeNull();
+  expect(bounds!.x).toBeGreaterThanOrEqual(0);
+  expect(bounds!.y).toBeGreaterThanOrEqual(34);
+  expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(800);
+  expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(402);
+});
+
+test('runs sh_prompt commands without React effect errors', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+  await openDesktop(page);
+  await page.getByRole('button', { name: 'sh_prompt' }).click();
+  const terminal = page.getByRole('region', { name: 'sh_prompt window' });
+  const input = terminal.getByRole('textbox', { name: 'operator@aegis>' });
+  await input.fill('help');
+  await input.press('Enter');
+  await expect(terminal.getByText(/grep -r/)).toBeVisible();
+  await input.fill('ls -la');
+  await input.press('Enter');
+  await expect(terminal.locator('.terminal-output')).toContainText('/home/vance');
+  expect(errors).toEqual([]);
+});
+
+test('makes the audio clue readable and solvable while muted', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+  await openDesktop(page);
+  await page.getByRole('button', { name: 'Explorer' }).first().click();
+  const explorer = page.getByRole('region', { name: 'Explorer window' });
+  await explorer.getByRole('button', { name: '/tmp' }).click();
+  await explorer.getByRole('button', { name: /System Cache 09/ }).click();
+  await explorer.getByRole('button', { name: 'OPEN' }).click();
+  const preview = page.getByRole('dialog', { name: /System Cache 09/ });
+  await expect(preview).toContainText('1450 Hz');
+  await preview.getByRole('button', { name: 'CLOSE FILE VIEWER' }).click();
+
+  await page.getByRole('button', { name: 'Inspectra' }).first().click();
+  const inspectra = page.getByRole('region', { name: 'Inspectra window' });
+  await inspectra.getByRole('button', { name: 'AUDIO FORENSICS' }).click();
+  await expect(inspectra.getByText(/clarity meter works while muted/)).toBeVisible();
+  await page.getByRole('button', { name: 'MUTE AUDIO' }).click();
+  const filter = inspectra.getByRole('slider');
+  const clarity = inspectra.locator('.audio-track progress');
+  for (let index = 0; index < 14; index += 1) await filter.press('ArrowRight');
+  await expect(clarity).toHaveAttribute('value', '100');
+  await expect(inspectra.getByText('VAULT-KEY-8841')).toBeVisible();
+  await page.getByRole('button', { name: 'UNMUTE AUDIO' }).click();
+  await inspectra.getByRole('button', { name: 'PLAY FILTERED TRACK' }).click();
+  await inspectra.getByRole('button', { name: 'STOP AUDIO' }).click();
+  expect(errors).toEqual([]);
+});
+
+test('keeps the other application workflows available', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+  await openDesktop(page);
+
+  await page.getByRole('button', { name: 'NetComm' }).first().click();
+  const netcomm = page.getByRole('region', { name: 'NetComm window' });
+  await netcomm.getByLabel('KEYWORD FILTER').fill('policy');
+  await expect(netcomm.getByText('Policy 9.4: unmanaged relay credentials')).toBeVisible();
+  await netcomm.getByRole('button', { name: /SAVE ATTACHMENT/ }).click();
+  const explorer = page.getByRole('region', { name: 'Explorer window' });
+  await expect(explorer).toBeVisible();
+  const attachmentPreview = page.getByRole('dialog', { name: /IT Security Memo/ });
+  await expect(attachmentPreview).toContainText('/var/log/it_memo_9.4.txt');
+  await attachmentPreview.getByRole('button', { name: 'CLOSE FILE VIEWER' }).click();
+
+  await page.getByRole('button', { name: 'Intranet' }).first().click();
+  const intranet = page.getByRole('region', { name: 'Intranet window' });
+  await intranet.getByRole('button', { name: 'EMPLOYEE DIRECTORY' }).click();
+  await expect(intranet.getByLabel('Search employee directory')).toBeVisible();
+  await intranet.getByRole('button', { name: 'SELF-SERVICE PORTAL' }).click();
+  const portal = intranet.locator('.portal-form');
+  await portal.locator('input').nth(0).fill('unknown');
+  await portal.locator('input').nth(1).fill('unknown');
+  await portal.locator('input').nth(2).fill('1900');
+  await portal.getByRole('button', { name: 'VERIFY IDENTITY' }).click();
+  await expect(portal.getByText('The answers do not match the employee record.')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Inspectra' }).first().click();
+  const inspectra = page.getByRole('region', { name: 'Inspectra window' });
+  await expect(inspectra.locator('.cctv-canvas')).toBeVisible();
+  await inspectra.getByRole('button', { name: 'HEX INSPECTOR' }).click();
+  await expect(inspectra.getByText('MAGIC BYTES')).toBeVisible();
+
+  await page.getByRole('button', { name: 'TaskMonitor' }).first().click();
+  await expect(page.getByRole('region', { name: 'TaskMonitor window' })).toContainText('No active remote intrusion');
+
+  await page.getByRole('button', { name: 'CaseFile' }).first().click();
+  await expect(page.getByRole('region', { name: 'CaseFile window' }).getByText(/INCIDENT TIMELINE/)).toBeVisible();
+  expect(errors).toEqual([]);
+});
