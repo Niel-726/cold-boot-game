@@ -102,7 +102,6 @@ export const uiCopy = {
     extractHint: 'Use tar -xzf in sh_prompt to expose these files in /tmp.',
     viewerClose: 'CLOSE FILE VIEWER',
     viewerEmpty: 'No readable text is embedded in this simulated file.',
-    imageFrame: 'Generated forensic still',
     audioHint: 'Open Inspectra for the synthesized audio signal and its filter controls.',
   },
   terminal: {

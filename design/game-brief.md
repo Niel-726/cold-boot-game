@@ -31,7 +31,7 @@ AegisOS boots into a local login screen. After sign-in, the player searches Vanc
 - **Incomplete Audit:** Submit mismatched evidence or let the vault be wiped.
 
 ## Apps and interactions
-- **Explorer:** Browse `/home/vance`, `/home/shared`, `/var/log`, `/tmp`, `/relay` and `/vault`; hidden files, file metadata, Recycle Bin and handoff recovery. Open or double-click a file for a readable preview; archives expose their manifest and NetComm attachments open directly at their Explorer location.
+- **Explorer:** Browse `/home/vance`, `/home/shared`, `/var/log`, `/tmp`, `/relay` and `/vault`; hidden files, file metadata, Recycle Bin and handoff recovery. Open or double-click a file for a centered preview of its metadata and text; previews do not invent image thumbnails. Archives expose their manifest and NetComm attachments open directly at their Explorer location.
 - **sh_prompt:** In-game-only `help`, `ls -la`, `cd`, `cat`, `grep`, recursive `grep -r`, `ping`, `nmap`, `netstat`, `ssh`, `exit`, `fsck`, `decode_base64`, `hexview`, `xor_decrypt`, `tar -tzf`, `tar -xzf`, `mount`, `firewall`, `ps`, `throttle`, `kill`, `scp` and `hint`.
 - **NetComm:** Search, keyword-filter and sender-filter internal mail and archived chat; save attachments directly into the simulated Explorer.
 - **Intranet:** Local wiki, 42-person employee directory with generated ID portraits, shift roster, cached browser history and three-question reset portal.
@@ -44,6 +44,7 @@ AegisOS boots into a local login screen. After sign-in, the player searches Vanc
 
 ## Features
 - [x] Desktop UX and onboarding pass: readable file previews, guided case progress, separate settings, bounded window dragging, stable shell output, Explorer attachment routing and accessible audio clue feedback.
+- [x] Centered Explorer file previews show metadata and file details without generated image placeholders.
 
 After play: Open file Feature on explorer doesnt work Pasted Image
 After play: Separate Settings not all on below
@@ -53,6 +54,7 @@ After play: error when run on sh prompt
 After play: refer to hackhub HackHub - Ultimate Hacker Simulator gameplay and mechanics and clue handling
 After play: Use skills needed and debug and test
 After play: Proceed and check the other applications if working and fix
+After play: Center it and not generated image also on others
 
 ## Data and technical constraints
 - The authoritative story, simulated file system, messages, directory, facility wiki, browser history, shift roster, endings, clue graph, hint cards, case slots, access values and intrusion records are in [`src/data/world_data.json`](../src/data/world_data.json). Its wire keys are `snake_case`; `src/data/worldData.ts` validates and maps them to typed application records.

@@ -86,7 +86,7 @@ test('boots into AegisOS with bounded, focusable application windows and no cons
   expect(errors).toEqual([]);
 });
 
-test('opens selected Explorer files in a readable preview', async ({ page }) => {
+test('centers Explorer previews and omits synthetic thumbnails', async ({ page }) => {
   await openDesktop(page);
   await page.getByRole('button', { name: 'Explorer' }).first().click();
   const explorer = page.getByRole('region', { name: 'Explorer window' });
@@ -96,6 +96,13 @@ test('opens selected Explorer files in a readable preview', async ({ page }) => 
   const preview = page.getByRole('dialog', { name: /Station Photo/ });
   await expect(preview).toBeVisible();
   await expect(preview).toContainText('Elena Vance');
+  await expect(preview.locator('canvas, img, svg')).toHaveCount(0);
+  const viewport = page.viewportSize();
+  const bounds = await preview.boundingBox();
+  expect(viewport).not.toBeNull();
+  expect(bounds).not.toBeNull();
+  expect(Math.abs(bounds!.x + bounds!.width / 2 - viewport!.width / 2)).toBeLessThan(2);
+  expect(Math.abs(bounds!.y + bounds!.height / 2 - viewport!.height / 2)).toBeLessThan(2);
 });
 
 test('keeps dragged windows inside the visible desktop area', async ({ page }) => {

@@ -373,7 +373,6 @@ function FileViewer({
   onClose: () => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const frame = artifact.frames?.[0];
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -399,8 +398,6 @@ function FileViewer({
         <dt>{uiCopy.explorer.size}</dt><dd>{artifact.size}</dd>
         <dt>{uiCopy.explorer.type}</dt><dd>{artifact.actualType ?? artifact.kind}</dd>
       </dl>
-      {frame && <figure className="file-viewer-image"><CameraCanvas scene={frame.scene} timestamp={frame.timestamp} /><figcaption>{frame.caption}</figcaption></figure>}
-      {artifact.kind === 'photo' && !frame && <div className="file-viewer-image"><AssetGlyph kind="image" size={40} /><p>{uiCopy.explorer.imageFrame}</p></div>}
       <pre className="file-viewer-body">{artifact.body || uiCopy.explorer.viewerEmpty}</pre>
       {artifact.kind === 'audio' && <p className="quiet">{uiCopy.explorer.audioHint}</p>}
       {archive && (
