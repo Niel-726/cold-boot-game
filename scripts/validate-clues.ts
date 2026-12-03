@@ -299,6 +299,18 @@ function assertAllEndingsSolvable(): void {
   state = command(state, `kill ${state.intrusion.activePid}`);
   state = gameReducer(state, { type: 'TICK', seconds: config.timing.watchdogRespawnSeconds });
   assert(state.intrusion.active && state.intrusion.activePid === intrusion.respawnPid, 'The unblocked watchdog does not respawn the wiper.');
+
+  state = buildActThree();
+  state = command(state, `kill ${state.intrusion.activePid}`);
+  assert(!state.intrusion.active && state.intrusion.watchdogRunning, 'Killing PID 6612 before 95 seconds must activate the watchdog immediately.');
+  state = gameReducer(state, { type: 'TICK', seconds: config.timing.watchdogRespawnSeconds });
+  assert(state.intrusion.active && state.intrusion.activePid === intrusion.respawnPid, 'The early kill path does not respawn PID 6613.');
+
+  state = fillTimeline(buildActThree());
+  state = command(state, `firewall --block ${intrusion.c2Address}`);
+  state = command(state, `kill ${state.intrusion.activePid}`);
+  state = command(state, `scp ${vaultArchives[0].path} press@${intrusion.c2Address}`);
+  assert(state.ending === 'surgical', 'The whistleblower ending soft-locks when the wiper is stopped before exfiltration.');
 }
 
 assertGraphReachable();

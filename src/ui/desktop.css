@@ -29,13 +29,21 @@ button:disabled { cursor: not-allowed; opacity: .45; }
 
 .desktop, .boot-screen, .ending-screen { min-height: 100vh; }
 .desktop { overflow: hidden; position: relative; }
+.desktop-wallpaper { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .8; pointer-events: none; }
+@keyframes crt-glitch {
+  0% { filter: none; }
+  35% { filter: hue-rotate(18deg) brightness(1.25) contrast(1.2); }
+  70% { filter: hue-rotate(-14deg) brightness(.82) contrast(1.35); }
+  100% { filter: none; }
+}
+.crt-glitch .desktop-backdrop { animation: crt-glitch .3s steps(2) 3; }
 .desktop-backdrop {
   position: relative;
   min-height: 100vh;
   color: #d8f2df;
   background:
-    radial-gradient(ellipse at 42% 38%, rgba(38, 84, 60, .46), transparent 58%),
-    linear-gradient(135deg, #0d1e16 0%, #09140f 52%, #07100d 100%);
+    radial-gradient(ellipse at 42% 38%, rgba(38, 84, 60, .34), transparent 58%),
+    linear-gradient(135deg, rgba(13, 30, 22, .55) 0%, rgba(9, 20, 15, .66) 52%, rgba(7, 16, 13, .78) 100%);
   overflow: hidden;
 }
 .desktop-backdrop::before {
@@ -354,15 +362,22 @@ th { color: var(--amber); }
 
 .inspectra-view { display: grid; justify-items: center; gap: 9px; padding: 10px; }
 .inspectra-view .toolbar { width: 100%; }
-.camera-frame { transform-origin: center; max-width: 100%; transition: transform .16s ease; }
+.camera-frame { position: relative; max-width: 100%; }
 .cctv-canvas { display: block; max-width: 100%; height: auto; border: 1px solid #548365; image-rendering: pixelated; box-shadow: 0 0 22px rgba(63,166,96,.18); }
+.vision-night .cctv-canvas { filter: saturate(3.6) sepia(.55) hue-rotate(52deg) contrast(1.3) brightness(.92); }
+.vision-contrast .cctv-canvas { filter: grayscale(1) contrast(2.2) brightness(1.15); }
+.magnifier-lens { position: absolute; z-index: 6; width: 150px; height: 150px; border-radius: 50%; pointer-events: none; box-shadow: 0 0 0 2px #9ee8ad, 0 8px 28px rgba(0,0,0,.65); background: #050b08; }
+.frame-chips { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+.frame-chip { padding: 4px 8px; border: 1px solid #3d5f4c; background: #0c1a13; color: var(--muted); font-size: 10px; cursor: pointer; }
+.frame-chip.selected { border-color: var(--amber); color: var(--amber); background: #1e1a0f; }
 .frame-slider { display: grid; width: 100%; grid-template-columns: auto minmax(0,1fr); gap: 8px; align-items: center; color: var(--amber); font-size: 10px; }
 .frame-slider input { grid-column: 1 / -1; width: 100%; }
 .inspectra-view > p { align-self: stretch; color: #b6cbbb; }
 .audio-track h3 { color: var(--green); }
 .audio-guide { padding: 9px; border-left: 2px solid var(--green); background: rgba(27,65,39,.2); color: #c5dfcc; font-size: 10px; line-height: 1.55; }
 .signal-visualizer { display: grid; gap: 6px; }
-.spectrum-canvas { display: block; width: 100%; height: auto; border: 1px solid #294632; image-rendering: pixelated; }
+.spectrum-canvas, .waveform-canvas { display: block; width: 100%; height: auto; border: 1px solid #294632; image-rendering: pixelated; }
+.waveform-canvas { background: #050b08; }
 .signal-visualizer label { display: grid; gap: 4px; margin: 0; color: var(--amber); font-size: 9px; }
 .signal-visualizer progress { width: 100%; height: 6px; accent-color: var(--green); }
 .audio-track label { display: grid; gap: 8px; margin: 12px 0; }
@@ -459,6 +474,8 @@ th { color: var(--amber); }
 .ending-card h1 { font-size: 22px; line-height: 1.3; }
 .ending-card > p { line-height: 1.7; }
 .ending-meta { color: var(--amber); }
+.ending-rating { padding: 8px; border: 1px solid #3d5f4c; background: rgba(20,42,29,.5); color: #c5dfcc; font-size: 11px; }
+.ending-rating strong { color: var(--green); letter-spacing: .1em; }
 .ending-actions { justify-content: center; flex-wrap: wrap; }
 .ending-card .button { margin-top: 12px; }
 .system-overlay { position: fixed; z-index: 1500; inset: 0; display: grid; place-items: center; padding: 18px; background: rgba(1,5,3,.78); backdrop-filter: blur(4px); }

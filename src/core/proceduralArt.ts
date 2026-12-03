@@ -12,6 +12,35 @@ function randomFor(seed: number): () => number {
   };
 }
 
+function drawReticle(context: CanvasRenderingContext2D, width: number, height: number, scene: CameraScene, timestamp: string): void {
+  const boxes: Record<CameraScene, [number, number, number, number]> = {
+    corridor: [0.6, 0.3, 0.18, 0.55],
+    server_rack: [0.48, 0.22, 0.24, 0.55],
+    airlock: [0.42, 0.28, 0.22, 0.44],
+    rack_empty: [0.4, 0.2, 0.24, 0.6],
+    mercer_cloner: [0.4, 0.36, 0.24, 0.52],
+    rack_amber: [0.38, 0.16, 0.26, 0.68],
+  };
+  const [bx, by, bw, bh] = boxes[scene];
+  const x = width * bx, y = height * by, w = width * bw, h = height * bh;
+  context.strokeStyle = 'rgba(158, 232, 173, 0.9)';
+  context.lineWidth = 2;
+  const corner = Math.min(w, h) * 0.22;
+  for (const [cx, cy, dx, dy] of [
+    [x, y, 1, 1], [x + w, y, -1, 1], [x, y + h, 1, -1], [x + w, y + h, -1, -1],
+  ]) {
+    context.beginPath();
+    context.moveTo(cx + dx * corner, cy);
+    context.lineTo(cx, cy);
+    context.lineTo(cx, cy + dy * corner);
+    context.stroke();
+  }
+  context.fillStyle = '#9ee8ad';
+  context.font = '12px monospace';
+  context.textAlign = 'left';
+  context.fillText(`MOTION ${timestamp}`, x, Math.max(14, y - 6));
+}
+
 function drawScanlines(context: CanvasRenderingContext2D, width: number, height: number): void {
   context.fillStyle = 'rgba(0, 0, 0, 0.18)';
   for (let y = 0; y < height; y += 3) context.fillRect(0, y, width, 1);
@@ -107,6 +136,7 @@ export function drawSurveillance(
     context.fillStyle = `rgba(174, 255, 190, ${alpha})`;
     context.fillRect(Math.floor(random() * width), Math.floor(random() * height), 2 + Math.floor(random() * 5), 1);
   }
+  drawReticle(context, width, height, scene, timestamp);
   drawScanlines(context, width, height);
   context.fillStyle = '#8de8a8';
   context.font = '16px monospace';
@@ -114,6 +144,92 @@ export function drawSurveillance(
   context.fillText(`${scene.toUpperCase()} / ${timestamp}`, 16, 24);
   context.textAlign = 'right';
   context.fillText('REC / LOCAL BUFFER', width - 16, height - 14);
+}
+
+export type RasterFocus = { zoom: number; cx: number; cy: number };
+
+export function drawRasterStill(canvas: HTMLCanvasElement, image: HTMLImageElement, scene: CameraScene, timestamp: string, focus?: RasterFocus): void {
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error('Canvas 2D context is unavailable for CCTV rendering.');
+  const { width, height } = canvas;
+  const zoom = Math.max(1, focus?.zoom ?? 1);
+  const sourceWidth = image.naturalWidth / zoom;
+  const sourceHeight = image.naturalHeight / zoom;
+  const sourceX = Math.min(Math.max(0, (focus?.cx ?? 0.5) * image.naturalWidth - sourceWidth / 2), image.naturalWidth - sourceWidth);
+  const sourceY = Math.min(Math.max(0, (focus?.cy ?? 0.5) * image.naturalHeight - sourceHeight / 2), image.naturalHeight - sourceHeight);
+  const scale = Math.max(width / sourceWidth, height / sourceHeight);
+  const drawWidth = sourceWidth * scale;
+  const drawHeight = sourceHeight * scale;
+  context.imageSmoothingEnabled = true;
+  context.drawImage(image, sourceX, sourceY, sourceWidth, sourceHeight, (width - drawWidth) / 2, (height - drawHeight) / 2, drawWidth, drawHeight);
+  drawReticle(context, width, height, scene, timestamp);
+  drawScanlines(context, width, height);
+  context.fillStyle = '#8de8a8';
+  context.font = '16px monospace';
+  context.textAlign = 'left';
+  context.fillText(`${scene.toUpperCase()} / ${timestamp}`, 16, 24);
+  context.textAlign = 'right';
+  context.fillText('REC / LOCAL BUFFER', width - 16, height - 14);
+}
+
+export function drawRasterPortrait(canvas: HTMLCanvasElement, image: HTMLImageElement, employeeName: string): void {
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error('Canvas 2D context is unavailable for portrait rendering.');
+  const { width, height } = canvas;
+  const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+  const drawWidth = image.naturalWidth * scale;
+  const drawHeight = image.naturalHeight * scale;
+  context.imageSmoothingEnabled = true;
+  context.drawImage(image, (width - drawWidth) / 2, (height - drawHeight) / 2, drawWidth, drawHeight);
+  drawScanlines(context, width, height);
+  context.fillStyle = '#d2ead5';
+  context.font = '8px monospace';
+  context.textAlign = 'center';
+  context.fillText(employeeName.toUpperCase().slice(0, 18), width / 2, height - 5);
+}
+
+export function drawAudioWaveform(canvas: HTMLCanvasElement, values: Uint8Array, clarity: number, frequency: number, target: number): void {
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error('Canvas 2D context is unavailable for audio visualization.');
+  const { width, height } = canvas;
+  const normalizedClarity = Math.max(0, Math.min(1, clarity));
+  context.fillStyle = '#050b08';
+  context.fillRect(0, 0, width, height);
+  context.strokeStyle = 'rgba(100, 160, 115, 0.22)';
+  context.lineWidth = 1;
+  for (let line = 1; line < 4; line += 1) {
+    const y = Math.floor((height * line) / 4) + 0.5;
+    context.beginPath();
+    context.moveTo(0, y);
+    context.lineTo(width, y);
+    context.stroke();
+  }
+  const targetX = width * ((target - 500) / 2500);
+  const frequencyX = width * ((frequency - 500) / 2500);
+  context.strokeStyle = 'rgba(226, 187, 112, 0.55)';
+  context.beginPath();
+  context.moveTo(targetX, 0);
+  context.lineTo(targetX, height);
+  context.stroke();
+  context.fillStyle = normalizedClarity >= 0.75 ? '#9ee8ad' : '#6ea17a';
+  context.beginPath();
+  for (let index = 0; index < values.length; index += 1) {
+    const x = (index / (values.length - 1)) * width;
+    const sample = (values[index] - 128) / 128;
+    const y = height / 2 + sample * height * 0.42 * (0.35 + normalizedClarity * 0.65);
+    if (index === 0) context.moveTo(x, y);
+    else context.lineTo(x, y);
+  }
+  context.strokeStyle = normalizedClarity >= 0.75 ? '#9ee8ad' : '#6ea17a';
+  context.lineWidth = 2;
+  context.stroke();
+  context.strokeStyle = 'rgba(226, 187, 112, 0.9)';
+  context.setLineDash([3, 3]);
+  context.beginPath();
+  context.moveTo(frequencyX, 0);
+  context.lineTo(frequencyX, height);
+  context.stroke();
+  context.setLineDash([]);
 }
 
 export function drawAudioSpectrum(canvas: HTMLCanvasElement, values: Uint8Array, clarity: number): void {

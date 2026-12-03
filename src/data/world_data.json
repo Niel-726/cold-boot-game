@@ -941,6 +941,54 @@
       "relevant": true,
       "archive_id": "staff_biometrics_unredacted",
       "body": "employee_id,medical_profile,voice_stress,keystroke_variance\\n#3109,restricted,high,0.42\\n#1002,executive,medium,0.18\\n42 records total; personal data omitted from this preview."
+    },
+    {
+      "id": "fire_drill_notice",
+      "path": "/home/shared/fire_drill_notice.txt",
+      "title": "Fire Drill Notice",
+      "kind": "file",
+      "author": "Facilities",
+      "modified": "2037-11-16 09:00",
+      "size": "1 KB",
+      "body": "Quarterly evacuation drill scheduled for 03:00. Muster at the north airlock. This notice is unrelated to Incident 02:14.",
+      "stage": 1,
+      "relevant": false
+    },
+    {
+      "id": "badge_reader_selftest",
+      "path": "/var/log/badge_reader_selftest.log",
+      "title": "Badge Reader Self-Test",
+      "kind": "log",
+      "author": "Security Systems",
+      "modified": "2037-11-18 00:10",
+      "size": "2 KB",
+      "body": "Reader B4 self-test passed at 00:10. Firmware 4.2.1. No outstanding faults.",
+      "stage": 1,
+      "relevant": false
+    },
+    {
+      "id": "commute_receipt",
+      "path": "/home/vance/commute_receipt.txt",
+      "title": "Shuttle Commute Receipt",
+      "kind": "file",
+      "author": "Elena Vance",
+      "modified": "2037-11-17 19:40",
+      "size": "1 KB",
+      "body": "Mainland shuttle booking reference 8841. Return leg confirmed for 06:00. Personal travel record.",
+      "stage": 1,
+      "relevant": false
+    },
+    {
+      "id": "coffee_rota",
+      "path": "/home/shared/coffee_rota.csv",
+      "title": "Break Room Coffee Rota",
+      "kind": "file",
+      "author": "Night Shift",
+      "modified": "2037-11-17 22:00",
+      "size": "1 KB",
+      "body": "Mon,Jun,Tue,Mara,Wed,Elena,Thu,Tariq,Fri,Imani. Beans are in the lower cabinet.",
+      "stage": 1,
+      "relevant": false
     }
   ],
   "emails": [
@@ -1771,24 +1819,72 @@
     ]
   },
   "browser_history": [
-    { "time": "01:37", "entry": "Benefits archive / legacy answers" },
-    { "time": "01:42", "entry": "Station photo metadata export" },
-    { "time": "02:03", "entry": "Badge Access / B4 perimeter" },
-    { "time": "02:11", "entry": "Self-Service Portal / reset denied" }
+    {
+      "time": "01:37",
+      "entry": "Benefits archive / legacy answers"
+    },
+    {
+      "time": "01:42",
+      "entry": "Station photo metadata export"
+    },
+    {
+      "time": "02:03",
+      "entry": "Badge Access / B4 perimeter"
+    },
+    {
+      "time": "02:11",
+      "entry": "Self-Service Portal / reset denied"
+    }
   ],
   "shift_roster": [
-    { "employee_id": "#3109", "shift": "20:00-02:00" },
-    { "employee_id": "#4401", "shift": "22:00-02:00" },
-    { "employee_id": "#1002", "shift": "19:00-03:00" },
-    { "employee_id": "#3128", "shift": "19:00-03:00" },
-    { "employee_id": "#2044", "shift": "19:00-03:00" },
-    { "employee_id": "#2217", "shift": "19:00-03:00" },
-    { "employee_id": "#1890", "shift": "19:00-03:00" },
-    { "employee_id": "#2711", "shift": "19:00-03:00" },
-    { "employee_id": "#3316", "shift": "19:00-03:00" },
-    { "employee_id": "#4170", "shift": "19:00-03:00" },
-    { "employee_id": "#1264", "shift": "19:00-03:00" },
-    { "employee_id": "#3561", "shift": "19:00-03:00" }
+    {
+      "employee_id": "#3109",
+      "shift": "20:00-02:00"
+    },
+    {
+      "employee_id": "#4401",
+      "shift": "22:00-02:00"
+    },
+    {
+      "employee_id": "#1002",
+      "shift": "19:00-03:00"
+    },
+    {
+      "employee_id": "#3128",
+      "shift": "19:00-03:00"
+    },
+    {
+      "employee_id": "#2044",
+      "shift": "19:00-03:00"
+    },
+    {
+      "employee_id": "#2217",
+      "shift": "19:00-03:00"
+    },
+    {
+      "employee_id": "#1890",
+      "shift": "19:00-03:00"
+    },
+    {
+      "employee_id": "#2711",
+      "shift": "19:00-03:00"
+    },
+    {
+      "employee_id": "#3316",
+      "shift": "19:00-03:00"
+    },
+    {
+      "employee_id": "#4170",
+      "shift": "19:00-03:00"
+    },
+    {
+      "employee_id": "#1264",
+      "shift": "19:00-03:00"
+    },
+    {
+      "employee_id": "#3561",
+      "shift": "19:00-03:00"
+    }
   ],
   "endings": {
     "coverup": {
@@ -1838,7 +1934,7 @@
       35,
       45
     ],
-    "clutter_ratio": 0.275,
+    "clutter_ratio": 0.3409090909090909,
     "safe_simulation_only": true
   }
 }

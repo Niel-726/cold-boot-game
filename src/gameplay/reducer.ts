@@ -139,7 +139,13 @@ function tickIntrusion(state: GameState, seconds: number): GameState {
 
   if (!state.intrusion.watchdogRunning && intrusion.watchdogRunning) {
     lastWallMessage = `[WALL] watchdog_svc PID ${intrusionConstants.watchdogPid} is active.`;
-    terminalOutput.push(lastWallMessage);
+    terminalOutput.push(lastWallMessage, '[NETCOMM] Arthur Mercer: Walk away and your retainer doubles. The wiper does not pause.');
+  }
+  if (!state.intrusion.fakeSessionTriggered && intrusion.fakeSessionTriggered) {
+    terminalOutput.push('[WALL] Spoofed re-authentication overlay detected. Dismiss with ESC or Ctrl+C.');
+  }
+  if (!state.intrusion.tempPurged && intrusion.tempPurged) {
+    terminalOutput.push('[WALL] /tmp purge started: non-essential files are disappearing. /vault is next.');
   }
   if (
     intrusion.watchdogRunning &&

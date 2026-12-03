@@ -6,12 +6,14 @@ export interface SoundEngine {
   click(): void;
   open(): void;
   error(): void;
+  unlock(): void;
   setMuted(muted: boolean): void;
   setVolume(volume: number): void;
   startAmbient(): void;
   playVoicemail(track: AudioTrack, filterHz: number): void;
   updateVoicemailFilter(filterHz: number): void;
   getSpectrum(): Uint8Array;
+  getWaveform(): Uint8Array;
   stopVoicemail(): void;
   dispose(): void;
 }
@@ -97,6 +99,10 @@ export function createSoundEngine(): SoundEngine {
     error() {
       tone(120, 0.14, 'sawtooth', 0.025);
     },
+    unlock() {
+      tone(1046, 0.08, 'sine', 0.03);
+      window.setTimeout(() => tone(1568, 0.12, 'sine', 0.025), 70);
+    },
     setMuted(value) {
       muted = value;
       if (master) master.gain.value = muted ? 0 : volume;
@@ -172,6 +178,12 @@ export function createSoundEngine(): SoundEngine {
       if (!spectrumAnalyser) return new Uint8Array(64);
       const values = new Uint8Array(spectrumAnalyser.frequencyBinCount);
       spectrumAnalyser.getByteFrequencyData(values);
+      return values;
+    },
+    getWaveform() {
+      if (!spectrumAnalyser) return new Uint8Array(64).fill(128);
+      const values = new Uint8Array(spectrumAnalyser.fftSize);
+      spectrumAnalyser.getByteTimeDomainData(values);
       return values;
     },
     stopVoicemail,

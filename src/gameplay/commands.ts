@@ -379,20 +379,21 @@ export function executeTerminalCommand(state: GameState, rawCommand: string): Co
       if (pid !== next.intrusion.activePid || !next.intrusion.active) {
         return { state: fail(next, 'kill: PID is not the active wiper process.'), output: ['kill: PID is not the active wiper process.'] };
       }
-      const canRespawn = !next.intrusion.firewallBlocked && next.intrusion.watchdogRunning;
+      const canRespawn = !next.intrusion.firewallBlocked;
       next = {
         ...next,
         intrusion: {
           ...next.intrusion,
           active: false,
           activePid: null,
+          watchdogRunning: canRespawn ? true : next.intrusion.watchdogRunning,
           nextRespawnAt: canRespawn ? next.intrusion.elapsedSeconds + config.timing.watchdogRespawnSeconds : null,
         },
       };
       next = evaluateProgress(next);
       return finishWithLines(next, [
         `PID ${pid} terminated.`,
-        canRespawn ? '[WALL] Watchdog 6690 has scheduled a replacement wiper in 12 seconds.' : 'Remote wipe halted.',
+        canRespawn ? `[WALL] watchdog_svc PID ${intrusion.watchdogPid} activated; replacement wiper scheduled in ${config.timing.watchdogRespawnSeconds} seconds.` : 'Remote wipe halted.',
       ]);
     }
     case 'scp': {
@@ -402,7 +403,6 @@ export function executeTerminalCommand(state: GameState, rawCommand: string): Co
         destination !== `press@${intrusion.c2Address}` ||
         !next.vaultMounted ||
         next.intrusion.vaultWiped ||
-        !next.intrusion.active ||
         !next.pinnedEvidence.length ||
         !finalSealUnlocked(next)
       ) {

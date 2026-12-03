@@ -10,3 +10,318 @@
 #   date: 2026-01-31
 #   ships: true               # false for a file only the build uses
 #   placeholder: true         # until it is replaced, with _ph before the extension; leave the line out otherwise
+
+# 39 placeholder personnel portraits. No image-generation model was available in this
+# environment, so these are procedurally drawn stand-ins, not AI photographs. Replace the
+# file and this record together when real portraits are generated.
+- path: assets/portrait_imani_okafor.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_jun_park.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_mara_chen.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_sofia_alvarez.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_niko_petrov.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_priya_raman.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_luca_moretti.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_hana_sato.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_omar_haddad.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_greta_lind.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_isaac_bell.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_noor_rahman.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_elias_romero.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_tess_morgan.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_wei_lin.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_anika_bose.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_mateo_silva.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_ruth_okoye.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_caleb_wright.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_yara_haddad.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_milan_kovac.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_zoe_fischer.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_darius_cole.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_linh_tran.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_asha_ndlovu.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_pavel_novak.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_mina_park.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_gabriel_costa.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_eve_sinclair.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_samira_yusuf.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_theo_anders.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_yuki_tanaka.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_amara_mensah.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_rafael_costa.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_nell_brooks.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_kofi_owusu.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_mira_jovanovic.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_ben_adler.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true
+
+- path: assets/portrait_leila_farouk.jpg
+  origin: code
+  tool: "scripts/generate-placeholders.cjs (node-canvas)"
+  model: "procedural draw"
+  date: 2026-12-02
+  ships: true
+  placeholder: true

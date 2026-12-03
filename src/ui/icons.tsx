@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-export type AppId = 'explorer' | 'terminal' | 'netcomm' | 'intranet' | 'inspectra' | 'monitor' | 'casefile' | 'recycle' | 'settings';
+export type AppId = 'explorer' | 'terminal' | 'netcomm' | 'intranet' | 'inspectra' | 'monitor' | 'casefile' | 'recycle' | 'settings' | 'manual';
 export type AssetGlyphKind = 'folder' | 'file' | 'corrupt' | 'hex' | 'network' | 'image' | 'audio';
 
 const iconShapes: Record<AppId, ReactNode> = {
@@ -13,6 +13,7 @@ const iconShapes: Record<AppId, ReactNode> = {
   casefile: <><path d="M3 7h8l2 2h12v13H3z" /><path d="M8 14h12M8 18h8" /></>,
   recycle: <><path d="M7 8h14l-1 15H8zM5 5h18M10 5l1-2h6l1 2M11 12v7M17 12v7" /></>,
   settings: <><circle cx="14" cy="14" r="4" /><path d="M14 2v4M14 22v4M2 14h4M22 14h4M5.5 5.5l3 3m11 11 3 3m0-17-3 3m-11 11-3 3" /></>,
+  manual: <><path d="M5 4h15l3 3v17H5z" /><path d="M8 9h12M8 13h12M8 17h8" /></>,
 };
 
 const assetShapes: Record<AssetGlyphKind, ReactNode> = {

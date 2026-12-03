@@ -16,12 +16,15 @@ import { writeTextFile } from '@tauri-apps/plugin-fs';
 import { artifacts, browserHistory, chats, emails, employees, endings, facilityWiki, hintCards, intrusion, milestones, shiftRoster, timelineAlert, timelineSlots, vaultArchives, welcomeNotice, type MilestoneId, type TimelineSlotId } from '../data/worldData';
 import { config, configRanges } from '../data/tuning';
 import { createSoundEngine } from '../core/soundEngine';
-import { drawAudioSpectrum, drawPortrait, drawSurveillance } from '../core/proceduralArt';
+import { drawAudioSpectrum, drawAudioWaveform, drawPortrait, drawRasterPortrait, drawRasterStill, drawSurveillance } from '../core/proceduralArt';
 import { clearSavedGame, loadSavedGame, saveGame } from '../core/saveStore';
 import { createInitialState, gameReducer } from '../gameplay/reducer';
-import { finalSealUnlocked, hasMismatchedTimelineEvidence, mercerAlibiContradictionVerified, verifiedTimelineCount } from '../gameplay/progression';
+import { finalSealUnlocked, forensicIndependenceRating, hasMismatchedTimelineEvidence, mercerAlibiContradictionVerified, verifiedTimelineCount } from '../gameplay/progression';
 import type { GameState } from '../gameplay/types';
 import { uiCopy } from '../data/uiCopy';
+import { tutorialCaseId, tutorialDuration } from '../data/tutorialData';
+import FieldManual from '../components/FieldManual';
+import TutorialCase from '../components/TutorialCase';
 import { AegisMark, AppIcon, AssetGlyph, type AppId } from './icons';
 import './desktop.css';
 
@@ -58,9 +61,10 @@ const appNames: Record<AppId, string> = {
   casefile: uiCopy.app.casefile,
   recycle: uiCopy.app.recycle,
   settings: uiCopy.desktop.settings,
+  manual: 'Field Manual',
 };
 
-const desktopApps: AppId[] = ['explorer', 'netcomm', 'intranet', 'inspectra', 'terminal', 'monitor', 'casefile', 'recycle'];
+const desktopApps: AppId[] = ['explorer', 'netcomm', 'intranet', 'inspectra', 'terminal', 'monitor', 'casefile', 'recycle', 'manual'];
 const firstLeadApps: Record<MilestoneId, AppId> = {
   PHASE_1_RECYCLE: 'recycle',
   PHASE_1_NETCOMM_UNLOCK: 'intranet',
@@ -108,19 +112,96 @@ function rosterEmployee(id: string) {
   return employee;
 }
 
+const assetUrl = (name: string): string => `${import.meta.env.BASE_URL}assets/${name}`;
+const portraitAssets: Record<string, string> = {
+  'Dr. Elena Vance': assetUrl('portrait_vance.jpg'),
+  'Dr. Arthur Mercer': assetUrl('portrait_mercer.jpg'),
+  'Tariq Krell': assetUrl('portrait_krell.jpg'),
+  'Dr. Imani Okafor': assetUrl('portrait_imani_okafor.jpg'),
+  'Jun Park': assetUrl('portrait_jun_park.jpg'),
+  'Mara Chen': assetUrl('portrait_mara_chen.jpg'),
+  'Sofia Alvarez': assetUrl('portrait_sofia_alvarez.jpg'),
+  'Niko Petrov': assetUrl('portrait_niko_petrov.jpg'),
+  'Priya Raman': assetUrl('portrait_priya_raman.jpg'),
+  'Luca Moretti': assetUrl('portrait_luca_moretti.jpg'),
+  'Hana Sato': assetUrl('portrait_hana_sato.jpg'),
+  'Omar Haddad': assetUrl('portrait_omar_haddad.jpg'),
+  'Greta Lind': assetUrl('portrait_greta_lind.jpg'),
+  'Isaac Bell': assetUrl('portrait_isaac_bell.jpg'),
+  'Noor Rahman': assetUrl('portrait_noor_rahman.jpg'),
+  'Elias Romero': assetUrl('portrait_elias_romero.jpg'),
+  'Tess Morgan': assetUrl('portrait_tess_morgan.jpg'),
+  'Wei Lin': assetUrl('portrait_wei_lin.jpg'),
+  'Anika Bose': assetUrl('portrait_anika_bose.jpg'),
+  'Mateo Silva': assetUrl('portrait_mateo_silva.jpg'),
+  'Ruth Okoye': assetUrl('portrait_ruth_okoye.jpg'),
+  'Caleb Wright': assetUrl('portrait_caleb_wright.jpg'),
+  'Yara Haddad': assetUrl('portrait_yara_haddad.jpg'),
+  'Milan Kovac': assetUrl('portrait_milan_kovac.jpg'),
+  'Zoe Fischer': assetUrl('portrait_zoe_fischer.jpg'),
+  'Darius Cole': assetUrl('portrait_darius_cole.jpg'),
+  'Linh Tran': assetUrl('portrait_linh_tran.jpg'),
+  'Asha Ndlovu': assetUrl('portrait_asha_ndlovu.jpg'),
+  'Pavel Novak': assetUrl('portrait_pavel_novak.jpg'),
+  'Mina Park': assetUrl('portrait_mina_park.jpg'),
+  'Gabriel Costa': assetUrl('portrait_gabriel_costa.jpg'),
+  'Eve Sinclair': assetUrl('portrait_eve_sinclair.jpg'),
+  'Samira Yusuf': assetUrl('portrait_samira_yusuf.jpg'),
+  'Theo Anders': assetUrl('portrait_theo_anders.jpg'),
+  'Yuki Tanaka': assetUrl('portrait_yuki_tanaka.jpg'),
+  'Amara Mensah': assetUrl('portrait_amara_mensah.jpg'),
+  'Rafael Costa': assetUrl('portrait_rafael_costa.jpg'),
+  'Nell Brooks': assetUrl('portrait_nell_brooks.jpg'),
+  'Kofi Owusu': assetUrl('portrait_kofi_owusu.jpg'),
+  'Mira Jovanovic': assetUrl('portrait_mira_jovanovic.jpg'),
+  'Ben Adler': assetUrl('portrait_ben_adler.jpg'),
+  'Leila Farouk': assetUrl('portrait_leila_farouk.jpg'),
+};
+const rackFrames = ['cctv_b4_0213.jpg', 'cctv_b4_0214.jpg', 'cctv_b4_0215.jpg'];
+
+function cctvAsset(cameraId: string, frameIndex: number): string {
+  if (cameraId === 'cam04_0214') return assetUrl(rackFrames[frameIndex] ?? rackFrames[1]);
+  if (cameraId === 'cam02') return assetUrl('cctv_b4_0213.jpg');
+  return assetUrl('cctv_corridor_0155.jpg');
+}
+
+const cameraFocus: Record<string, { zoom: number; cx: number; cy: number }> = {
+  cam02: { zoom: 1.6, cx: 0.45, cy: 0.5 },
+  cam03: { zoom: 2.2, cx: 0.72, cy: 0.52 },
+};
+
 function ArtCanvas({ employeeName, seed }: { employeeName: string; seed: number }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const asset = portraitAssets[employeeName];
   useEffect(() => {
-    if (canvasRef.current) drawPortrait(canvasRef.current, employeeName, seed);
-  }, [employeeName, seed]);
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const fallback = () => drawPortrait(canvas, employeeName, seed);
+    if (!asset) { fallback(); return; }
+    let cancelled = false;
+    const image = new Image();
+    image.onload = () => { if (!cancelled) drawRasterPortrait(canvas, image, employeeName); };
+    image.onerror = () => { if (!cancelled) fallback(); };
+    image.src = asset;
+    return () => { cancelled = true; };
+  }, [asset, employeeName, seed]);
   return <canvas aria-label={formatCopy(uiCopy.accessibility.employeePortrait, { name: employeeName })} className="portrait-canvas" height={120} ref={canvasRef} width={96} />;
 }
 
-function CameraCanvas({ timestamp, scene = 'corridor' }: { timestamp: string; scene?: 'corridor' | 'server_rack' | 'airlock' | 'rack_empty' | 'mercer_cloner' | 'rack_amber' }) {
+function CameraCanvas({ timestamp, scene = 'corridor', asset, focus }: { timestamp: string; scene?: 'corridor' | 'server_rack' | 'airlock' | 'rack_empty' | 'mercer_cloner' | 'rack_amber'; asset?: string; focus?: { zoom: number; cx: number; cy: number } }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    if (canvasRef.current) drawSurveillance(canvasRef.current, scene, config.seed, timestamp);
-  }, [scene, timestamp]);
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const fallback = () => drawSurveillance(canvas, scene, config.seed, timestamp);
+    if (!asset) { fallback(); return; }
+    let cancelled = false;
+    const image = new Image();
+    image.onload = () => { if (!cancelled) drawRasterStill(canvas, image, scene, timestamp, focus); };
+    image.onerror = () => { if (!cancelled) fallback(); };
+    image.src = asset;
+    return () => { cancelled = true; };
+  }, [asset, scene, timestamp, focus]);
   return <canvas aria-label={formatCopy(uiCopy.accessibility.cctvStill, { timestamp })} className="cctv-canvas" height={270} ref={canvasRef} width={480} />;
 }
 
@@ -136,26 +217,36 @@ function AudioOscilloscope({
   target: number;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const waveRef = useRef<HTMLCanvasElement>(null);
   const clarity = Math.max(0, 1 - Math.abs(frequency - target) / 700);
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const wave = waveRef.current;
+    if (!canvas || !wave) return;
     let frame = 0;
     const render = () => {
       const measured = sound.getSpectrum();
-      const spectrum = active && measured.some((value) => value > 0)
+      const live = active && measured.some((value) => value > 0);
+      const spectrum = live
         ? measured
         : Uint8Array.from({ length: 64 }, (_value, index) => Math.round(
           clarity * 220 * (0.25 + 0.75 * Math.abs(Math.sin(index * 0.39 + frequency / 190))),
         ));
+      const waveform = live
+        ? sound.getWaveform()
+        : Uint8Array.from({ length: 128 }, (_value, index) => Math.round(
+          128 + Math.sin(index * 0.42 + frequency / 80) * 110 * clarity,
+        ));
       drawAudioSpectrum(canvas, spectrum, clarity);
+      drawAudioWaveform(wave, waveform, clarity, frequency, target);
       frame = window.requestAnimationFrame(render);
     };
     render();
     return () => window.cancelAnimationFrame(frame);
-  }, [sound, active, clarity, frequency]);
+  }, [sound, active, clarity, frequency, target]);
   return (
     <div className="signal-visualizer">
+      <canvas aria-label={`FFT waveform at ${frequency} Hz, target ${target} Hz`} className="waveform-canvas" height={96} ref={waveRef} width={480} />
       <canvas aria-label={`${uiCopy.inspectra.signalClarity}: ${Math.round(clarity * 100)} percent`} className="spectrum-canvas" height={96} ref={canvasRef} width={480} />
       <label>{uiCopy.inspectra.signalClarity}: {Math.round(clarity * 100)}%<progress max="100" value={Math.round(clarity * 100)} /></label>
     </div>
@@ -175,6 +266,7 @@ function AppWindow({
   onOpenAttachment,
   requestedArtifactId,
   consumeAttachmentRequest,
+  onOpenManual,
 }: {
   windowInfo: DesktopWindow;
   state: GameState;
@@ -188,6 +280,7 @@ function AppWindow({
   onOpenAttachment: (id: string) => void;
   requestedArtifactId: string | null;
   consumeAttachmentRequest: () => void;
+  onOpenManual: () => void;
 }) {
   const drag = useRef<{
     x: number;
@@ -280,7 +373,7 @@ function AppWindow({
         </span>
       </header>
       <div className="window-content">
-        <AppContent app={windowInfo.app} state={state} dispatch={dispatch} sound={sound} settings={settings} onOpenAttachment={onOpenAttachment} requestedArtifactId={requestedArtifactId} consumeAttachmentRequest={consumeAttachmentRequest} />
+        <AppContent app={windowInfo.app} state={state} dispatch={dispatch} sound={sound} settings={settings} onOpenAttachment={onOpenAttachment} requestedArtifactId={requestedArtifactId} consumeAttachmentRequest={consumeAttachmentRequest} onOpenManual={onOpenManual} />
       </div>
     </section>
   );
@@ -320,6 +413,7 @@ function AppContent({
   onOpenAttachment,
   requestedArtifactId,
   consumeAttachmentRequest,
+  onOpenManual,
 }: {
   app: AppId;
   state: GameState;
@@ -329,6 +423,7 @@ function AppContent({
   onOpenAttachment: (id: string) => void;
   requestedArtifactId: string | null;
   consumeAttachmentRequest: () => void;
+  onOpenManual: () => void;
 }) {
   switch (app) {
     case 'explorer':
@@ -336,7 +431,7 @@ function AppContent({
     case 'recycle':
       return <Explorer initialRecycle state={state} dispatch={dispatch} />;
     case 'terminal':
-      return <Terminal state={state} dispatch={dispatch} />;
+      return <Terminal state={state} dispatch={dispatch} onOpenManual={onOpenManual} />;
     case 'netcomm':
       return <NetComm state={state} dispatch={dispatch} onOpenAttachment={onOpenAttachment} />;
     case 'intranet':
@@ -349,6 +444,8 @@ function AppContent({
       return <CaseFile state={state} dispatch={dispatch} />;
     case 'settings':
       return <Settings settings={settings} />;
+    case 'manual':
+      return <FieldManual />;
   }
 }
 
@@ -365,11 +462,15 @@ function FileViewer({
   artifact,
   archive,
   members,
+  state,
+  dispatch,
   onClose,
 }: {
   artifact: (typeof artifacts)[number];
   archive?: (typeof vaultArchives)[number];
   members: (typeof artifacts)[number][];
+  state: GameState;
+  dispatch: Dispatch<Parameters<typeof gameReducer>[1]>;
   onClose: () => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -399,6 +500,7 @@ function FileViewer({
         <dt>{uiCopy.explorer.type}</dt><dd>{artifact.actualType ?? artifact.kind}</dd>
       </dl>
       <pre className="file-viewer-body">{artifact.body || uiCopy.explorer.viewerEmpty}</pre>
+      <div className="button-row"><EvidenceActions id={artifact.id} state={state} dispatch={dispatch} /></div>
       {artifact.kind === 'audio' && <p className="quiet">{uiCopy.explorer.audioHint}</p>}
       {archive && (
         <section className="file-viewer-manifest">
@@ -540,12 +642,12 @@ function Explorer({
           ) : <p className="quiet">{uiCopy.explorer.title}</p>}
         </aside>
       </section>
-      {openedArtifact && <FileViewer artifact={openedArtifact} archive={openedArchive} members={openedMembers} onClose={() => setOpenedArtifactId(null)} />}
+      {openedArtifact && <FileViewer artifact={openedArtifact} archive={openedArchive} members={openedMembers} state={state} dispatch={dispatch} onClose={() => setOpenedArtifactId(null)} />}
     </div>
   );
 }
 
-function Terminal({ state, dispatch }: { state: GameState; dispatch: Dispatch<Parameters<typeof gameReducer>[1]> }) {
+function Terminal({ state, dispatch, onOpenManual }: { state: GameState; dispatch: Dispatch<Parameters<typeof gameReducer>[1]>; onOpenManual: () => void }) {
   const [command, setCommand] = useState('');
   const [historyIndex, setHistoryIndex] = useState<number | null>(null);
   const outputRef = useRef<HTMLDivElement>(null);
@@ -556,6 +658,11 @@ function Terminal({ state, dispatch }: { state: GameState; dispatch: Dispatch<Pa
   function run(event: FormEvent) {
     event.preventDefault();
     if (!command.trim()) return;
+    if (command.trim().toLowerCase() === 'manual') {
+      onOpenManual();
+      setCommand('');
+      return;
+    }
     dispatch({ type: 'COMMAND', command });
     setCommand('');
     setHistoryIndex(null);
@@ -569,6 +676,30 @@ function Terminal({ state, dispatch }: { state: GameState; dispatch: Dispatch<Pa
     setHistoryIndex(index);
     setCommand(list[index] ?? '');
   }
+  function keys(event: React.KeyboardEvent<HTMLInputElement>) {
+    if (event.key !== 'Tab') {
+      history(event);
+      return;
+    }
+    event.preventDefault();
+    const tokens = command.split(/\s+/);
+    const partial = tokens.at(-1) ?? '';
+    if (tokens.length <= 1) {
+      const verbs = ['help', 'hint', 'ls', 'cd', 'cat', 'grep', 'nmap', 'ssh', 'exit', 'fsck', 'decode_base64', 'xor_decrypt', 'mount', 'firewall', 'ps', 'kill', 'throttle', 'netstat', 'tar', 'scp', 'hexview'];
+      const matches = verbs.filter((verb) => verb.startsWith(partial));
+      if (matches.length === 1) setCommand(`${matches[0]} `);
+      return;
+    }
+    const paths = [...new Set([
+      ...artifacts.map((artifact) => artifact.path),
+      ...artifacts.map((artifact) => artifact.path.slice(0, artifact.path.lastIndexOf('/')) || '/'),
+      '/home/vance', '/home/shared', '/tmp', '/var/log', '/relay', '/vault',
+    ])].filter((path) => path.startsWith(partial));
+    if (paths.length === 1) {
+      tokens[tokens.length - 1] = paths[0];
+      setCommand(`${tokens.join(' ')}${paths[0].endsWith('/') ? '' : ' '}`);
+    }
+  }
   return (
     <div className="terminal-app">
       <div className="terminal-status"><span>{uiCopy.terminal.status}</span><span>{state.terminalCwd}</span></div>
@@ -577,10 +708,10 @@ function Terminal({ state, dispatch }: { state: GameState; dispatch: Dispatch<Pa
       </div>
       <form className="terminal-form" onSubmit={run}>
         <label htmlFor="terminal-command">{uiCopy.terminal.prompt}&gt;</label>
-        <input autoComplete="off" id="terminal-command" onChange={(event) => setCommand(event.target.value)} onKeyDown={history} placeholder={uiCopy.terminal.placeholder} value={command} />
+        <input autoComplete="off" id="terminal-command" onChange={(event) => setCommand(event.target.value)} onKeyDown={keys} placeholder={uiCopy.terminal.placeholder} value={command} />
         <button className="button button-primary" type="submit">{uiCopy.terminal.run}</button>
       </form>
-      <p className="quiet">{uiCopy.terminal.safe} {uiCopy.terminal.history}</p>
+      <p className="quiet">{uiCopy.terminal.safe} {uiCopy.terminal.history} {uiCopy.terminal.tab}</p>
     </div>
   );
 }
@@ -700,11 +831,45 @@ function Intranet({ state, dispatch }: { state: GameState; dispatch: Dispatch<Pa
   );
 }
 
+function MagnifierLens({ source, x, y, left, top }: { source: HTMLCanvasElement | null; x: number; y: number; left: number; top: number }) {
+  const lensRef = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const lens = lensRef.current;
+    if (!lens) return;
+    const context = lens.getContext('2d');
+    if (!context) return;
+    const zoom = 2.5;
+    const size = 150;
+    const sample = Math.max(8, size / zoom);
+    context.fillStyle = '#050b08';
+    context.fillRect(0, 0, size, size);
+    if (source) {
+      context.imageSmoothingEnabled = false;
+      context.drawImage(source, x - sample / 2, y - sample / 2, sample, sample, 0, 0, size, size);
+    }
+    context.strokeStyle = 'rgba(158, 232, 173, 0.9)';
+    context.lineWidth = 2;
+    context.strokeRect(1, 1, size - 2, size - 2);
+    context.beginPath();
+    context.moveTo(size / 2 - 10, size / 2);
+    context.lineTo(size / 2 + 10, size / 2);
+    context.moveTo(size / 2, size / 2 - 10);
+    context.lineTo(size / 2, size / 2 + 10);
+    context.stroke();
+    context.fillStyle = '#9ee8ad';
+    context.font = '11px monospace';
+    context.fillText('2.5x', 8, 16);
+  }, [source, x, y]);
+  return <canvas aria-label="2.5x hover magnifier" className="magnifier-lens" height={150} ref={lensRef} style={{ left, top }} width={150} />;
+}
+
 function Inspectra({ state, dispatch, sound }: { state: GameState; dispatch: Dispatch<Parameters<typeof gameReducer>[1]>; sound: ReturnType<typeof createSoundEngine> }) {
   const [tab, setTab] = useState<'cctv' | 'audio' | 'hex'>('cctv');
-  const [zoom, setZoom] = useState(1);
   const [cameraId, setCameraId] = useState('cam01');
   const [frameIndex, setFrameIndex] = useState(0);
+  const [vision, setVision] = useState<'normal' | 'night' | 'contrast'>('normal');
+  const [lens, setLens] = useState<{ x: number; y: number; left: number; top: number } | null>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
   const [localHz, setLocalHz] = useState(config.audio.localVaultPhraseHz - 350);
   const [remoteHz, setRemoteHz] = useState(config.audio.remoteVaultPhraseHz + 350);
   const [playing, setPlaying] = useState<'local' | 'remote' | null>(null);
@@ -714,6 +879,19 @@ function Inspectra({ state, dispatch, sound }: { state: GameState; dispatch: Dis
   const cameraScene = frame?.scene ?? (camera.id === 'cam02' ? 'server_rack' : camera.id === 'cam03' ? 'airlock' : 'corridor');
   const hexItems = artifacts.filter((artifact) => artifact.spoofedAs || artifact.metadata?.header);
   const selected = artifacts.find((artifact) => artifact.id === selectedHex)!;
+  function trackLens(event: ReactPointerEvent<HTMLDivElement>) {
+    const canvas = frameRef.current?.querySelector('canvas');
+    const frameBox = frameRef.current;
+    if (!canvas || !frameBox) return;
+    const canvasBox = canvas.getBoundingClientRect();
+    const frameRect = frameBox.getBoundingClientRect();
+    if (!canvasBox.width || !canvasBox.height) return;
+    const x = (event.clientX - canvasBox.left) * (canvas.width / canvasBox.width);
+    const y = (event.clientY - canvasBox.top) * (canvas.height / canvasBox.height);
+    const left = Math.min(Math.max(4, event.clientX - frameRect.left - 75), Math.max(4, frameRect.width - 154));
+    const top = Math.min(Math.max(4, event.clientY - frameRect.top - 75), Math.max(4, frameRect.height - 154));
+    setLens({ x, y, left, top });
+  }
   function play(track: 'local' | 'remote') {
     setPlaying(track);
     sound.playVoicemail(track, track === 'local' ? localHz : remoteHz);
@@ -729,9 +907,26 @@ function Inspectra({ state, dispatch, sound }: { state: GameState; dispatch: Dis
       <div className="tab-row"><button className={tab === 'cctv' ? 'tab selected' : 'tab'} onClick={() => setTab('cctv')} type="button">{uiCopy.inspectra.cctv}</button><button className={tab === 'audio' ? 'tab selected' : 'tab'} onClick={() => setTab('audio')} type="button">{uiCopy.inspectra.voicemail}</button><button className={tab === 'hex' ? 'tab selected' : 'tab'} onClick={() => setTab('hex')} type="button">{uiCopy.inspectra.hex}</button></div>
       {tab === 'cctv' && (
         <div className="inspectra-view">
-          <div className="toolbar"><select aria-label={uiCopy.accessibility.selectCamera} onChange={(event) => { setCameraId(event.target.value); setFrameIndex(0); dispatch({ type: 'OPEN_ARTIFACT', id: event.target.value }); }} value={camera.id}>{artifacts.filter((artifact) => artifact.id.startsWith('cam')).map((item) => <option key={item.id} value={item.id}>{item.metadata?.camera} / {item.metadata?.location}</option>)}</select><label>{uiCopy.inspectra.zoom} <input max="2" min="1" onChange={(event) => setZoom(Number(event.target.value))} step="0.25" type="range" value={zoom} /></label></div>
+          <div className="toolbar"><select aria-label={uiCopy.accessibility.selectCamera} onChange={(event) => { setCameraId(event.target.value); setFrameIndex(0); dispatch({ type: 'OPEN_ARTIFACT', id: event.target.value }); }} value={camera.id}>{artifacts.filter((artifact) => artifact.id.startsWith('cam')).map((item) => <option key={item.id} value={item.id}>{item.metadata?.camera} / {item.metadata?.location}</option>)}</select><span className="quiet">MAGNIFIER 2.5x</span></div>
+          <div className="button-row vision-row">
+            {(['normal', 'night', 'contrast'] as const).map((mode) => (
+              <button aria-pressed={vision === mode} className={vision === mode ? 'button button-primary' : 'button'} key={mode} onClick={() => setVision(mode)} type="button">
+                {mode === 'normal' ? 'STANDARD' : mode === 'night' ? 'NIGHT VISION' : 'HIGH CONTRAST'}
+              </button>
+            ))}
+          </div>
           {camera.frames && camera.frames.length > 1 && <label className="frame-slider">{uiCopy.inspectra.frame}: {frame?.timestamp}<input aria-label={uiCopy.inspectra.frame} max={camera.frames.length - 1} min="0" onChange={(event) => setFrameIndex(Number(event.target.value))} step="1" type="range" value={frameIndex} /></label>}
-          <div className="camera-frame" style={{ transform: `scale(${zoom})` }}><CameraCanvas scene={cameraScene} timestamp={frame?.timestamp ?? camera.metadata?.timestamp ?? camera.modified} /></div>
+          {camera.frames && camera.frames.length > 1 && (
+            <div className="frame-chips">
+              {camera.frames.map((item, index) => (
+                <button aria-pressed={frameIndex === index} className={frameIndex === index ? 'frame-chip selected' : 'frame-chip'} key={item.timestamp} onClick={() => setFrameIndex(index)} type="button">{item.timestamp}</button>
+              ))}
+            </div>
+          )}
+          <div className={`camera-frame vision-${vision}`} onPointerLeave={() => setLens(null)} onPointerMove={trackLens} ref={frameRef}>
+            <CameraCanvas asset={cctvAsset(camera.id, frameIndex)} focus={camera.id === 'cam04_0214' ? undefined : cameraFocus[camera.id]} scene={cameraScene} timestamp={frame?.timestamp ?? camera.metadata?.timestamp ?? camera.modified} />
+            {lens && <MagnifierLens left={lens.left} source={frameRef.current?.querySelector('canvas') ?? null} top={lens.top} x={lens.x} y={lens.y} />}
+          </div>
           <p>{frame?.caption ?? camera.body}</p>
           <EvidenceActions id={camera.id} state={state} dispatch={dispatch} />
         </div>
@@ -859,7 +1054,7 @@ function CaseFile({ state, dispatch }: { state: GameState; dispatch: Dispatch<Pa
             <div className="archive-choice">
               <label>{uiCopy.casefile.archiveChoice}<select onChange={(event) => setArchiveChoice(event.target.value)} value={archiveChoice}>{vaultArchives.map((archive) => <option key={archive.id} value={archive.path}>{archive.title}</option>)}</select></label>
               <p>{vaultArchives.find((archive) => archive.path === archiveChoice)?.privacy}</p>
-              <button className="button button-danger" disabled={!state.intrusion.active} onClick={() => dispatch({ type: 'COMMAND', command: `scp ${archiveChoice} press@${intrusion.c2Address}` })} type="button">{uiCopy.casefile.transmit}</button>
+              <button className="button button-danger" disabled={!sealReady || state.intrusion.vaultWiped} onClick={() => dispatch({ type: 'COMMAND', command: `scp ${archiveChoice} press@${intrusion.c2Address}` })} type="button">{uiCopy.casefile.transmit}</button>
             </div>
           )}
         </section>
@@ -879,6 +1074,7 @@ function caseDossierText(state: GameState): string {
   });
   const pinned = state.pinnedEvidence.map((id) => allEvidenceNames.get(id) ?? id);
   const exfiltrated = state.exfiltratedArchives.map((id) => vaultArchives.find((archive) => archive.id === id)?.title ?? id);
+  const rating = forensicIndependenceRating(state);
   return [
     'COLD BOOT / AEGISOS v4.2',
     'FORENSIC CASE DOSSIER',
@@ -890,6 +1086,9 @@ function caseDossierText(state: GameState): string {
     ...timeline,
     '',
     `Verified contradictions: ${verifiedTimelineCount(state)} / ${timelineSlots.length}`,
+    `${uiCopy.casefile.independence}: ${rating.label}`,
+    `Field advisories viewed: ${state.hintsViewed}`,
+    `Failed attempts logged: ${Object.values(state.failedAttempts).reduce((total, value) => total + value, 0)}`,
     `Cover-up retainer selected: ${state.retainerSelected ? 'yes' : 'no'}`,
     `Vault mounted: ${state.vaultMounted ? 'yes' : 'no'}`,
     `Vault wiped: ${state.intrusion.vaultWiped ? 'yes' : 'no'}`,
@@ -929,6 +1128,7 @@ function Ending({ state, onReset }: { state: GameState; onReset: () => void }) {
   const body = state.ending === 'incomplete' && state.intrusion.vaultWiped
     ? endings.incomplete.wipedBody
     : ending.body;
+  const rating = forensicIndependenceRating(state);
   async function exportDossier() {
     try {
       const result = await exportCaseDossier(state);
@@ -940,7 +1140,7 @@ function Ending({ state, onReset }: { state: GameState; onReset: () => void }) {
   }
   return (
     <main className="ending-screen">
-      <div className="ending-card"><AppIcon app="casefile" size={54} /><p className="eyebrow">{uiCopy.casefile.auditClosed}</p><h1>{ending.heading}</h1><p>{body}</p><p className="ending-meta">{formatCopy(uiCopy.casefile.evidenceLinked, { linked: verifiedTimelineCount(state), total: timelineSlots.length })}</p><div className="button-row ending-actions"><button className="button" onClick={exportDossier} type="button">{uiCopy.casefile.exportDossier}</button><button className="button button-primary" onClick={onReset} type="button">{uiCopy.boot.reset}</button></div>{exportMessage && <p aria-live="polite" className={exportMessage.startsWith('Dossier export failed') ? 'error-text' : 'success-text'}>{exportMessage}</p>}</div>
+      <div className="ending-card"><AppIcon app="casefile" size={54} /><p className="eyebrow">{uiCopy.casefile.auditClosed}</p><h1>{ending.heading}</h1><p>{body}</p><p className="ending-meta">{formatCopy(uiCopy.casefile.evidenceLinked, { linked: verifiedTimelineCount(state), total: timelineSlots.length })}</p><p className="ending-rating">{uiCopy.casefile.independence}: <strong>{rating.rank}-RANK</strong> / {rating.label}</p><div className="button-row ending-actions"><button className="button" onClick={exportDossier} type="button">{uiCopy.casefile.exportDossier}</button><button className="button button-primary" onClick={onReset} type="button">{uiCopy.boot.reset}</button></div>{exportMessage && <p aria-live="polite" className={exportMessage.startsWith('Dossier export failed') ? 'error-text' : 'success-text'}>{exportMessage}</p>}</div>
     </main>
   );
 }
@@ -989,6 +1189,7 @@ export default function App() {
   const [crtEnabled, setCrtEnabled] = useState(true);
   const [highContrast, setHighContrast] = useState(false);
   const [largeText, setLargeText] = useState(false);
+  const [tutorialMode, setTutorialMode] = useState(false);
   const sound = useMemo(() => createSoundEngine(), []);
   const justMountedVault = useRef(false);
   const nextZ = useRef(10);
@@ -1030,7 +1231,12 @@ export default function App() {
 
   useEffect(() => {
     if (state.scene !== 'desktop') return;
-    const markActivity = () => dispatch({ type: 'USER_ACTIVITY' });
+    // A dispatch here re-renders the tree; on a <select> that resets the value
+    // between the native input and change events, so the choice is lost.
+    const markActivity = (event: Event) => {
+      if (event.target instanceof HTMLSelectElement) return;
+      dispatch({ type: 'USER_ACTIVITY' });
+    };
     window.addEventListener('pointerdown', markActivity);
     window.addEventListener('keydown', markActivity);
     window.addEventListener('input', markActivity);
@@ -1134,6 +1340,17 @@ export default function App() {
     return () => window.clearInterval(timer);
   }, [state.scene]);
 
+  useEffect(() => {
+    if (state.scene !== 'desktop') return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'F1') return;
+      event.preventDefault();
+      openApp('manual');
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [state.scene, openApp]);
+
   function focusApp(app: AppId) {
     const topZ = ++nextZ.current;
     setWindows((current) => current.map((item) => item.app === app ? { ...item, z: topZ } : item));
@@ -1203,6 +1420,15 @@ export default function App() {
     toggleLargeText: () => setLargeText((enabled) => !enabled),
   };
 
+  if (tutorialMode) {
+    return (
+      <TutorialCase
+        sound={sound}
+        onExit={() => setTutorialMode(false)}
+        onLaunchCampaign={() => { setTutorialMode(false); launch(); }}
+      />
+    );
+  }
   if (state.scene === 'ending' && state.ending) return <Ending state={state} onReset={reset} />;
   if (!storageReady) return <main className="boot-screen"><div className="boot-mark">{uiCopy.desktop.brandStart}</div><p>{uiCopy.boot.loading}</p></main>;
   if (state.scene === 'boot') {
@@ -1210,7 +1436,7 @@ export default function App() {
       <main className="boot-screen">
         <div className="boot-mark"><AegisMark size={42} /><span>{uiCopy.boot.os}</span></div>
         {!bootComplete ? <div className="boot-console"><p>{uiCopy.boot.recoveryFacility}</p><p>{uiCopy.boot.recoveryConsole}</p><p>{uiCopy.boot.checkingRecords}</p><div className="boot-progress"><span /></div></div> :
-          <section className="login-panel"><p className="eyebrow">{uiCopy.boot.incident}</p><h1>{uiCopy.boot.title}</h1><p>{uiCopy.boot.facility}</p><label>{uiCopy.boot.operatorAccount}<input aria-label={uiCopy.boot.accountAria} readOnly value="elena.vance" /></label><label>{uiCopy.boot.localPassword}<input aria-label={uiCopy.boot.passwordAria} readOnly type="password" value="aegis-recovery" /></label><button className="button button-primary" onClick={launch} type="button">{savedAvailable ? uiCopy.boot.continue : uiCopy.boot.signIn}</button>{savedAvailable && <button className="button" onClick={reset} type="button">{uiCopy.boot.reset}</button>}<p className="quiet">{uiCopy.boot.offline}</p></section>}
+          <section className="login-panel"><p className="eyebrow">{uiCopy.boot.incident}</p><h1>{uiCopy.boot.title}</h1><p>{uiCopy.boot.facility}</p><label>{uiCopy.boot.operatorAccount}<input aria-label={uiCopy.boot.accountAria} readOnly value="elena.vance" /></label><label>{uiCopy.boot.localPassword}<input aria-label={uiCopy.boot.passwordAria} readOnly type="password" value="aegis-recovery" /></label><button className="button button-primary" onClick={launch} type="button">{savedAvailable ? uiCopy.boot.continue : uiCopy.boot.signIn}</button>{savedAvailable && <button className="button" onClick={reset} type="button">{uiCopy.boot.reset}</button>}<div className="case-drives"><p className="eyebrow">SELECT CASE DRIVE</p><button className="button button-primary" onClick={() => setTutorialMode(true)} type="button">[RECOMMENDED] {tutorialCaseId} ({tutorialDuration})</button><button className="button" onClick={launch} type="button">CASE #001: SECTOR B4 BLACKOUT (35-45 Min Main Campaign)</button></div><p className="quiet">{uiCopy.boot.offline}</p></section>}
         {saveError && <p className="error-banner">{saveError}</p>}
       </main>
     );
@@ -1221,11 +1447,13 @@ export default function App() {
     crtEnabled ? 'crt-enabled' : '',
     highContrast ? 'high-contrast' : '',
     largeText ? 'large-text' : '',
+    state.intrusion.fakeSessionVisible ? 'crt-glitch' : '',
     state.intrusion.active && state.intrusion.elapsedSeconds % 18 < 2 ? 'cursor-hijack' : '',
   ].filter(Boolean).join(' ');
 
   return (
     <main className={desktopClass}>
+      <img alt="" aria-hidden className="desktop-wallpaper" onError={(event) => { event.currentTarget.style.display = 'none'; }} src={assetUrl('aegis_wallpaper.jpg')} />
       <div className="desktop-backdrop">
         <header className="desktop-topbar"><div className="brand"><AegisMark size={23} /><strong>{uiCopy.boot.brand}</strong><span>{uiCopy.desktop.recoveryStatus}</span></div><div className="topbar-status"><span className="online-dot" />{uiCopy.desktop.local}<span className="wall-clock">{clock}</span></div></header>
         <div aria-label={uiCopy.accessibility.desktopApplications} className="desktop-icons">
@@ -1233,7 +1461,7 @@ export default function App() {
         </div>
         <div className="desktop-watermark"><span>{uiCopy.boot.title}</span><small>{uiCopy.desktop.watermark}</small></div>
         <CaseStatus state={state} openApp={openApp} />
-        {windows.map((windowInfo) => <AppWindow key={windowInfo.app} windowInfo={windowInfo} state={state} dispatch={dispatch} focus={() => focusApp(windowInfo.app)} minimize={() => minimizeApp(windowInfo.app)} close={() => closeApp(windowInfo.app)} sound={sound} settings={settings} positionChange={(x, y) => updateWindowPosition(windowInfo.app, x, y)} onOpenAttachment={openAttachmentInExplorer} requestedArtifactId={requestedAttachmentId} consumeAttachmentRequest={consumeAttachmentRequest} />)}
+        {windows.map((windowInfo) => <AppWindow key={windowInfo.app} windowInfo={windowInfo} state={state} dispatch={dispatch} focus={() => focusApp(windowInfo.app)} minimize={() => minimizeApp(windowInfo.app)} close={() => closeApp(windowInfo.app)} sound={sound} settings={settings} positionChange={(x, y) => updateWindowPosition(windowInfo.app, x, y)} onOpenAttachment={openAttachmentInExplorer} requestedArtifactId={requestedAttachmentId} consumeAttachmentRequest={consumeAttachmentRequest} onOpenManual={() => openApp('manual')} />)}
         <footer className="taskbar">
           <button aria-label={uiCopy.accessibility.openStartMenu} className="start-button" onClick={() => openApp('explorer')} type="button"><AegisMark size={22} /> {uiCopy.desktop.brandStart}</button>
           <nav aria-label={uiCopy.accessibility.openApplications} className="taskbar-apps">{windows.map((item) => <button aria-pressed={!item.minimized} className={!item.minimized ? 'taskbar-item active' : 'taskbar-item'} key={item.app} onClick={() => item.minimized ? openApp(item.app) : minimizeApp(item.app)} type="button"><AppIcon app={item.app} size={18} />{appNames[item.app]}</button>)}</nav>

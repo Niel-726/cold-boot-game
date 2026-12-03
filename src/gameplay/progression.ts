@@ -98,7 +98,11 @@ function unlockHint(state: GameState, allowStalledHint = true): GameState {
   const failureTriggered = milestoneFailures >=
   config.timing.failedAttemptsToTrigger + state.hintTier * config.timing.failedAttemptsPerTier;
   const stalled = allowStalledHint && state.stallSeconds >= config.timing.stallHintSeconds;
-  const looping = state.repeatTrail.length >= config.timing.loopTriggerCount;
+  const trailCounts = new Map<string, number>();
+  for (const id of state.repeatTrail) trailCounts.set(id, (trailCounts.get(id) ?? 0) + 1);
+  const looping = state.repeatTrail.length >= config.timing.loopTriggerCount &&
+    trailCounts.size <= 3 &&
+    Math.max(0, ...trailCounts.values()) >= 3;
   if (!state.auditAssistUnlocked && (failureTriggered || stalled || looping)) {
     return { ...state, auditAssistUnlocked: true, hintTier: 1, secondsSinceHintTier: 0 };
   }
@@ -147,8 +151,21 @@ export function markProgress(state: GameState, update: Partial<GameState>): Game
   });
 }
 
-export function advanceClock(state: GameState, seconds: number): GameState {
-  if (seconds <= 0 || !Number.isFinite(seconds) || state.paused) return state;
+export interface IndependenceRating {
+  rank: 'S' | 'A' | 'B' | 'C';
+  label: string;
+}
+
+export function forensicIndependenceRating(state: GameState): IndependenceRating {
+  const failures = Object.values(state.failedAttempts).reduce((total, value) => total + value, 0);
+  const cost = state.hintsViewed + failures * 0.5;
+  if (cost === 0) return { rank: 'S', label: 'S-RANK / no field advisories, no failed attempts' };
+  if (cost <= 2) return { rank: 'A', label: 'A-RANK / minimal assistance, clean audit trail' };
+  if (cost <= 6) return { rank: 'B', label: 'B-RANK / some field advisories or retries' };
+  return { rank: 'C', label: 'C-RANK / heavy advisory use, review recommended' };
+}
+
+export function advanceClock(state: GameState, seconds: number): GameState {  if (seconds <= 0 || !Number.isFinite(seconds) || state.paused) return state;
   const idleSeconds = state.idleSeconds + seconds;
   const activeSeconds = Math.max(
     0,
