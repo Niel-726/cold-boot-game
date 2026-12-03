@@ -11,317 +11,292 @@
 #   ships: true               # false for a file only the build uses
 #   placeholder: true         # until it is replaced, with _ph before the extension; leave the line out otherwise
 
-# 39 placeholder personnel portraits. No image-generation model was available in this
-# environment, so these are procedurally drawn stand-ins, not AI photographs. Replace the
-# file and this record together when real portraits are generated.
-- path: assets/portrait_imani_okafor.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+# 39 personnel portraits cropped from the AI-generated contact sheet in this folder by
+# scripts/extract-employees.mjs. Re-run that script if the sheet is regenerated.
+- path: public/assets/portrait_imani_okafor.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_jun_park.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_jun_park.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_mara_chen.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_mara_chen.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_sofia_alvarez.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_sofia_alvarez.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_niko_petrov.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_niko_petrov.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_priya_raman.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_priya_raman.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_luca_moretti.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_luca_moretti.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_hana_sato.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_hana_sato.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_omar_haddad.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_omar_haddad.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_greta_lind.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_greta_lind.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_isaac_bell.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_isaac_bell.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_noor_rahman.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_noor_rahman.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_elias_romero.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_elias_romero.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_tess_morgan.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_tess_morgan.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_wei_lin.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_wei_lin.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_anika_bose.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_anika_bose.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_mateo_silva.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_mateo_silva.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_ruth_okoye.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_ruth_okoye.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_caleb_wright.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_caleb_wright.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_yara_haddad.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_yara_haddad.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_milan_kovac.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_milan_kovac.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_zoe_fischer.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_zoe_fischer.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_darius_cole.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_darius_cole.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_linh_tran.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_linh_tran.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_asha_ndlovu.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_asha_ndlovu.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_pavel_novak.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_pavel_novak.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_mina_park.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_mina_park.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_gabriel_costa.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_gabriel_costa.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_eve_sinclair.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_eve_sinclair.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_samira_yusuf.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_samira_yusuf.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_theo_anders.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_theo_anders.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_yuki_tanaka.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_yuki_tanaka.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_amara_mensah.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_amara_mensah.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_rafael_costa.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_rafael_costa.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_nell_brooks.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_nell_brooks.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_kofi_owusu.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_kofi_owusu.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_mira_jovanovic.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_mira_jovanovic.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_ben_adler.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
-  date: 2026-12-02
+- path: public/assets/portrait_ben_adler.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
   ships: true
-  placeholder: true
 
-- path: assets/portrait_leila_farouk.jpg
-  origin: code
-  tool: "scripts/generate-placeholders.cjs (node-canvas)"
-  model: "procedural draw"
+- path: public/assets/portrait_leila_farouk.jpg
+  origin: ai
+  tool: "AI-generated personnel contact sheet; cropped by scripts/extract-employees.mjs"
+  date: 2026-12-03
+  ships: true
+
+- path: assets/Employees.jpg
+  origin: ai
+  tool: "AI image generation (model not recorded)"
+  date: 2026-12-02
+  ships: false
+
+- path: public/assets/aegis_wallpaper.jpg
+  origin: ai
+  tool: "AI image generation (model not recorded); downscaled by scripts/optimize-assets.mjs"
   date: 2026-12-02
   ships: true
-  placeholder: true
+
+- path: public/assets/cctv_b4_0213.jpg
+  origin: ai
+  tool: "AI image generation (model not recorded); downscaled by scripts/optimize-assets.mjs"
+  date: 2026-12-02
+  ships: true
+
+- path: public/assets/cctv_b4_0214.jpg
+  origin: ai
+  tool: "AI image generation (model not recorded); downscaled by scripts/optimize-assets.mjs"
+  date: 2026-12-02
+  ships: true
+
+- path: public/assets/cctv_b4_0215.jpg
+  origin: ai
+  tool: "AI image generation (model not recorded); downscaled by scripts/optimize-assets.mjs"
+  date: 2026-12-02
+  ships: true
+
+- path: public/assets/cctv_corridor_0155.jpg
+  origin: ai
+  tool: "AI image generation (model not recorded); downscaled by scripts/optimize-assets.mjs"
+  date: 2026-12-02
+  ships: true
+
+- path: public/assets/portrait_vance.jpg
+  origin: ai
+  tool: "AI image generation (model not recorded); downscaled by scripts/optimize-assets.mjs"
+  date: 2026-12-02
+  ships: true
+
+- path: public/assets/portrait_mercer.jpg
+  origin: ai
+  tool: "AI image generation (model not recorded); downscaled by scripts/optimize-assets.mjs"
+  date: 2026-12-02
+  ships: true
+
+- path: public/assets/portrait_krell.jpg
+  origin: ai
+  tool: "AI image generation (model not recorded); downscaled by scripts/optimize-assets.mjs"
+  date: 2026-12-02
+  ships: true

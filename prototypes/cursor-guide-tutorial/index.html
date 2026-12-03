@@ -1,0 +1,201 @@
+<!-- PROTOTYPE - NOT FOR PRODUCTION
+Question: Does a cursor-following highlight + target spotlight + coach card teach a 3-step desktop loop without blocking the player?
+Date: 2026-12-03 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Prototype: Cursor Guide Tutorial</title>
+<style>
+  :root {
+    --screen: #07100d; --panel: #101b17; --raised: #17251f; --line: #395649;
+    --green: #8de8a8; --amber: #e4b85e; --red: #ef7771; --muted: #9ab0a1;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; color: #d3eadc; font: 13px/1.5 "Cascadia Mono", Consolas, monospace;
+    background:
+      linear-gradient(rgba(141,232,168,.10) 1px, transparent 1px) 0 0 / 34px 34px,
+      linear-gradient(90deg, rgba(141,232,168,.07) 1px, transparent 1px) 0 0 / 34px 34px,
+      radial-gradient(ellipse at 45% 35%, #123024 0%, var(--screen) 60%);
+    overflow: hidden; cursor: none; /* reticle replaces the pointer */
+  }
+  .topbar { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); background: rgba(7,16,13,.7); }
+  .topbar strong { letter-spacing: .08em; }
+  .badge { color: var(--amber); border: 1px solid var(--amber); padding: 1px 6px; font-size: 11px; }
+  .panels { display: flex; gap: 14px; padding: 22px; height: calc(100% - 42px); align-items: flex-start; }
+  .panel { flex: 1; min-width: 0; background: var(--panel); border: 1px solid var(--line); opacity: .45; transition: opacity .25s, border-color .25s; }
+  .panel.active { opacity: 1; border-color: var(--green); }
+  .panel h2 { margin: 0; padding: 8px 10px; font-size: 12px; letter-spacing: .08em; border-bottom: 1px solid var(--line); color: var(--muted); }
+  .panel .body { padding: 12px; }
+  .card { border: 1px solid var(--line); background: var(--raised); padding: 10px; margin-bottom: 10px; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px dashed var(--line); padding: 8px 0; }
+  button.action { background: #1d3329; color: var(--green); border: 1px solid var(--green); padding: 5px 10px; font: inherit; cursor: pointer; }
+  button.action:hover { background: var(--green); color: #07100d; }
+  input.cmd { width: 100%; background: #050b08; color: var(--green); border: 1px solid var(--line); padding: 7px; font: inherit; margin-top: 8px; }
+  .muted { color: var(--muted); }
+  .terminal { background: #050b08; border: 1px solid var(--line); padding: 8px; min-height: 64px; color: var(--green); white-space: pre-wrap; }
+  /* ---- the cursor guide ---- */
+  #reticle {
+    position: fixed; left: 0; top: 0; width: 30px; height: 30px; margin: -15px 0 0 -15px;
+    border: 2px solid rgba(228,184,94,.85); border-radius: 50%;
+    box-shadow: 0 0 10px rgba(228,184,94,.55), inset 0 0 8px rgba(228,184,94,.35);
+    pointer-events: none; z-index: 60; transition: border-color .12s, box-shadow .12s, transform .08s;
+  }
+  #reticle::after { content: ""; position: absolute; inset: 11px; background: var(--amber); border-radius: 50%; }
+  #reticle.near { border-color: var(--green); box-shadow: 0 0 16px var(--green), inset 0 0 10px var(--green); transform: scale(1.25); }
+  #reticle.near::after { background: var(--green); }
+  #spot {
+    position: fixed; left: 0; top: 0; border: 2px dashed var(--amber); border-radius: 6px;
+    box-shadow: 0 0 0 100vmax rgba(3,9,7,.55), 0 0 18px rgba(228,184,94,.5);
+    pointer-events: none; z-index: 40; transition: border-color .15s, box-shadow .15s; animation: pulse 1.4s ease-in-out infinite;
+  }
+  #spot.near { border-color: var(--green); box-shadow: 0 0 0 100vmax rgba(3,9,7,.65), 0 0 22px var(--green); }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 100vmax rgba(3,9,7,.55), 0 0 26px rgba(228,184,94,.85); } }
+  .coach {
+    position: fixed; right: 20px; bottom: 20px; width: 280px; z-index: 70;
+    background: var(--panel); border: 1px solid var(--amber); padding: 12px 14px;
+    box-shadow: 0 0 24px rgba(0,0,0,.6);
+  }
+  .coach .eyebrow { margin: 0 0 4px; color: var(--amber); font-size: 11px; letter-spacing: .1em; }
+  .coach p { margin: 4px 0; }
+  .coach .hint { color: var(--muted); font-size: 12px; }
+  .coach .row { border: 0; padding: 8px 0 0; }
+  .nudge { color: var(--red); min-height: 16px; font-size: 12px; }
+  .shake { animation: shake .3s; }
+  @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .won { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(3,9,7,.85); z-index: 80; }
+  .won .card { text-align: center; border-color: var(--green); padding: 28px 36px; }
+</style>
+</head>
+<body>
+  <div class="topbar"><strong>AEGIS // CURSOR GUIDE PROTOTYPE</strong><span class="badge">NOT FOR PRODUCTION</span></div>
+  <div class="panels">
+    <section class="panel" data-app="NetComm">
+      <h2>NETCOMM / INBOX</h2>
+      <div class="body">
+        <div class="card"><strong>Director: sandbox key split</strong><p class="muted">Half is in this mail. Pin the notice so CaseFile can read it.</p></div>
+        <div class="row"><span>Calibration notice</span><button class="action" data-target="pin" type="button">Pin to CaseFile</button></div>
+      </div>
+    </section>
+    <section class="panel" data-app="Explorer">
+      <h2>EXPLORER / RECYCLE BIN</h2>
+      <div class="body">
+        <div class="row"><span>memo_backup.txt</span><button class="action" data-target="restore" type="button">Restore</button></div>
+      </div>
+    </section>
+    <section class="panel" data-app="Terminal">
+      <h2>SH_PROMPT / TRAINING</h2>
+      <div class="body">
+        <div class="terminal" id="out">operator@training&gt; _</div>
+        <input class="cmd" id="cmd" placeholder="type a command..." />
+        <div class="row"><span class="muted">hint: repair the log</span><button class="action" data-target="run" type="button">Run</button></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="reticle"></div>
+  <div id="spot"></div>
+  <div class="coach">
+    <p class="eyebrow" id="eyebrow">STEP 1/3</p>
+    <p id="directive"></p>
+    <p class="hint" id="hint"></p>
+    <p class="nudge" id="nudge"></p>
+    <div class="row"><button class="action" id="skip" type="button">Skip step &gt;&gt;</button></div>
+  </div>
+
+<script>
+  // PROTOTYPE - NOT FOR PRODUCTION
+  const steps = [
+    { target: 'pin', app: 'NetComm', directive: 'Pin the director notice to CaseFile.', hint: 'The glowing control is the correct next click.' },
+    { target: 'restore', app: 'Explorer', directive: 'Restore memo_backup.txt from the Recycle Bin.', hint: 'Follow the cursor ring to the restored file.' },
+    { target: 'run', app: 'Terminal', directive: 'Type fsck and press Run to repair the log.', hint: 'The cursor ring turns green when you are on target.' },
+  ];
+  const metrics = { advances: 0, misclicks: 0, nudges: 0, stepStart: performance.now(), stepTimes: [] };
+  let step = 0;
+  let targetEl = null;
+
+  const $ = (s) => document.querySelector(s);
+  const reticle = $('#reticle'), spot = $('#spot');
+  const nudgeEl = $('#nudge');
+
+  function placeSpot() {
+    if (!targetEl) return;
+    const b = targetEl.getBoundingClientRect();
+    spot.style.left = (b.left - 8) + 'px';
+    spot.style.top = (b.top - 8) + 'px';
+    spot.style.width = (b.width + 16) + 'px';
+    spot.style.height = (b.height + 16) + 'px';
+  }
+
+  function setStep(i) {
+    step = i;
+    if (i >= steps.length) return win();
+    const s = steps[i];
+    document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.dataset.app === s.app));
+    targetEl = document.querySelector('[data-target="' + s.target + '"]');
+    $('#eyebrow').textContent = 'STEP ' + (i + 1) + '/' + steps.length + ' // ' + s.app.toUpperCase();
+    $('#directive').textContent = s.directive;
+    $('#hint').textContent = s.hint;
+    nudgeEl.textContent = '';
+    metrics.stepStart = performance.now();
+    placeSpot();
+  }
+
+  function advance() {
+    metrics.advances++;
+    metrics.stepTimes.push(Math.round(performance.now() - metrics.stepStart));
+    setStep(step + 1);
+  }
+
+  function nudge(msg) {
+    metrics.nudges++;
+    nudgeEl.textContent = msg;
+    nudgeEl.classList.remove('shake'); void nudgeEl.offsetWidth; nudgeEl.classList.add('shake');
+  }
+
+  document.addEventListener('mousemove', (e) => {
+    reticle.style.left = e.clientX + 'px';
+    reticle.style.top = e.clientY + 'px';
+    if (!targetEl) return;
+    const b = targetEl.getBoundingClientRect();
+    const near = Math.hypot(e.clientX - (b.left + b.width / 2), e.clientY - (b.top + b.height / 2)) < 80;
+    reticle.classList.toggle('near', near);
+    spot.classList.toggle('near', near);
+  });
+
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-target]');
+    if (!el) return;
+    if (el !== targetEl) { metrics.misclicks++; nudge('Not the current step. Follow the spotlight.'); return; }
+    if (step === 2 && !$('#cmd').value.toLowerCase().includes('fsck')) { nudge('Type fsck first, then Run.'); return; }
+    advance();
+  });
+
+  $('#skip').addEventListener('click', advance);
+
+  // terminal echo so the prototype feels alive
+  $('#cmd').addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    $('#out').textContent = 'operator@training> ' + $('#cmd').value + (/\bfsck\b/i.test($('#cmd').value) ? '\nfsck: CRC repaired. Training auth log readable.' : '\nsh_prompt: unknown command');
+  });
+
+  function win() {
+    const el = document.createElement('div');
+    el.className = 'won';
+    el.innerHTML = '<div class="card"><h1>CALIBRATION COMPLETE</h1><p class="muted">' +
+      metrics.advances + ' steps, ' + metrics.misclicks + ' misclicks, ' + metrics.nudges + ' nudges.</p>' +
+      '<p class="muted">step times (ms): ' + metrics.stepTimes.join(', ') + '</p></div>';
+    document.body.appendChild(el);
+    window.__protoDone = true;
+  }
+
+  window.__proto = { metrics, get step() { return step; } };
+  window.addEventListener('resize', placeSpot);
+  setStep(0);
+</script>
+</body>
+</html>
