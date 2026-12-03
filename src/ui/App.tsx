@@ -1012,7 +1012,6 @@ function CaseFile({ state, dispatch }: { state: GameState; dispatch: Dispatch<Pa
           <header><strong>{uiCopy.casefile.auditAssist}</strong><span>{state.auditAssistUnlocked ? `TIER ${state.hintTier}` : 'LOCKED'}</span></header>
           {visibleHints.map((hint, index) => <p key={index}>{hint}</p>)}
           {!state.auditAssistUnlocked && <p>{uiCopy.casefile.hiddenHint}</p>}
-          {state.auditAssistUnlocked && <button className="button" onClick={() => dispatch({ type: 'REVEAL_HINT' })} type="button">{uiCopy.casefile.hint}</button>}
         </section>
       </div>
       <div className="casefile-columns">
@@ -1087,7 +1086,6 @@ function caseDossierText(state: GameState): string {
     '',
     `Verified contradictions: ${verifiedTimelineCount(state)} / ${timelineSlots.length}`,
     `${uiCopy.casefile.independence}: ${rating.label}`,
-    `Field advisories viewed: ${state.hintsViewed}`,
     `Failed attempts logged: ${Object.values(state.failedAttempts).reduce((total, value) => total + value, 0)}`,
     `Cover-up retainer selected: ${state.retainerSelected ? 'yes' : 'no'}`,
     `Vault mounted: ${state.vaultMounted ? 'yes' : 'no'}`,

@@ -525,6 +525,42 @@ th { color: var(--amber); }
   .case-status-summary { display: none; }
   .file-viewer-dialog { padding: 12px; }
 }
+/* Tutorial shell, target brackets and the cursor halo. The halo is decorative:
+   it never replaces the real cursor and always sits behind the click target. */
+.tutorial-desktop { height: 100vh; min-height: 100vh; display: flex; flex-direction: column; overflow: hidden; background: var(--screen); }
+.tutorial-body { flex: 1; min-height: 0; display: flex; }
+.tutorial-icons { flex: 0 0 168px; width: 168px; display: flex; flex-direction: column; gap: 2px; padding: 10px 6px; border-right: 1px solid var(--line); background: rgba(3, 10, 7, .55); overflow-y: auto; }
+.tutorial-pane { position: relative; flex: 1; min-width: 0; min-height: 0; max-width: none; max-height: none; margin: 12px; resize: none; }
+.tutorial-scope { display: block; width: 100%; max-width: 360px; height: auto; margin: 6px 0; border: 1px solid var(--line); background: #050b08; }
+.manual-entries { display: grid; gap: 6px; margin-top: 8px; font-size: 11px; }
+.manual-entries p { margin: 0; }
+
+.tutorial-coach { position: fixed; inset: 0; z-index: 900; pointer-events: none; }
+.tutorial-reticle {
+  position: fixed; left: 0; top: 0; width: 30px; height: 30px; margin: -15px 0 0 -15px;
+  border: 2px solid rgba(228, 184, 94, .85); border-radius: 50%;
+  box-shadow: 0 0 10px rgba(228, 184, 94, .55), inset 0 0 8px rgba(228, 184, 94, .35);
+  opacity: 0; pointer-events: none; will-change: transform;
+  transition: opacity .12s, border-color .12s, box-shadow .12s, transform .08s;
+}
+.tutorial-reticle.visible { opacity: 1; }
+.tutorial-reticle::after { content: ""; position: absolute; inset: 11px; border-radius: 50%; background: var(--amber); }
+.tutorial-reticle.near { border-color: var(--green); box-shadow: 0 0 16px var(--green), inset 0 0 10px var(--green); transform: scale(1.25); }
+.tutorial-reticle.near::after { background: var(--green); }
+
+.tutorial-bracket { position: fixed; pointer-events: none; animation: tutorial-bracket-pulse 1.5s ease-in-out infinite; }
+.tutorial-bracket .bracket { position: absolute; width: 14px; height: 14px; border: 2px solid var(--amber); filter: drop-shadow(0 0 6px rgba(228, 184, 94, .7)); }
+.tutorial-bracket .tl { left: -2px; top: -2px; border-right: 0; border-bottom: 0; }
+.tutorial-bracket .tr { right: -2px; top: -2px; border-left: 0; border-bottom: 0; }
+.tutorial-bracket .bl { left: -2px; bottom: -2px; border-right: 0; border-top: 0; }
+.tutorial-bracket .br { right: -2px; bottom: -2px; border-left: 0; border-top: 0; }
+@keyframes tutorial-bracket-pulse { 50% { filter: drop-shadow(0 0 12px rgba(228, 184, 94, .95)); } }
+
+.tutorial-directive { position: fixed; z-index: 1; padding: 10px 12px; border: 1px solid var(--amber); background: rgba(9, 20, 14, .96); box-shadow: 0 10px 30px rgba(0, 0, 0, .6); pointer-events: none; }
+.tutorial-directive .eyebrow { margin: 0 0 4px; }
+.tutorial-directive p { margin: 4px 0; }
+.tutorial-directive .button-row { margin-top: 8px; flex-wrap: wrap; pointer-events: auto; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

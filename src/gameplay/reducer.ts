@@ -131,8 +131,9 @@ function tickIntrusion(state: GameState, seconds: number): GameState {
       state.intrusion.fakeSessionVisible ||
       (!state.intrusion.fakeSessionTriggered && secondsRemaining <= config.timing.fakeSessionAtRemaining),
     watchdogRunning:
-      state.intrusion.watchdogRunning ||
-      secondsRemaining <= config.timing.watchdogStartsAtRemaining,
+      !state.intrusion.firewallBlocked &&
+      (state.intrusion.watchdogRunning ||
+        secondsRemaining <= config.timing.watchdogStartsAtRemaining),
   };
   let terminalOutput = [...state.terminalOutput];
   let lastWallMessage = state.lastWallMessage;
@@ -302,9 +303,6 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       });
       return evaluateProgress(next);
     }
-    case 'REVEAL_HINT':
-      if (!state.auditAssistUnlocked || state.hintTier < 1) return state;
-      return { ...state, hintsViewed: state.hintsViewed + 1 };
     case 'TICK': {
       const timed = advanceClock(state, action.seconds);
       return tickIntrusion(timed, action.seconds);

@@ -249,3 +249,65 @@ test('keeps the other application workflows available', async ({ page }) => {
   await expect(page.getByRole('region', { name: 'CaseFile window' }).getByText(/INCIDENT TIMELINE/)).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+async function openTutorial(page: Page) {
+  await page.goto(build);
+  await expect(page.getByRole('heading', { name: 'COLD BOOT' })).toBeVisible({ timeout: 6000 });
+  await page.getByRole('button', { name: /CASE #000/ }).click();
+  await expect(page.locator('.tutorial-desktop')).toBeVisible();
+  await expect(page.locator('.tutorial-directive')).toContainText('STEP 1/7');
+}
+
+test('guides all seven tutorial steps with a non-blocking cursor halo', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+  await openTutorial(page);
+
+  // The native cursor stays visible; the halo is a pointer-events:none overlay.
+  expect(await page.evaluate(() => getComputedStyle(document.body).cursor)).not.toBe('none');
+  const pin = page.getByRole('button', { name: 'Pin to CaseFile' });
+  const pinBox = await pin.boundingBox();
+  expect(pinBox).not.toBeNull();
+  await page.mouse.move(pinBox!.x + pinBox!.width / 2, pinBox!.y + pinBox!.height / 2);
+  await expect(page.locator('.tutorial-reticle')).toHaveClass(/near/);
+  expect(await page.locator('.tutorial-bracket').evaluate((element) => getComputedStyle(element).pointerEvents)).toBe('none');
+
+  const eyebrow = page.locator('.tutorial-directive .eyebrow');
+  await pin.click();
+  await expect(eyebrow).toContainText('STEP 2/7');
+
+  await page.getByRole('button', { name: 'Restore' }).click();
+  await expect(eyebrow).toContainText('STEP 3/7');
+
+  await page.getByRole('checkbox', { name: 'Show .dot files' }).check();
+  await page.locator('.file-row').filter({ hasText: '.cipher_note' }).getByRole('button', { name: 'Open' }).click();
+  await expect(eyebrow).toContainText('STEP 4/7');
+
+  const terminal = page.locator('#tutorial-command');
+  await terminal.fill('grep gateway /var/log');
+  await terminal.press('Enter');
+  await terminal.fill('fsck /var/log/test_auth.corrupt');
+  await terminal.press('Enter');
+  await expect(eyebrow).toContainText('STEP 5/7');
+
+  await page.getByRole('button', { name: 'Inspect header' }).click();
+  const bandpass = page.locator('[data-tutorial-target="tut-frequency"]');
+  for (let index = 0; index < 10; index += 1) await bandpass.press('ArrowRight');
+  await expect(eyebrow).toContainText('STEP 6/7');
+
+  await page.locator('.tutorial-icons').getByRole('button', { name: 'sh_prompt' }).click();
+  await terminal.fill('mount /sandbox');
+  await terminal.press('Enter');
+  await page.locator('.tutorial-icons').getByRole('button', { name: 'TaskMonitor' }).click();
+  await page.getByRole('button', { name: 'Block C2' }).click();
+  await page.getByRole('button', { name: /Terminate PID 9001/ }).click();
+  await expect(eyebrow).toContainText('STEP 7/7');
+
+  const slots = page.locator('.verdict-slot select');
+  await slots.nth(0).selectOption({ index: 1 });
+  await slots.nth(1).selectOption({ index: 1 });
+  await page.getByRole('button', { name: 'Complete Calibration' }).click();
+  await expect(page.getByRole('heading', { name: 'CALIBRATION COMPLETE' })).toBeVisible();
+  expect(errors).toEqual([]);
+});

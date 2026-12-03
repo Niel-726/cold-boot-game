@@ -80,7 +80,6 @@ export type GameAction =
   | { type: 'SET_NOTES'; notes: string }
   | { type: 'COMMAND'; command: string }
   | { type: 'AUDIO_FILTER'; track: 'local' | 'remote'; frequency: number }
-  | { type: 'REVEAL_HINT' }
   | { type: 'TICK'; seconds: number }
   | { type: 'DISMISS_FAKE_SESSION' }
   | { type: 'SUBMIT_COVERUP' }

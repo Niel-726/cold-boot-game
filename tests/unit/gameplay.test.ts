@@ -231,6 +231,24 @@ describe('intrusion clock', () => {
     expect(state.intrusion.activePid).toBe(intrusion.respawnPid);
   });
 
+  it('keeps the watchdog isolated when the C2 route is blocked late in the countdown', () => {
+    const initial = createInitialState();
+    let state = {
+      ...initial,
+      vaultMounted: true,
+      intrusion: {
+        ...initial.intrusion,
+        active: true,
+        activePid: intrusion.initialPid,
+        secondsRemaining: config.timing.watchdogStartsAtRemaining,
+      },
+    };
+    state = executeTerminalCommand(state, `firewall --block ${intrusion.c2Address}`).state;
+    state = gameReducer(state, { type: 'TICK', seconds: 1 });
+    expect(state.intrusion.firewallBlocked).toBe(true);
+    expect(state.intrusion.watchdogRunning).toBe(false);
+  });
+
   it('does not restore an invalid save as a playable session', () => {
     expect(gameStateFromUnknown({ schemaVersion: 999, scene: 'desktop' })).toBeNull();
   });

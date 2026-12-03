@@ -215,7 +215,6 @@ export const uiCopy = {
     mismatch: 'SUBMIT MISMATCHED REPORT',
     empty: 'Pin artifacts from Explorer, NetComm, Intranet, or Inspectra to link them here.',
     notes: 'Investigation notes',
-    hint: 'REVEAL FIELD ADVISORY',
     hiddenHint: 'No field advisory triggered.',
     auditAssist: 'AUDIT ASSIST',
     independence: 'Forensic Independence Rating',
