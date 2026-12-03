@@ -49,6 +49,7 @@ interface DesktopSettings {
   toggleCrt: () => void;
   toggleContrast: () => void;
   toggleLargeText: () => void;
+  resetInvestigation: () => void;
 }
 
 const appNames: Record<AppId, string> = {
@@ -380,6 +381,7 @@ function AppWindow({
 }
 
 function Settings({ settings }: { settings: DesktopSettings }) {
+  const [confirmReset, setConfirmReset] = useState(false);
   return (
     <div className="app-pane settings-app">
       <p className="pane-intro">{uiCopy.settings.title}</p>
@@ -399,6 +401,17 @@ function Settings({ settings }: { settings: DesktopSettings }) {
         <label className="settings-toggle"><input checked={settings.crtEnabled} onChange={settings.toggleCrt} type="checkbox" />{uiCopy.settings.crt}</label>
         <label className="settings-toggle"><input checked={settings.highContrast} onChange={settings.toggleContrast} type="checkbox" />{uiCopy.settings.contrast}</label>
         <label className="settings-toggle"><input checked={settings.largeText} onChange={settings.toggleLargeText} type="checkbox" />{uiCopy.settings.largeText}</label>
+      </section>
+      <section className="settings-section">
+        <h2>{uiCopy.settings.investigation}</h2>
+        <p className="quiet">{uiCopy.settings.resetHint}</p>
+        <button
+          className={confirmReset ? 'button button-danger' : 'button'}
+          onClick={() => { if (confirmReset) settings.resetInvestigation(); else setConfirmReset(true); }}
+          type="button"
+        >
+          {confirmReset ? uiCopy.settings.resetConfirm : uiCopy.settings.reset}
+        </button>
       </section>
     </div>
   );
@@ -1416,6 +1429,7 @@ export default function App() {
     toggleCrt: () => setCrtEnabled((enabled) => !enabled),
     toggleContrast: () => setHighContrast((enabled) => !enabled),
     toggleLargeText: () => setLargeText((enabled) => !enabled),
+    resetInvestigation: () => { void reset(); },
   };
 
   if (tutorialMode) {

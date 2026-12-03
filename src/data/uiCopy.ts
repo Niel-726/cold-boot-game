@@ -122,6 +122,10 @@ export const uiCopy = {
     contrast: 'High contrast',
     largeText: 'Large text',
     description: 'These controls affect the simulated desktop only.',
+    investigation: 'Investigation',
+    reset: 'RESET INVESTIGATION',
+    resetConfirm: 'CONFIRM RESET - DISCARD PROGRESS',
+    resetHint: 'Clears the saved case and returns to the boot screen. This cannot be undone.',
   },
   netcomm: {
     title: 'Mail and archived team chat',

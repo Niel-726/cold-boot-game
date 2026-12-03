@@ -23,7 +23,7 @@ Stage: Release candidate hardening on `release/v0.1.0`. No `production/stage.txt
 ## Checks that pass
 
 - `npm run test:unit` — 17/17
-- `npm run test:e2e` — 9/9, no console errors
+- `npm run test:e2e` — 10/10, no console errors
 - `npm run validate:clues` — 29 dependency nodes, 4 timeline slots, 6 ending paths
 - `npx tsc --noEmit`, `npm run build`, `npm run build:single`
 - No Unicode emoji in `src/`

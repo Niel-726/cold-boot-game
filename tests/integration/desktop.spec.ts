@@ -160,6 +160,17 @@ test('keeps the case panel, Settings, and app windows usable at compact resoluti
   expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(402);
 });
 
+test('clears the saved investigation from Settings and returns to the boot screen', async ({ page }) => {
+  await openDesktop(page);
+  await page.locator('.taskbar').getByRole('button', { name: 'SETTINGS' }).click();
+  const settings = page.getByRole('region', { name: 'Settings window' });
+  await settings.getByRole('button', { name: 'RESET INVESTIGATION' }).click();
+  await settings.getByRole('button', { name: /CONFIRM RESET/ }).click();
+
+  await expect(page.getByRole('button', { name: /CASE #000/ })).toBeVisible();
+  expect(await page.evaluate(() => window.localStorage.getItem('cold-boot-save-v1'))).toBeNull();
+});
+
 test('runs sh_prompt commands without React effect errors', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
