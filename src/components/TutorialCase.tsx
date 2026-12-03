@@ -242,7 +242,7 @@ export default function TutorialCase({
                 </div>
                 <form className="terminal-form" onSubmit={runCommand}>
                   <label htmlFor="tutorial-command">operator@training&gt;</label>
-                  <input data-tutorial-target="tut-terminal" id="tutorial-command" onChange={(event) => setTerminalInput(event.target.value)} value={terminalInput} />
+                  <input autoFocus data-tutorial-target="tut-terminal" id="tutorial-command" onChange={(event) => setTerminalInput(event.target.value)} value={terminalInput} />
                   <button className="button button-primary" type="submit">Run</button>
                 </form>
               </div>
@@ -263,9 +263,8 @@ export default function TutorialCase({
                   <p className={tuned ? 'success-text' : 'quiet'}>{tuned ? `Carrier isolated. Recovered fragment: ${tutorialCredentials.audioKeyHalf}` : 'Tune until clarity peaks at 1100 Hz.'}</p>
                 </section>
                 <section className="manual-entries">
-                  <h3>CCTV / 2.5x</h3>
-                  <label>Frame<input max="2" min="0" step="1" type="range" /></label>
-                  <p className="quiet">Rack 04 frames 02:13:40 / 02:14:15 / 02:14:52. Hover the still to engage the 2.5x lens.</p>
+                  <h3>CCTV / RACK 04</h3>
+                  <p className="quiet">Frames 02:13:40 / 02:14:15 / 02:14:52. The bench lens is 2.5x; the live case uses the full scrubbable player.</p>
                 </section>
               </div>
             )}
@@ -314,7 +313,7 @@ export default function TutorialCase({
         <button className="start-button" onClick={() => setActiveApp('netcomm')} type="button">AegisOS</button>
         <nav aria-label="Tutorial taskbar" className="taskbar-apps">
           {(['netcomm', 'explorer', 'terminal', 'inspectra', 'monitor', 'casefile'] as TutorialApp[]).map((app) => (
-            <button className="taskbar-item" key={app} onClick={() => setActiveApp(app)} type="button">{appLabels[app]}</button>
+            <button className={activeApp === app ? 'taskbar-item active' : 'taskbar-item'} key={app} onClick={() => setActiveApp(app)} type="button">{appLabels[app]}</button>
           ))}
         </nav>
         <div className="system-tray">

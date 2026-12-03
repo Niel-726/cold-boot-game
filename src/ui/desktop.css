@@ -255,7 +255,10 @@ button:disabled { cursor: not-allowed; opacity: .45; }
   background: #09130e;
   padding: 7px;
 }
-.toolbar input { min-width: 130px; }
+.toolbar input:not([type="checkbox"]):not([type="range"]) { min-width: 130px; }
+/* The control styling above must not inflate checkboxes, radios or sliders. */
+input[type="checkbox"], input[type="radio"] { min-width: 0; width: auto; padding: 0; border: 0; background: none; accent-color: var(--green); }
+input[type="range"] { width: auto; }
 select { max-width: 100%; }
 input[type="range"] { padding: 0; accent-color: var(--green); }
 .tab-row { flex-wrap: wrap; gap: 3px; }
@@ -525,15 +528,32 @@ th { color: var(--amber); }
   .case-status-summary { display: none; }
   .file-viewer-dialog { padding: 12px; }
 }
-/* Tutorial shell, target brackets and the cursor halo. The halo is decorative:
-   it never replaces the real cursor and always sits behind the click target. */
-.tutorial-desktop { height: 100vh; min-height: 100vh; display: flex; flex-direction: column; overflow: hidden; background: var(--screen); }
+/* Tutorial shell, target brackets and the cursor halo. The tutorial is a page, not a
+   desktop, so the header and taskbar take layout space instead of floating over it. */
+.tutorial-desktop { height: 100vh; display: flex; flex-direction: column; overflow: hidden; background: var(--screen); }
+.tutorial-desktop > .desktop-topbar { position: static; flex: 0 0 auto; }
+.tutorial-desktop > .taskbar { position: static; flex: 0 0 auto; }
 .tutorial-body { flex: 1; min-height: 0; display: flex; }
-.tutorial-icons { flex: 0 0 168px; width: 168px; display: flex; flex-direction: column; gap: 2px; padding: 10px 6px; border-right: 1px solid var(--line); background: rgba(3, 10, 7, .55); overflow-y: auto; }
+.tutorial-icons { flex: 0 0 176px; width: 176px; display: flex; flex-direction: column; gap: 2px; padding: 10px 8px; border-right: 1px solid var(--line); background: rgba(3, 10, 7, .55); overflow-y: auto; }
+.tutorial-icons .nav-item { padding: 9px 8px; border-left: 2px solid transparent; }
+.tutorial-icons .nav-item.selected { border-left-color: var(--green); }
+
 .tutorial-pane { position: relative; flex: 1; min-width: 0; min-height: 0; max-width: none; max-height: none; margin: 12px; resize: none; }
-.tutorial-scope { display: block; width: 100%; max-width: 360px; height: auto; margin: 6px 0; border: 1px solid var(--line); background: #050b08; }
-.manual-entries { display: grid; gap: 6px; margin-top: 8px; font-size: 11px; }
+.tutorial-pane .window-content { display: flex; flex-direction: column; }
+.tutorial-pane .window-content > * { flex: 1; min-height: 0; }
+.tutorial-pane .file-row { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 5px 8px; }
+.tutorial-pane .file-row .button { min-height: 24px; padding: 2px 12px; font-size: 10px; letter-spacing: .06em; }
+.tutorial-pane .toolbar { justify-content: flex-start; gap: 8px; padding: 6px 0; }
+.tutorial-pane .toolbar .checkbox-label { margin-left: auto; }
+.tutorial-pane .verdict-slot { grid-template-columns: minmax(120px, 180px) minmax(0, 1fr); max-width: 620px; }
+.tutorial-pane h3 { margin: 14px 0 6px; color: var(--green); font-size: 11px; letter-spacing: .08em; }
+
+.tutorial-scope { display: block; width: 100%; max-width: 360px; height: auto; margin: 2px 0; border: 1px solid var(--line); background: #050b08; }
+.manual-entries { display: grid; justify-items: start; gap: 8px; margin-top: 12px; padding: 10px 12px; border: 1px solid #2f4a39; background: rgba(3, 11, 7, .4); font-size: 11px; }
+.manual-entries h3 { margin: 0; color: var(--green); font-size: 11px; letter-spacing: .08em; }
 .manual-entries p { margin: 0; }
+.manual-entries label { display: flex; align-items: center; gap: 8px; width: 100%; font-size: 10px; color: #c6ddce; }
+.manual-entries input[type="range"] { flex: 1 1 160px; min-width: 100px; max-width: 380px; }
 
 .tutorial-coach { position: fixed; inset: 0; z-index: 900; pointer-events: none; }
 .tutorial-reticle {
@@ -556,10 +576,17 @@ th { color: var(--amber); }
 .tutorial-bracket .br { right: -2px; bottom: -2px; border-left: 0; border-top: 0; }
 @keyframes tutorial-bracket-pulse { 50% { filter: drop-shadow(0 0 12px rgba(228, 184, 94, .95)); } }
 
-.tutorial-directive { position: fixed; z-index: 1; padding: 10px 12px; border: 1px solid var(--amber); background: rgba(9, 20, 14, .96); box-shadow: 0 10px 30px rgba(0, 0, 0, .6); pointer-events: none; }
-.tutorial-directive .eyebrow { margin: 0 0 4px; }
-.tutorial-directive p { margin: 4px 0; }
-.tutorial-directive .button-row { margin-top: 8px; flex-wrap: wrap; pointer-events: auto; }
+.tutorial-directive { position: fixed; z-index: 1; padding: 12px 14px; border: 1px solid var(--amber); border-left: 3px solid var(--amber); background: rgba(9, 20, 14, .97); box-shadow: 0 10px 30px rgba(0, 0, 0, .6); pointer-events: none; }
+.tutorial-directive .eyebrow { margin: 0 0 6px; color: var(--green); }
+.tutorial-directive p { margin: 0 0 10px; font-size: 11px; line-height: 1.5; }
+.tutorial-directive .button-row { margin: 0; gap: 6px; flex-wrap: wrap; pointer-events: auto; }
+.tutorial-directive .button { min-height: 26px; padding: 3px 10px; font-size: 10px; }
+
+@media (max-width: 900px) {
+  .tutorial-icons { flex-basis: 128px; width: 128px; }
+  .tutorial-icons .nav-item { font-size: 9px; }
+  .tutorial-pane .verdict-slot { grid-template-columns: minmax(0, 1fr); max-width: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

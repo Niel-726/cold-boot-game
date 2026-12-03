@@ -23,37 +23,48 @@ export default function TutorialCoach({
   const rectRef = useRef<Rect | null>(null);
   const reticleRef = useRef<HTMLDivElement>(null);
 
-  // Measure the live target once it mounts, then refresh on scroll/resize instead of every frame.
+  // Measure the live target, then re-measure whenever the DOM changes (app or step switches)
+  // and on scroll/resize. A same-value guard keeps the observer from looping on our own render.
   useEffect(() => {
     let frame = 0;
     let found = false;
     const measure = () => {
       const element = document.querySelector(`[data-tutorial-target="${targetId}"]`);
-      if (!element) {
-        rectRef.current = null;
-        setRect(null);
-        return;
-      }
-      const box = element.getBoundingClientRect();
-      const next = { left: box.left, top: box.top, width: box.width, height: box.height };
+      const box = element?.getBoundingClientRect();
+      const next = box
+        ? { left: box.left, top: box.top, width: box.width, height: box.height }
+        : null;
+      if (!next) found = false;
+      const previous = rectRef.current;
+      if (
+        next?.left === previous?.left &&
+        next?.top === previous?.top &&
+        next?.width === previous?.width &&
+        next?.height === previous?.height
+      ) return;
       rectRef.current = next;
       setRect(next);
-      found = true;
     };
-    const poll = () => {
-      if (found) return;
+    const tick = () => {
+      frame = 0;
       measure();
-      frame = window.requestAnimationFrame(poll);
+      if (!found) frame = window.requestAnimationFrame(tick);
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(tick);
     };
     measure();
-    if (!found) frame = window.requestAnimationFrame(poll);
-    const refresh = () => measure();
-    window.addEventListener('resize', refresh);
-    window.addEventListener('scroll', refresh, true);
+    found = rectRef.current !== null;
+    if (!found) schedule();
+    const observer = new MutationObserver(schedule);
+    observer.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('scroll', schedule, true);
     return () => {
       window.cancelAnimationFrame(frame);
-      window.removeEventListener('resize', refresh);
-      window.removeEventListener('scroll', refresh, true);
+      observer.disconnect();
+      window.removeEventListener('resize', schedule);
+      window.removeEventListener('scroll', schedule, true);
     };
   }, [targetId]);
 
@@ -77,14 +88,20 @@ export default function TutorialCoach({
     return () => window.removeEventListener('pointermove', onMove);
   }, []);
 
-  const cardWidth = 236;
-  const cardLeftFallback = Math.max(184, window.innerWidth - cardWidth - 20);
+  const cardWidth = 264;
+  const cardHeight = 136;
+  const gap = 10;
+  const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(value, max));
   const cardLeft = rect
-    ? rect.left + rect.width + cardWidth + 24 < window.innerWidth
-      ? rect.left + rect.width + 12
-      : Math.max(8, rect.left - cardWidth - 12)
-    : cardLeftFallback;
-  const cardTop = rect ? Math.max(8, Math.min(rect.top, window.innerHeight - 150)) : 56;
+    ? clamp(rect.left, 8, Math.max(8, window.innerWidth - cardWidth - 8))
+    : 192;
+  // Prefer below the target, then above it, so the card never hides the control it points at.
+  // With no target in view, park it bottom-left of the pane, clear of the toolbar and controls.
+  const cardTop = rect
+    ? rect.top + rect.height + gap + cardHeight <= window.innerHeight - 8
+      ? rect.top + rect.height + gap
+      : Math.max(8, rect.top - cardHeight - gap)
+    : Math.max(56, window.innerHeight - cardHeight - 60);
   const bracketStyle = rect
     ? { left: rect.left - 6, top: rect.top - 6, width: rect.width + 12, height: rect.height + 12 }
     : undefined;

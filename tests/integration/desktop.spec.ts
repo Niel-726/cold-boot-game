@@ -291,7 +291,18 @@ test('guides all seven tutorial steps with a non-blocking cursor halo', async ({
   await page.getByRole('button', { name: 'Restore' }).click();
   await expect(eyebrow).toContainText('STEP 3/7');
 
+  // The header must take layout space above the app nav, not float over it.
+  const topbar = await page.locator('.tutorial-desktop > .desktop-topbar').boundingBox();
+  const nav = await page.locator('.tutorial-icons').boundingBox();
+  expect(topbar!.y + topbar!.height).toBeLessThanOrEqual(nav!.y);
+
+  // A file name gets the row, and its Open button stays compact on the right.
   await page.getByRole('checkbox', { name: 'Show .dot files' }).check();
+  const row = page.locator('.tutorial-pane .file-row').first();
+  const nameBox = await row.locator('.file-name').boundingBox();
+  const openBox = await row.getByRole('button', { name: 'Open' }).boundingBox();
+  expect(nameBox!.width).toBeGreaterThan(openBox!.width * 2);
+
   await page.locator('.file-row').filter({ hasText: '.cipher_note' }).getByRole('button', { name: 'Open' }).click();
   await expect(eyebrow).toContainText('STEP 4/7');
 
