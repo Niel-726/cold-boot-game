@@ -11,7 +11,14 @@ Stage: Release candidate hardening on `release/v0.1.0`. No `production/stage.txt
 |---|---|
 | Production → Polish | PASS — open bugs fixed, 17/17 unit, 9/9 e2e |
 | Polish → Release | CONCERNS — no human playtest report yet; asset, provenance and brief work is done |
-| Release | FAIL — no signed RC, no zip, no store page |
+| Release | CONCERNS — RC built (`build/COLD-BOOT-web.zip`, 1.26 MB) and gates green; blocked only on the playtest and a store page |
+
+## Release candidate (2026-12-03)
+
+- `build/COLD-BOOT-web.zip` — 48 entries (1.26 MB): `index.html` plus `assets/` at the root, relative paths, no server needed. Gitignored.
+- Smoke: boot → sign-in → retainer notice → desktop → tutorial (7/7 steps) → Explorer, NetComm, Intranet, Inspectra, TaskMonitor, CaseFile, sh_prompt → ending screen render, all covered by `tests/integration/desktop.spec.ts`.
+- Ending reachability for all 6 paths is proven at the logic layer by `scripts/validate-clues.ts`, not by UI clicks.
+- Screenshots for the store page: `design/shot-desktop.png`, `design/shot-directory.png`.
 
 ## Checks that pass
 
