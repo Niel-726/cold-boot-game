@@ -119,6 +119,7 @@ export interface WorldData {
     watchdogPid: number;
     respawnPid: number;
     c2Address: string;
+    pressAddress: string;
     relayAddress: string;
   };
   securityAnswers: { pet: string; outpost: string; graduationYear: string };
@@ -255,7 +256,7 @@ function isWorldData(value: unknown): value is WorldData {
   const intrusionValues = value.intrusion;
   const gameInfo = value.gameMetadata;
   return ['initialPid', 'watchdogPid', 'respawnPid'].every((key) => typeof intrusionValues[key] === 'number') &&
-    ['c2Address', 'relayAddress'].every((key) => typeof intrusionValues[key] === 'string') &&
+    ['c2Address', 'pressAddress', 'relayAddress'].every((key) => typeof intrusionValues[key] === 'string') &&
     hasStrings(value.securityAnswers, ['pet', 'outpost', 'graduationYear']) &&
     hasStrings(value.accessCredentials, ['relay', 'vault', 'xorKey']) &&
     hasStrings(value.audioPhraseParts, ['local', 'remote']) &&

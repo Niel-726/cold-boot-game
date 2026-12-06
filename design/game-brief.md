@@ -22,13 +22,13 @@ AegisOS boots into a local login screen. After sign-in, the player searches Vanc
 1. **Recovery:** Find Dr. Elena Vance’s trail, restore the deleted handoff and recover her account using three independent facts.
 2. **Alibi and pivot:** Cross-check badge access, environmental telemetry, power draw, print logs, CCTV and chat. Scan the in-game subnet and derive the relay credential from the employee directory, chat and Policy 9.4.
 3. **Decrypt:** Repair `auth_dump.corrupt`, decode its Base64 payload, inspect the spoofed archive header, decrypt the fraud manifest and isolate both halves of a split audio passphrase.
-4. **Intrusion and verdict:** Mount `/vault` to start the wiper countdown. Throttle the process, block its simulated control route, and terminate the active PID—or transmit a selected archive before the wipe. Reconstruct the four-event incident timeline, then submit only after at least three contradictions are verified and `/vault` is mounted or Mercer’s cover-up retainer is explicitly accepted.
+4. **Intrusion and verdict:** Decrypting the fraud manifest starts the wiper countdown. Block its simulated control route, throttle the process once, and terminate the active PID; the press node address is only recoverable from the manifest. Reconstruct the four-event incident timeline, mount `/vault` with the split audio passphrase, then submit. The report is graded once on submission: three correct links are required, and a wrong link produces the incomplete audit.
 
 ## Endings
 - **Corporate Cover-Up:** After the intrusion is stopped, submit a supported but sanitized report that blames the night technician.
-- **Whistleblower Leak:** Send the fraud-only archive to the simulated press node before the countdown expires; employee biometrics stay protected.
-- **Scorched Leak:** Send the unredacted biometric archive as well, exposing the facility’s wrongdoing while harming the employees whose data was stolen.
-- **Incomplete Audit:** Submit mismatched evidence or let the vault be wiped.
+- **Whistleblower Leak:** Send the fraud-only archive to the simulated press node after the route is blocked and the wiper is dead; employee biometrics stay protected.
+- **Scorched Leak:** Send the unredacted biometric archive as well, exposing the facility’s wrongdoing while harming the employees whose data was stolen, including scapegoated technician Tariq Krell.
+- **Incomplete Audit:** Submit a timeline with a wrong link, or let the vault be wiped.
 
 ## Apps and interactions
 - **Explorer:** Browse `/home/vance`, `/home/shared`, `/var/log`, `/tmp`, `/relay` and `/vault`; hidden files, file metadata, Recycle Bin and handoff recovery. Open or double-click a file for a centered preview of its metadata and text; previews do not invent image thumbnails. Archives expose their manifest and NetComm attachments open directly at their Explorer location.
@@ -37,7 +37,7 @@ AegisOS boots into a local login screen. After sign-in, the player searches Vanc
 - **Intranet:** Local wiki, 42-person employee directory with AI-generated ID portraits, shift roster, cached browser history and three-question reset portal.
 - **Inspectra:** Generated CCTV with timestamp, zoom and three scrubbable CAM-04 frames (`02:13:40`, `02:14:15`, `02:14:52`); AI-generated ID portraits; synthesized, filterable audio with clear pulse patterns and a visual signal-clarity display that remains useful while muted, tuned around 1450 Hz and 2150 Hz; spoofed extension and magic-byte inspection.
 - **TaskMonitor:** Process list with remote-IP visibility during the live intrusion, wiper timer, brief window-minimization/cursor-jolt events, one-time throttle, watchdog respawn and process termination.
-- **CaseFile:** Four timeline evidence slots (`01:19`, `01:55`, `02:10`, `02:14`) with automated alibi/telemetry contradiction alerts; selector-based evidence linking, notes, adaptive AuditAssist hints, a gated final verdict and archive choice.
+- **CaseFile:** Four timeline evidence slots (`01:19`, `01:55`, `02:10`, `02:14`); links are graded on submission rather than per slot. Selector-based evidence linking, notes, adaptive AuditAssist hints (with the solution behind an explicit confirmation), a gated final verdict and archive choice.
 - **Onboarding and accessibility:** First boot opens a Contractor Retainer SOP notice that directs players to NetComm and Explorer. A persistent desktop case panel presents the incident, current objective, milestone progress and first lead, with a launcher for the relevant app. AuditAssist’s stall timer advances only after recent activity, so 30 seconds of inactivity pauses hint escalation. Window dragging is frame-throttled and clamped to the desktop.
 - **Settings:** A dedicated window contains system volume, CRT scanlines, high contrast and large-text controls. The taskbar keeps audio mute, pause, shutdown and clock controls.
 - **Ending and export:** The ending screen exports a forensic dossier as a local `.txt` file in Tauri, with a browser-download fallback. The AegisOS Shut Down action closes the native Tauri window; browser mode remains a local simulation.

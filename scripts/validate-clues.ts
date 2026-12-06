@@ -214,8 +214,9 @@ function buildActThree(): GameState {
   state = open(state, 'relay_backup');
   state = gameReducer(state, { type: 'AUDIO_FILTER', track: 'remote', frequency: config.audio.remoteVaultPhraseHz });
   assert(state.fullVaultPhraseReady && state.fullVaultPhrase === accessCredentials.vault, 'The two audio filters did not produce the configured vault phrase.');
+  assert(state.intrusion.active, 'Decrypting the manifest did not start the live intrusion.');
   state = command(state, `mount /vault ${accessCredentials.vault}`);
-  assert(state.vaultMounted && state.intrusion.active, 'Mounting the vault did not start the live intrusion.');
+  assert(state.vaultMounted, 'The vault did not mount after the audio phrase was recovered.');
   return state;
 }
 
@@ -253,26 +254,22 @@ function assertAllEndingsSolvable(): void {
   assert(state.ending === 'coverup', 'Corporate cover-up ending is unreachable.');
 
   state = fillTimeline(buildActThree());
-  state = command(state, `scp ${vaultArchives[0].path} press@${intrusion.c2Address}`);
+  state = command(state, `firewall --block ${intrusion.c2Address}`);
+  state = command(state, `kill ${state.intrusion.activePid}`);
+  state = command(state, `scp ${vaultArchives[0].path} press@${intrusion.pressAddress}`);
   assert(state.ending === 'surgical' && state.exfiltratedArchives.length === 1, 'Privacy-preserving whistleblower ending is unreachable.');
 
   state = fillTimeline(buildActThree());
-  state = command(state, `scp ${vaultArchives[1].path} press@${intrusion.c2Address}`);
+  state = command(state, `firewall --block ${intrusion.c2Address}`);
+  state = command(state, `kill ${state.intrusion.activePid}`);
+  state = command(state, `scp ${vaultArchives[1].path} press@${intrusion.pressAddress}`);
   assert(state.ending === 'scorched' && state.exfiltratedArchives.length === 2, 'Biometric-leak ending is unreachable.');
 
   state = fillTimeline(buildActThree(), true);
-  state = gameReducer(state, { type: 'SUBMIT_MISMATCHED_VERDICT' });
-  assert(state.ending === 'incomplete', 'Mismatched-evidence ending is unreachable.');
-
-  state = fillTimeline(buildActThree());
-  state = {
-    ...state,
-    vaultMounted: false,
-    retainerSelected: true,
-    intrusion: createInitialState().intrusion,
-  };
+  state = command(state, `firewall --block ${intrusion.c2Address}`);
+  state = command(state, `kill ${state.intrusion.activePid}`);
   state = gameReducer(state, { type: 'SUBMIT_COVERUP' });
-  assert(state.ending === 'coverup', 'The explicit retainer path does not unlock a report without mounting /vault.');
+  assert(state.ending === 'incomplete', 'Mismatched-evidence ending is unreachable.');
 
   state = buildActThree();
   state = gameReducer(state, { type: 'TICK', seconds: config.timing.wiperSeconds });
@@ -309,7 +306,7 @@ function assertAllEndingsSolvable(): void {
   state = fillTimeline(buildActThree());
   state = command(state, `firewall --block ${intrusion.c2Address}`);
   state = command(state, `kill ${state.intrusion.activePid}`);
-  state = command(state, `scp ${vaultArchives[0].path} press@${intrusion.c2Address}`);
+  state = command(state, `scp ${vaultArchives[0].path} press@${intrusion.pressAddress}`);
   assert(state.ending === 'surgical', 'The whistleblower ending soft-locks when the wiper is stopped before exfiltration.');
 }
 

@@ -1,6 +1,6 @@
 # COLD BOOT — completion plan
 
-Date: 2026-12-02, updated 2026-12-03 (M1 hardening)
+Date: 2026-12-02, updated 2026-12-06 (critical-path pass)
 Ship target: web / itch.io (folder build). Tauri bundle is deferred.
 
 ## Status
@@ -9,25 +9,26 @@ Stage: Release candidate hardening on `release/v0.1.0`. No `production/stage.txt
 
 | Gate | Verdict |
 |---|---|
-| Production → Polish | PASS — open bugs fixed, 20/20 unit, 12/12 e2e |
+| Production → Polish | PASS — open bugs fixed, 22/22 unit, 12/12 e2e |
 | Polish → Release | PASS — every after-play item is resolved; automated gates green |
 | Release | CONCERNS — RC built (`build/COLD-BOOT-web.zip`, 1.26 MB) and gates green; only the store page/upload remains |
 
 ## Release candidate (2026-12-03)
 
-- `build/COLD-BOOT-web.zip` — 48 entries (1.26 MB): `index.html` plus `assets/` at the root, relative paths, no server needed. Gitignored.
+- `build/COLD-BOOT-web.zip` — 50 entries (1.26 MB): `index.html` plus `assets/` at the root, relative paths, no server needed. Gitignored. Rebuilt 2026-12-06 after the critical-path pass.
 - Smoke: boot → sign-in → retainer notice → desktop → tutorial (7/7 steps) → Explorer, NetComm, Intranet, Inspectra, TaskMonitor, CaseFile, sh_prompt → ending screen render, all covered by `tests/integration/desktop.spec.ts`.
 - Ending reachability for all 6 paths is proven at the logic layer by `scripts/validate-clues.ts`, not by UI clicks.
 - Screenshots for the store page: `design/shot-desktop.png`, `design/shot-directory.png`.
 - Tutorial UX pass (2026-12-03): the header and taskbar now take layout space instead of floating over the app nav; file rows give the name the width and keep Open compact; checkboxes no longer inherit the 130px toolbar input width (this also fixes the desktop Explorer); CaseFile slots, Inspectra cards and the terminal form fit the pane. Follow-up (2026-12-06): the floating coach card became a reserved mission bar between the pane and the taskbar, so it can no longer cover a button or field (it used to park over the terminal input when the current step pointed at another app); the compact `<=820px` app-window height override now skips the tutorial pane. Visual record: `design/tut-netcomm.png`, `design/tut-home-dot.png`.
 - Beginner pass (2026-12-06): Field Manual gains `00. Start Here` (no coding needed, goal, apps, terminal, pinning, getting unstuck) and `05. Tips & Glossary`; the boot screen labels CASE #000 as the no-coding starting point; `help` and unknown-command replies point to F1; the tutorial terminal and mount directives spell out exactly what to type. E2E covers the beginner path.
-- Code review + balance pass (2026-12-06): one artifact gate in `progression.ts` now serves Explorer, `sh_prompt` and the reducer (the three copies disagreed on purged `/tmp` files and a wiped vault); `throttle` always adds its 30 seconds (the old cap made the first, obvious throttle do nothing); the TaskMonitor countdown bar is clamped to 100%; `firewall` now refuses a pre-mount block, so knowing the C2 address from the decrypted manifest cannot skip the whole intrusion. New unit tests cover each. Balance audit found no dead end: every timeline slot accepts evidence from `/var/log` or chats, which the `/tmp` purge cannot delete, and a timeout ends the case instead of soft-locking it.
+- Code review + balance pass (2026-12-06): one artifact gate in `progression.ts` now serves Explorer, `sh_prompt` and the reducer (the three copies disagreed on purged `/tmp` files and a wiped vault); `throttle` always adds its 30 seconds (the old cap made the first, obvious throttle do nothing); the TaskMonitor countdown bar is clamped to 100%; `firewall` now refuses a pre-intrusion block, so knowing the C2 address from the decrypted manifest cannot skip the whole intrusion. New unit tests cover each. Balance audit found no dead end: every timeline slot accepts evidence from `/var/log` or chats, which the `/tmp` purge cannot delete, and a timeout ends the case instead of soft-locking it.
+- Critical-path pass (2026-12-06): the design critique found the defense optional and the climax skippable. Decrypting the manifest now starts the wiper; `scp` and the final report require the C2 route blocked and the wiper dead; the retainer shortcut and the separate mismatched-verdict button are gone. The press node has its own address (`198.51.100.77`) printed only by the manifest. Timeline links are graded on submission instead of per slot, unknown verbs and syntax errors no longer count as failed deductions, the solution hint sits behind an explicit confirmation that drops the independence rating to C, the SSH milestone equality gate is gone, Hex and wiki views record the artifact, Explorer has a file filter, and the biometric archive names Mercer's scapegoat (Tariq Krell) so the leak choice has a visible cost.
 
 ## Checks that pass
 
-- `npm run test:unit` — 20/20
+- `npm run test:unit` — 22/22
 - `npm run test:e2e` — 12/12, no console errors
-- `npm run validate:clues` — 29 dependency nodes, 4 timeline slots, 6 ending paths
+- `npm run validate:clues` — 25 dependency nodes, 4 timeline slots, 6 ending paths
 - `npx tsc --noEmit`, `npm run build`, `npm run build:single`
 - No Unicode emoji in `src/`
 - Tauri capability manifest has all required permissions

@@ -688,7 +688,7 @@
         "header": "50 4B 03 04",
         "actual_type": "PKZIP archive",
         "extension": ".pdf",
-        "ciphertext_hex": "08 79 76 7a 72 73 65 7e 7a 65 7a 7b 7b 65 7f 79 70 1c 0a 1f 08 03 0f 04 0c 14 1b 02 0f 76 7d 7d 72 7b 70 09 1e 12 0e 19 76 03 2e 27 22 33 66 1d 2a 25 2c 3e 2a 39 2f 70 1c 02 19 0e 76 7a 7f 7e 7b 7b 7b 7b 7b"
+        "ciphertext_hex": "08 79 76 7a 72 73 65 7e 7a 65 7a 7b 7b 65 7f 79 70 1c 0a 1f 08 03 0f 04 0c 14 1b 02 0f 76 7d 7d 72 7b 70 09 1e 12 0e 19 76 03 2e 27 22 33 66 1d 2a 25 2c 3e 2a 39 2f 70 1c 02 19 0e 76 7a 7f 7e 7b 7b 7b 7b 7b 70 1b 19 0e 18 18 76 7a 72 73 65 7e 7a 65 7a 7b 7b 65 7c 7c"
       }
     },
     {
@@ -940,7 +940,7 @@
       "stage": 4,
       "relevant": true,
       "archive_id": "staff_biometrics_unredacted",
-      "body": "employee_id,medical_profile,voice_stress,keystroke_variance\\n#3109,restricted,high,0.42\\n#1002,executive,medium,0.18\\n42 records total; personal data omitted from this preview."
+      "body": "employee_id,medical_profile,voice_stress,keystroke_variance\\n#3109,restricted,high,0.42\\n#1002,executive,medium,0.18\\n#4401,flagged-high-variance,high,0.38\\n42 records total; personal data omitted from this preview.\\n#4401 is Tariq Krell. AM-1002 requested the scapegoat flag."
     },
     {
       "id": "fire_drill_notice",
@@ -1132,7 +1132,7 @@
   },
   "welcome_notice": {
     "title": "Contractor Retainer SOP",
-    "body": "Begin with NetComm for the public shift chat and account-recovery clues. Use Explorer to recover the deleted handoff and inspect Vance's local records. Keep all evidence inside this simulated workstation."
+    "body": "You are the incident-response contractor, working from Dr. Elena Vance's recovered account. Begin with NetComm for the public shift chat and account-recovery clues. Use Explorer to recover the deleted handoff and inspect Vance's local records. Keep all evidence inside this simulated workstation."
   },
   "milestones": [
     {
@@ -1214,7 +1214,7 @@
       "hints": [
         "Repair the corrupt log, then identify the export by its bytes rather than its extension.",
         "Run fsck on auth_dump.corrupt; inspect telemetry_export.pdf in Hex Inspector.",
-        "Run decode_base64 on the repaired payload, then xor_decrypt /tmp/telemetry_export.pdf 0x4B."
+        "Run decode_base64 on the repaired payload, then xor_decrypt /tmp/telemetry_export.pdf 0x4B. Decrypting the manifest trips the wiper."
       ]
     },
     {
@@ -1238,7 +1238,7 @@
       "hints": [
         "Reconstruct the timeline from the records at 01:19, 01:55, 02:10, and 02:14.",
         "Pin the 02:10 Mercer alibi beside the B4 evidence at 02:14 to trigger the contradiction alert.",
-        "The report seal opens after three timeline links and either a mounted /vault or explicit retainer selection."
+        "The report seal opens after three timeline links and a mounted /vault. A wrong link grades as an incomplete audit on submission."
       ]
     }
   ],
@@ -1329,10 +1329,6 @@
       ]
     },
     {
-      "id": "retainer_selected",
-      "requires": []
-    },
-    {
       "id": "wrong_timeline_link",
       "requires": [
         "timeline_reconstructed"
@@ -1372,13 +1368,6 @@
       ]
     },
     {
-      "id": "final_seal_retainer",
-      "requires": [
-        "timeline_reconstructed",
-        "retainer_selected"
-      ]
-    },
-    {
       "id": "fraud_archive_exfiltrated",
       "requires": [
         "vault_mounted"
@@ -1388,13 +1377,6 @@
       "id": "biometrics_exfiltrated",
       "requires": [
         "vault_mounted"
-      ]
-    },
-    {
-      "id": "mismatched_verdict",
-      "requires": [
-        "final_seal",
-        "wrong_timeline_link"
       ]
     },
     {
@@ -1409,12 +1391,6 @@
       "requires": [
         "final_seal",
         "intrusion_stopped"
-      ]
-    },
-    {
-      "id": "ending_coverup_retainer",
-      "requires": [
-        "final_seal_retainer"
       ]
     },
     {
@@ -1434,7 +1410,8 @@
     {
       "id": "ending_incomplete",
       "requires": [
-        "mismatched_verdict"
+        "final_seal",
+        "wrong_timeline_link"
       ]
     }
   ],
@@ -1481,7 +1458,7 @@
       "compliance_prediction": 72,
       "voice_stress_score": 48,
       "keystroke_variance": 38,
-      "note": "Model risk flag: high-variance emotional risk. Flag used by Mercer to select a scapegoat."
+      "note": "Model risk flag: high-variance emotional risk. Arthur Mercer used this flag to select Tariq Krell as the scapegoat."
     },
     {
       "employee_id": "#1002",
@@ -1897,7 +1874,7 @@
     },
     "scorched": {
       "heading": "WHISTLEBLOWER LEAK / PRIVACY BREACH",
-      "body": "The fraud is exposed, but the unredacted employee biometrics were also leaked. The people behind the evidence are now at risk."
+      "body": "The fraud is exposed, but the unredacted biometrics of 42 employees - including scapegoat Tariq Krell - were leaked. The people behind the evidence are now at risk."
     },
     "incomplete": {
       "heading": "INCOMPLETE AUDIT",
@@ -1910,6 +1887,7 @@
     "watchdog_pid": 6690,
     "respawn_pid": 6613,
     "c2_address": "198.51.100.42",
+    "press_address": "198.51.100.77",
     "relay_address": "10.44.8.19"
   },
   "security_answers": {

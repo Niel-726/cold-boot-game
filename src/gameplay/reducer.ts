@@ -19,10 +19,11 @@ import {
   markProgress,
   recordArtifactOpened,
   recordFailure,
+  verifiedTimelineCount,
 } from './progression';
 
 // Implements the persistence, clue gates, and endings in design/game-brief.md.
-export const SAVE_SCHEMA_VERSION = 2;
+export const SAVE_SCHEMA_VERSION = 3;
 
 export function createInitialState(): GameState {
   return {
@@ -35,7 +36,6 @@ export function createInitialState(): GameState {
     seenArtifacts: [],
     pinnedEvidence: [],
     timelineEvidence: { at_0119: null, at_0155: null, at_0210: null, at_0214: null },
-    retainerSelected: false,
     c2AddressDiscovered: false,
     extractedArchives: [],
     welcomeNoticeSeen: false,
@@ -74,6 +74,7 @@ export function createInitialState(): GameState {
     auditAssistUnlocked: false,
     hintTier: 0,
     hintsViewed: 0,
+    solutionRevealed: false,
     notes: '',
     terminalCwd: '/home/vance',
     terminalHistory: [],
@@ -105,7 +106,7 @@ function validResetAnswers(state: GameState, answers: [string, string, string]):
 
 function tickIntrusion(state: GameState, seconds: number): GameState {
   if (
-    !state.vaultMounted ||
+    !state.xorDecrypted ||
     state.paused ||
     state.ending ||
     state.intrusion.firewallBlocked && !state.intrusion.active
@@ -187,16 +188,18 @@ function submitCoverup(state: GameState): GameState {
   if (!finalSealUnlocked(state) || state.intrusion.vaultWiped) {
     return {
       ...recordFailure(state),
-      terminalOutput: [...state.terminalOutput, 'CaseFile: verify at least three timeline contradictions and mount /vault or select the cover-up retainer.'].slice(-100),
+      terminalOutput: [...state.terminalOutput, 'CaseFile: link at least three timeline entries and mount /vault before submitting.'].slice(-100),
     };
   }
-  if (state.vaultMounted && (!state.intrusion.firewallBlocked || state.intrusion.active)) {
+  if (!state.intrusion.firewallBlocked || state.intrusion.active) {
     return {
       ...recordFailure(state),
       terminalOutput: [...state.terminalOutput, 'CaseFile: isolate the C2 route and terminate the active wiper before submitting.'].slice(-100),
     };
   }
-  if (hasMismatchedTimelineEvidence(state)) {
+  // The report is graded once, on submission. Three correct links are required;
+  // a wrong link produces the incomplete audit instead of an instant CHECK badge.
+  if (verifiedTimelineCount(state) < 3 || hasMismatchedTimelineEvidence(state)) {
     return {
       ...state,
       scene: 'ending',
@@ -257,8 +260,6 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         idleSeconds: 0,
       });
     }
-    case 'SELECT_RETAINER':
-      return { ...state, retainerSelected: action.selected, idleSeconds: 0 };
     case 'DISMISS_WELCOME':
       return { ...state, welcomeNoticeSeen: true, idleSeconds: 0 };
     case 'USER_ACTIVITY':
@@ -304,15 +305,9 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return { ...state, intrusion: { ...state.intrusion, fakeSessionVisible: false, fakeSessionTriggered: true } };
     case 'SUBMIT_COVERUP':
       return submitCoverup(state);
-    case 'SUBMIT_MISMATCHED_VERDICT':
-      if (!finalSealUnlocked(state)) {
-        return {
-          ...recordFailure(state),
-          terminalOutput: [...state.terminalOutput, 'CaseFile: the final verdict remains sealed until three timeline contradictions are verified and /vault is mounted or the retainer is selected.'].slice(-100),
-        };
-      }
-      if (!hasMismatchedTimelineEvidence(state)) return recordFailure(state);
-      return { ...state, scene: 'ending', ending: 'incomplete', intrusion: { ...state.intrusion, active: false, activePid: null } };
+    case 'REVEAL_SOLUTION':
+      if (!state.auditAssistUnlocked || state.hintTier < 2) return state;
+      return { ...state, hintTier: 3, solutionRevealed: true, hintsViewed: state.hintsViewed + 1 };
     case 'SET_SAVED_STATE':
       return { ...state, hasSavedState: action.hasSavedState };
   }
@@ -323,16 +318,19 @@ export function gameStateFromUnknown(value: unknown): GameState | null {
   const migrated = value.schemaVersion === 1
     ? {
         ...value,
-        schemaVersion: SAVE_SCHEMA_VERSION,
         timelineEvidence: { at_0119: null, at_0155: null, at_0210: null, at_0214: null },
-        retainerSelected: false,
         c2AddressDiscovered: false,
         extractedArchives: [],
         welcomeNoticeSeen: true,
         idleSeconds: 0,
       }
     : value;
-  return isGameState(migrated) ? migrated : null;
+  const normalized = {
+    ...migrated,
+    schemaVersion: SAVE_SCHEMA_VERSION,
+    solutionRevealed: migrated.solutionRevealed === true,
+  };
+  return isGameState(normalized) ? normalized : null;
 }
 
 function isGameState(value: unknown): value is GameState {
@@ -342,7 +340,7 @@ function isGameState(value: unknown): value is GameState {
     'paused', 'handoffRecovered', 'accountUnlocked', 'networkScanned', 'sshAuthenticated',
     'remoteMounted', 'authRepaired', 'base64Decoded', 'xorDecrypted', 'localAudioUnlocked',
     'remoteAudioUnlocked', 'fullVaultPhraseReady', 'vaultMounted', 'auditAssistUnlocked',
-    'hasSavedState', 'retainerSelected', 'c2AddressDiscovered', 'welcomeNoticeSeen',
+    'hasSavedState', 'c2AddressDiscovered', 'welcomeNoticeSeen', 'solutionRevealed',
   ] as const;
   const arrays = ['completedMilestones', 'seenArtifacts', 'pinnedEvidence', 'terminalHistory', 'terminalOutput', 'exfiltratedArchives', 'extractedArchives', 'repeatTrail'] as const;
   const intrusionState = value.intrusion;

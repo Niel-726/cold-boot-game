@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { createInitialState, gameReducer, gameStateFromUnknown } from '../../src/gameplay/reducer';
 import { executeTerminalCommand } from '../../src/gameplay/commands';
 import { config } from '../../src/data/tuning';
-import { artifacts, intrusion, securityAnswers, vaultArchives } from '../../src/data/worldData';
-import { advanceClock, canReadArtifact, finalSealUnlocked, mercerAlibiContradictionVerified } from '../../src/gameplay/progression';
+import { accessCredentials, artifacts, intrusion, securityAnswers, vaultArchives } from '../../src/data/worldData';
+import { advanceClock, canReadArtifact, finalSealUnlocked, forensicIndependenceRating } from '../../src/gameplay/progression';
 
 describe('investigation access gates', () => {
   it('keeps the final report sealed until timeline contradictions are verified', () => {
@@ -55,32 +55,33 @@ describe('investigation access gates', () => {
     const initial = createInitialState();
     const state = {
       ...initial,
-      retainerSelected: true,
+      vaultMounted: true,
       timelineEvidence: {
         at_0119: 'chat_krell',
         at_0155: 'cam01',
         at_0210: 'chat_mercer_alibi',
         at_0214: 'chat_krell',
       },
+      intrusion: { ...initial.intrusion, firewallBlocked: true },
     };
     const result = gameReducer(state, { type: 'SUBMIT_COVERUP' });
     expect(result.ending).toBe('incomplete');
   });
 
-  it('allows the explicit retainer path only after three timeline links are correct', () => {
+  it('grades a fully correct timeline as the cover-up verdict without a retainer', () => {
     const state = {
       ...createInitialState(),
-      retainerSelected: true,
+      vaultMounted: true,
       timelineEvidence: {
         at_0119: 'chat_krell',
         at_0155: 'cam01',
         at_0210: 'chat_mercer_alibi',
         at_0214: 'badge_access',
       },
+      intrusion: { ...createInitialState().intrusion, firewallBlocked: true },
     };
 
     expect(finalSealUnlocked(state)).toBe(true);
-    expect(mercerAlibiContradictionVerified(state)).toBe(true);
     expect(gameReducer(state, { type: 'SUBMIT_COVERUP' }).ending).toBe('coverup');
   });
 
@@ -103,7 +104,7 @@ describe('investigation access gates', () => {
 
     const restored = gameStateFromUnknown(previous);
 
-    expect(restored?.schemaVersion).toBe(2);
+    expect(restored?.schemaVersion).toBe(3);
     expect(restored?.timelineEvidence.at_0119).toBeNull();
     expect(restored?.extractedArchives).toEqual([]);
     expect(restored?.c2AddressDiscovered).toBe(false);
@@ -209,6 +210,7 @@ describe('intrusion clock', () => {
     const state = {
       ...initial,
       paused: true,
+      xorDecrypted: true,
       vaultMounted: true,
       intrusion: { ...initial.intrusion, active: true, activePid: intrusion.initialPid },
     };
@@ -221,6 +223,7 @@ describe('intrusion clock', () => {
     let state = createInitialState();
     state = {
       ...state,
+      xorDecrypted: true,
       vaultMounted: true,
       intrusion: { ...state.intrusion, active: true, activePid: intrusion.initialPid },
     };
@@ -236,6 +239,7 @@ describe('intrusion clock', () => {
     let state = {
       ...initial,
       vaultMounted: true,
+      xorDecrypted: true,
       intrusion: {
         ...initial.intrusion,
         active: true,
@@ -281,6 +285,41 @@ describe('intrusion clock', () => {
       intrusion: { ...initial.intrusion, active: true, activePid: intrusion.initialPid },
     };
     expect(executeTerminalCommand(live, `firewall --block ${intrusion.c2Address}`).state.intrusion.firewallBlocked).toBe(true);
+  });
+
+  it('starts the wiper on manifest decryption and refuses the press node before defense', () => {
+    const informed = {
+      ...createInitialState(),
+      authRepaired: true,
+      base64Decoded: true,
+      seenArtifacts: ['telemetry_export'],
+    };
+    const decrypted = executeTerminalCommand(informed, `xor_decrypt /tmp/telemetry_export.pdf ${accessCredentials.xorKey}`).state;
+    expect(decrypted.xorDecrypted).toBe(true);
+    expect(decrypted.intrusion.active).toBe(true);
+
+    const sealed = {
+      ...decrypted,
+      vaultMounted: true,
+      pinnedEvidence: ['chat_krell'],
+      timelineEvidence: { at_0119: 'chat_krell', at_0155: 'cam01', at_0210: 'chat_mercer_alibi', at_0214: null },
+    };
+    const refused = executeTerminalCommand(sealed, `scp ${vaultArchives[0].path} press@${intrusion.pressAddress}`);
+    expect(refused.state.ending ?? null).toBeNull();
+
+    const blocked = {
+      ...sealed,
+      intrusion: { ...sealed.intrusion, firewallBlocked: true, active: false, activePid: null },
+    };
+    expect(executeTerminalCommand(blocked, `scp ${vaultArchives[0].path} press@${intrusion.pressAddress}`).state.ending)
+      .toBe('surgical');
+  });
+
+  it('caps automatic hints at tier two and gates the solution behind a confirmation', () => {
+    const state = { ...createInitialState(), auditAssistUnlocked: true, hintTier: 2 };
+    expect(gameReducer(state, { type: 'REVEAL_SOLUTION' }).solutionRevealed).toBe(true);
+    expect(gameReducer({ ...state, hintTier: 1 }, { type: 'REVEAL_SOLUTION' }).solutionRevealed).toBe(false);
+    expect(forensicIndependenceRating({ ...state, solutionRevealed: true }).rank).toBe('C');
   });
 
   it('applies one artifact gate to purged /tmp files and a wiped vault', () => {

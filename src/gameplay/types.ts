@@ -27,7 +27,6 @@ export interface GameState {
   seenArtifacts: string[];
   pinnedEvidence: string[];
   timelineEvidence: Record<TimelineSlotId, string | null>;
-  retainerSelected: boolean;
   c2AddressDiscovered: boolean;
   extractedArchives: string[];
   welcomeNoticeSeen: boolean;
@@ -53,6 +52,7 @@ export interface GameState {
   auditAssistUnlocked: boolean;
   hintTier: number;
   hintsViewed: number;
+  solutionRevealed: boolean;
   notes: string;
   terminalCwd: string;
   terminalHistory: string[];
@@ -74,7 +74,6 @@ export type GameAction =
   | { type: 'RESET_ANSWERS'; answers: [string, string, string] }
   | { type: 'PIN_EVIDENCE'; id: string }
   | { type: 'SET_TIMELINE_EVIDENCE'; slot: TimelineSlotId; evidenceId: string }
-  | { type: 'SELECT_RETAINER'; selected: boolean }
   | { type: 'DISMISS_WELCOME' }
   | { type: 'USER_ACTIVITY' }
   | { type: 'SET_NOTES'; notes: string }
@@ -83,7 +82,7 @@ export type GameAction =
   | { type: 'TICK'; seconds: number }
   | { type: 'DISMISS_FAKE_SESSION' }
   | { type: 'SUBMIT_COVERUP' }
-  | { type: 'SUBMIT_MISMATCHED_VERDICT' }
+  | { type: 'REVEAL_SOLUTION' }
   | { type: 'SET_SAVED_STATE'; hasSavedState: boolean };
 
 export interface CommandResult {

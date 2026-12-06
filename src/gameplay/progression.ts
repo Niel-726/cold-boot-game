@@ -28,6 +28,10 @@ export function verifiedTimelineCount(state: GameState): number {
   }).length;
 }
 
+export function filledTimelineCount(state: GameState): number {
+  return timelineSlots.filter((slot) => state.timelineEvidence[slot.id] !== null).length;
+}
+
 export function allTimelineSlotsValid(state: GameState): boolean {
   return verifiedTimelineCount(state) === timelineSlots.length;
 }
@@ -40,7 +44,9 @@ export function hasMismatchedTimelineEvidence(state: GameState): boolean {
 }
 
 export function finalSealUnlocked(state: GameState): boolean {
-  return verifiedTimelineCount(state) >= 3 && (state.vaultMounted || state.retainerSelected);
+  // The seal grades the report, so it opens on three filled slots, not three
+  // correct ones. Validation happens once, on submission.
+  return filledTimelineCount(state) >= 3 && state.vaultMounted;
 }
 
 export function mercerAlibiContradictionVerified(state: GameState): boolean {
@@ -118,10 +124,10 @@ function unlockHint(state: GameState, allowStalledHint = true): GameState {
   }
   if (
     state.auditAssistUnlocked &&
-    state.hintTier < 3 &&
+    state.hintTier < 2 &&
     (failureTriggered || state.secondsSinceHintTier >= config.timing.hintTierSeconds)
   ) {
-    return { ...state, hintTier: Math.min(3, state.hintTier + 1), secondsSinceHintTier: 0 };
+    return { ...state, hintTier: Math.min(2, state.hintTier + 1), secondsSinceHintTier: 0 };
   }
   return state;
 }
@@ -167,6 +173,7 @@ export interface IndependenceRating {
 }
 
 export function forensicIndependenceRating(state: GameState): IndependenceRating {
+  if (state.solutionRevealed) return { rank: 'C', label: 'C-RANK / solution revealed' };
   const failures = Object.values(state.failedAttempts).reduce((total, value) => total + value, 0);
   const cost = state.hintsViewed + failures * 0.5;
   if (cost === 0) return { rank: 'S', label: 'S-RANK / no field advisories, no failed attempts' };

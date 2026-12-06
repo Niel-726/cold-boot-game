@@ -36,8 +36,10 @@ function appendOutput(state: GameState, lines: string[]): GameState {
   return { ...state, terminalOutput: [...state.terminalOutput, ...lines].slice(-100) };
 }
 
-function fail(state: GameState, message: string): GameState {
-  const next = recordFailure(state);
+function fail(state: GameState, message: string, countsAsAttempt = true): GameState {
+  // Only a genuine wrong deduction counts. Unknown verbs, bad paths and syntax
+  // errors are interface friction, not investigative failure.
+  const next = countsAsAttempt ? recordFailure(state) : state;
   return appendOutput(next, [message]);
 }
 
@@ -65,16 +67,23 @@ export function executeTerminalCommand(state: GameState, rawCommand: string): Co
   }
 
   switch (verb) {
+    case 'man':
     case 'help':
       return finishWithLines(next, [
         'No coding needed: type a command exactly as shown, then press Enter. F1 opens the plain-English Field Manual.',
-        'help | hint | ls -la | cd <path> | cat <file> | grep <term> <file> | grep -r <term> [path] | nmap <subnet>',
-        'ssh <user>@<ip> <password> | exit | fsck <file> | decode_base64 <string|file>',
+        'help | hint | clear | pwd | whoami | ls -la | cd <path> | cat <file> | grep <term> <file> | grep -r <term> [path]',
+        'nmap <subnet> | ssh <user>@<ip> <password> | exit | fsck <file> | decode_base64 <string|file>',
         'ping <host> | netstat | hexview <file> | tar -tzf <archive> | tar -xzf <archive>',
         'xor_decrypt <file> <hexkey> | mount /vault <key>',
-        'firewall --block <ip> | ps | throttle <pid> | kill <pid> | scp <file> press@198.51.100.42',
+        'firewall --block <ip> | ps | throttle <pid> | kill <pid> | scp <file> press@198.51.100.77',
         'All commands use the simulated AegisOS filesystem. No packets leave this page.',
       ]);
+    case 'clear':
+      return { state: { ...next, terminalOutput: [] }, output: [] };
+    case 'pwd':
+      return finishWithLines(next, [next.terminalCwd]);
+    case 'whoami':
+      return finishWithLines(next, ['contractor / recovered operator account: elena.vance']);
     case 'hint':
       if (!next.auditAssistUnlocked) {
         return finishWithLines(next, ['[AuditAssist] Investigation progressing normally. No field advisory triggered.']);
@@ -181,8 +190,7 @@ export function executeTerminalCommand(state: GameState, rawCommand: string): Co
         next.networkScanned &&
         next.seenArtifacts.includes('it_memo') &&
         next.seenArtifacts.includes('chat_ops') &&
-        next.seenArtifacts.includes('directory_vance') &&
-        next.currentMilestone === 'PHASE_2_SSH_PIVOT';
+        next.seenArtifacts.includes('directory_vance');
       if (address !== `vance@${intrusion.relayAddress}` || password !== accessCredentials.relay || !hasCredentialClues) {
         return { state: fail(next, 'SSH simulation refused: check the relay address and cross-referenced credential clues.'), output: ['SSH simulation refused: check the relay address and cross-referenced credential clues.'] };
       }
@@ -197,7 +205,7 @@ export function executeTerminalCommand(state: GameState, rawCommand: string): Co
     case 'fsck': {
       const path = resolvePath(argument, next.terminalCwd);
       if (!path.endsWith('/auth_dump.corrupt')) {
-        return { state: fail(next, 'fsck: no recoverable authentication dump at that path.'), output: ['fsck: no recoverable authentication dump at that path.'] };
+        return { state: fail(next, 'fsck: no recoverable authentication dump at that path.', false), output: ['fsck: no recoverable authentication dump at that path.'] };
       }
       next = markProgress(next, { authRepaired: true });
       next = recordArtifactOpened(next, 'auth_dump');
@@ -283,48 +291,55 @@ export function executeTerminalCommand(state: GameState, rawCommand: string): Co
       const manifest = new TextDecoder().decode(new Uint8Array(bytes));
       next = markProgress(next, { xorDecrypted: true });
       next = recordArtifactOpened(next, 'decrypted_manifest');
-      return finishWithLines(next, [`DECRYPTED FRAUD MANIFEST: ${manifest}`, 'Manifest linked to CaseFile as evidence.']);
+      const lines = [`DECRYPTED FRAUD MANIFEST: ${manifest}`, 'Manifest linked to CaseFile as evidence.'];
+      if (!next.intrusion.active && next.intrusion.elapsedSeconds === 0 && !next.intrusion.vaultWiped) {
+        // Reading the manifest is what trips the wiper; the defense is now the critical path.
+        next = {
+          ...next,
+          intrusion: {
+            ...next.intrusion,
+            active: true,
+            activePid: intrusion.initialPid,
+            throttled: false,
+            secondsRemaining: config.timing.wiperSeconds,
+            elapsedSeconds: 0,
+            watchdogRunning: false,
+            nextRespawnAt: null,
+            fakeSessionVisible: false,
+            fakeSessionTriggered: false,
+          },
+        };
+        lines.push(`[WALL] Remote uplink active from ${intrusion.c2Address} / sys_purge.exe PID ${intrusion.initialPid}.`, `Counter-intrusion timer: ${config.timing.wiperSeconds} seconds.`);
+      }
+      return finishWithLines(next, lines);
     }
     case 'mount': {
       const [mountPath, ...keyParts] = tokens;
       const key = keyParts.join(' ');
-      if (
-        mountPath !== '/vault' ||
-        !next.fullVaultPhraseReady ||
-        key !== accessCredentials.vault
-      ) {
+      if (mountPath !== '/vault') {
+        return { state: fail(next, 'mount: the only mountable simulated target is /vault.', false), output: ['mount: the only mountable simulated target is /vault.'] };
+      }
+      if (!next.fullVaultPhraseReady || key !== accessCredentials.vault) {
         return { state: fail(next, 'mount: /vault requires both audio phrase halves and the verified full passphrase.'), output: ['mount: /vault requires both audio phrase halves and the verified full passphrase.'] };
       }
       if (next.intrusion.vaultWiped) return finishWithLines(next, ['mount: vault data has already been wiped.']);
-      next = markProgress(next, {
-        vaultMounted: true,
-        intrusion: {
-          ...next.intrusion,
-          active: true,
-          activePid: intrusion.initialPid,
-          throttled: false,
-          secondsRemaining: config.timing.wiperSeconds,
-          elapsedSeconds: 0,
-          watchdogRunning: false,
-          nextRespawnAt: null,
-          firewallBlocked: false,
-          fakeSessionVisible: false,
-          fakeSessionTriggered: false,
-        },
-      });
+      next = markProgress(next, { vaultMounted: true });
       next = recordArtifactOpened(next, 'vault_access');
       return finishWithLines(next, [
         '/vault mounted in the simulated AegisOS session.',
-        '[WALL] Remote uplink active from 198.51.100.42 / sys_purge.exe PID 6612.',
-        `Counter-intrusion timer: ${config.timing.wiperSeconds} seconds.`,
+        next.intrusion.active ? `[WALL] sys_purge.exe PID ${next.intrusion.activePid} is still active. ${Math.ceil(next.intrusion.secondsRemaining)} seconds remain.` : '[WALL] No active wiper on this mount.',
       ]);
     }
     case 'firewall': {
       const [flag, address] = tokens;
-      const c2Visible = next.xorDecrypted || next.c2AddressDiscovered || next.intrusion.active;
+      if (flag !== '--block') {
+        return { state: fail(next, 'firewall: use firewall --block <ip> to isolate the live route.', false), output: ['firewall: use firewall --block <ip> to isolate the live route.'] };
+      }
+      // The address must be discovered from the case data, not assumed.
+      const c2Visible = next.xorDecrypted || next.c2AddressDiscovered;
       // Only a live route can be blocked, so pre-blocking before the vault mounts cannot skip the defense.
-      if (flag !== '--block' || address !== intrusion.c2Address || !c2Visible || !next.intrusion.active) {
-        return { state: fail(next, 'firewall: block the live C2 route while the wiper is active; use netstat, TaskMonitor, or the decrypted manifest to find the address.'), output: ['firewall: block the live C2 route while the wiper is active; use netstat, TaskMonitor, or the decrypted manifest to find the address.'] };
+      if (address !== intrusion.c2Address || !c2Visible || !next.intrusion.active) {
+        return { state: fail(next, 'firewall: block the live C2 route while the wiper is active; use netstat or the decrypted manifest to find the address.'), output: ['firewall: block the live C2 route while the wiper is active; use netstat or the decrypted manifest to find the address.'] };
       }
       next = markProgress(next, {
         intrusion: { ...next.intrusion, firewallBlocked: true, watchdogRunning: false, nextRespawnAt: null },
@@ -392,13 +407,19 @@ export function executeTerminalCommand(state: GameState, rawCommand: string): Co
       const source = tokens[0] ?? '';
       const destination = tokens[1] ?? '';
       if (
-        destination !== `press@${intrusion.c2Address}` ||
+        destination !== `press@${intrusion.pressAddress}` ||
         !next.vaultMounted ||
         next.intrusion.vaultWiped ||
         !next.pinnedEvidence.length ||
         !finalSealUnlocked(next)
       ) {
-        return { state: fail(next, 'scp: verify at least three timeline contradictions and use the press node before the vault timer expires.'), output: ['scp: verify at least three timeline contradictions and use the press node before the vault timer expires.'] };
+        return { state: fail(next, 'scp: verify at least three timeline contradictions, mount /vault, and use the press node from the decrypted manifest.'), output: ['scp: verify at least three timeline contradictions, mount /vault, and use the press node from the decrypted manifest.'] };
+      }
+      if (!next.xorDecrypted) {
+        return { state: fail(next, 'scp: decrypt the manifest to recover the press node address.'), output: ['scp: decrypt the manifest to recover the press node address.'] };
+      }
+      if (!next.intrusion.firewallBlocked || next.intrusion.active) {
+        return { state: fail(next, 'scp: isolate the C2 route and terminate the active wiper before transmitting.'), output: ['scp: isolate the C2 route and terminate the active wiper before transmitting.'] };
       }
       if (verifiedTimelineCount(next) < 3) {
         return { state: fail(next, 'scp: the final verdict seal requires three verified timeline contradictions.'), output: ['scp: the final verdict seal requires three verified timeline contradictions.'] };
@@ -411,10 +432,10 @@ export function executeTerminalCommand(state: GameState, rawCommand: string): Co
         next = { ...next, ending: 'scorched', scene: 'ending', exfiltratedArchives: vaultArchives.map((archive) => archive.id) };
         return finishWithLines(next, ['Whistleblower transfer complete. The fraud is exposed, but unredacted employee biometrics were also leaked.']);
       }
-      return { state: fail(next, 'scp: choose a listed archive. The wildcard transfers both archives and exposes private employee data.'), output: ['scp: choose a listed archive. The wildcard transfers both archives and exposes private employee data.'] };
+      return { state: fail(next, 'scp: choose a listed archive. The wildcard transfers both archives and exposes private employee data.', false), output: ['scp: choose a listed archive. The wildcard transfers both archives and exposes private employee data.'] };
     }
     default:
-      return { state: fail(next, `sh_prompt: unknown command "${verb}". Type help for the list, or press F1 for plain-English help.`), output: [`sh_prompt: unknown command "${verb}". Type help for the list, or press F1 for plain-English help.`] };
+      return { state: fail(next, `sh_prompt: unknown command "${verb}". Type help for the list, or press F1 for plain-English help.`, false), output: [`sh_prompt: unknown command "${verb}". Type help for the list, or press F1 for plain-English help.`] };
   }
 }
 

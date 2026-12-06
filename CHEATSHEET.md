@@ -15,6 +15,7 @@ Reset between runs: **Settings -> RESET INVESTIGATION** (two clicks), or in the 
 | Vault passphrase | `VAULT-KEY-8841-CHRONOS-99` (local half `VAULT-KEY-8841` + remote half `-CHRONOS-99`) |
 | Audio bandpass | local `1450 Hz`, remote `2150 Hz` (tolerance 70 Hz) |
 | C2 address | `198.51.100.42` |
+| Press node | `198.51.100.77` (only printed by the decrypted manifest) |
 | Wiper PIDs | initial `6612`, watchdog `6690`, respawn `6613` |
 | Badges | Vance `#3109`, Krell `#4401`, Mercer `#1002` |
 | Fraud archive | `/vault/chronos_fraud_audit.tar.gz` |
@@ -22,7 +23,7 @@ Reset between runs: **Settings -> RESET INVESTIGATION** (two clicks), or in the 
 
 ## Campaign walkthrough
 
-Order matters: `ssh` is only accepted once the alibi milestone is complete, and `/vault` only mounts after both audio halves are filtered.
+Order matters: `ssh` is only accepted once the relay evidence is read, `/vault` only mounts after both audio halves are filtered, and the final report is only accepted after the C2 route is blocked and the wiper is dead.
 
 ### Phase 1 - handoff and mailbox
 
@@ -54,26 +55,25 @@ Order matters: `ssh` is only accepted once the alibi milestone is complete, and 
     decode_base64 auth_dump.corrupt
     xor_decrypt /tmp/telemetry_export.pdf 0x4B
     ```
-14. **Explorer -> /tmp** -> open `sys_cache_09.txt`. **Inspectra -> AUDIO FORENSICS -> LOCAL** -> set `1450 Hz`.
-15. **Explorer -> /relay** -> open `vance_backup_memo.wav`. **Inspectra -> AUDIO FORENSICS -> RELAY** -> set `2150 Hz`. The combined phrase is now ready.
-16. ```
+    The manifest prints `C2=198.51.100.42` and `PRESS=198.51.100.77`. Decrypting it starts the 120-second wiper.
+14. Immediately:
+    ```
+    firewall --block 198.51.100.42
+    throttle 6612
+    kill 6612
+    ```
+    (or TaskMonitor -> **Block C2**, **Throttle**, **Terminate**). The clock stops once the route is blocked and the wiper is dead. Killing before blocking makes the watchdog respawn `6613` after 12 seconds.
+15. **Explorer -> /tmp** -> open `sys_cache_09.txt`. **Inspectra -> AUDIO FORENSICS -> LOCAL** -> set `1450 Hz`.
+16. **Explorer -> /relay** -> open `vance_backup_memo.wav`. **Inspectra -> AUDIO FORENSICS -> RELAY** -> set `2150 Hz`. The combined phrase is now ready.
+17. ```
     mount /vault VAULT-KEY-8841-CHRONOS-99
     ```
 
-Opening the two `/tmp` files before mounting matters: the wiper purges unseen `/tmp` files at 30 seconds remaining.
+Opening the two `/tmp` files early matters: the wiper purges unseen `/tmp` files at 30 seconds remaining.
 
-### Phase 4 - defense and verdict
+### Phase 4 - verdict
 
-17. Immediately:
-    ```
-    firewall --block 198.51.100.42
-    ```
-    (or TaskMonitor -> **Block C2**)
-18. Optional, once: `throttle 6612` (+30 seconds). Then:
-    ```
-    kill 6612
-    ```
-    (or TaskMonitor -> **Terminate**). Killing before blocking makes the watchdog respawn `6613` after 12 seconds.
+18. CaseFile: pin and slot the timeline evidence, then **Submit Final Report** (or transmit an archive from the vault).
 
 ## Timeline answer key
 
@@ -86,33 +86,33 @@ Pin each item first (Pin to CaseFile), then pick it in the CaseFile slot dropdow
 | `02:10` Mercer's written alibi | `chat_mercer_alibi` | `chat_mercer_alibi` |
 | `02:14` Rack 04 cloning event | `cam04_0214`, `cam02`, `ups_power`, `badge_access` | `cam04_0214` |
 
-Three valid links plus a mounted `/vault` **or** the retainer checkbox unlock the seal. A wrong link is marked CHECK and can be swapped without penalty.
+Three linked entries plus a mounted `/vault` unlock the seal. Links are graded only when you submit: a wrong link produces the incomplete audit, so re-check before submitting.
 
 ## Endings
 
 | Ending | Trigger |
 |---|---|
-| **Corporate Cover-Up** | 3 valid links + tick **Accept Mercer's cover-up retainer** + **Submit** without mounting `/vault`. Or 3 links + mounted vault + C2 blocked + wiper killed + **Submit**. |
-| **Whistleblower Leak** | 3 links + mounted vault + `scp /vault/chronos_fraud_audit.tar.gz press@198.51.100.42` |
+| **Corporate Cover-Up** | 3 valid links + mounted vault + C2 blocked + wiper killed + **Submit Final Report**. A wrong link gives the incomplete audit instead. |
+| **Whistleblower Leak** | Same defense + `scp /vault/chronos_fraud_audit.tar.gz press@198.51.100.77` |
 | **Whistleblower Leak / Privacy Breach** | Same, with `/vault/staff_biometrics_unredacted.tar.gz` or `/vault/*` |
-| **Incomplete Audit (mismatch)** | 3 valid links + one wrong slot + **Submit mismatched evidence** |
-| **Incomplete Audit (wiped)** | Mount the vault and let the timer reach 0 |
+| **Incomplete Audit (mismatch)** | 3 links with at least one wrong slot + **Submit Final Report** |
+| **Incomplete Audit (wiped)** | Let the wiper timer reach 0 |
 
-`scp` does not require the wiper to be stopped, so a fast leak is a valid (and intended) shortcut.
+`scp` also requires the route blocked and the wiper dead, so the leak cannot skip the defense.
 
 ## Intrusion clock
 
-Mounting `/vault` starts 120 seconds.
+Decrypting the XOR manifest starts 120 seconds. Mounting `/vault` does not start it.
 
 | Remaining | Event |
 |---|---|
-| 120 | Mount; wiper `6612` active |
+| 120 | Manifest decrypted; wiper `6612` active |
 | 95 | Watchdog arms; killing the wiper now schedules a respawn |
 | 65 | Fake re-authentication overlay appears; dismiss with **Ctrl+C** in sh_prompt |
 | 30 | Unseen `/tmp` files are purged (`telemetry_export`, `sys_cache_audio`) |
 | 0 | Vault wiped; Incomplete Audit ending |
 
-`throttle` adds 30 seconds once. `firewall --block` requires a live route, so pre-blocking before mounting is refused.
+`throttle` adds 30 seconds once. `firewall --block` requires a live route, so pre-blocking before the manifest is decrypted is refused. The clock stops once the route is blocked and the wiper is dead.
 
 ## Tutorial - CASE #000
 
@@ -145,7 +145,7 @@ The tutorial terminal also accepts `manual`; the campaign does not.
 | Forensics | `fsck /var/log/auth_dump.corrupt`, `decode_base64 auth_dump.corrupt`, `xor_decrypt /tmp/telemetry_export.pdf 0x4B`, `hexview /path/file` |
 | Vault | `tar -tzf /vault/...tar.gz`, `tar -xzf /vault/...tar.gz`, `mount /vault VAULT-KEY-8841-CHRONOS-99` |
 | Defense | `firewall --block 198.51.100.42`, `ps`, `throttle 6612`, `kill 6612`, `kill 6690` |
-| Exfil | `scp /vault/chronos_fraud_audit.tar.gz press@198.51.100.42` |
+| Exfil | `scp /vault/chronos_fraud_audit.tar.gz press@198.51.100.77` |
 
 ## Feature checklist
 

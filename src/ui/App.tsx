@@ -13,13 +13,13 @@ import { getCurrentWindow } from '@tauri-apps/api/window';
 import { documentDir, join } from '@tauri-apps/api/path';
 import { isTauri } from '@tauri-apps/api/core';
 import { writeTextFile } from '@tauri-apps/plugin-fs';
-import { artifacts, browserHistory, chats, emails, employees, endings, facilityWiki, hintCards, intrusion, milestones, shiftRoster, timelineAlert, timelineSlots, vaultArchives, welcomeNotice, type MilestoneId, type TimelineSlotId } from '../data/worldData';
+import { artifacts, browserHistory, chats, emails, employees, endings, facilityWiki, hintCards, intrusion, milestones, shiftRoster, timelineSlots, vaultArchives, welcomeNotice, type MilestoneId, type TimelineSlotId } from '../data/worldData';
 import { config, configRanges } from '../data/tuning';
 import { createSoundEngine } from '../core/soundEngine';
 import { drawAudioSpectrum, drawAudioWaveform, drawPortrait, drawRasterPortrait, drawRasterStill, drawSurveillance } from '../core/proceduralArt';
 import { clearSavedGame, loadSavedGame, saveGame } from '../core/saveStore';
 import { createInitialState, gameReducer } from '../gameplay/reducer';
-import { canReadArtifact, finalSealUnlocked, forensicIndependenceRating, hasMismatchedTimelineEvidence, mercerAlibiContradictionVerified, verifiedTimelineCount } from '../gameplay/progression';
+import { canReadArtifact, filledTimelineCount, finalSealUnlocked, forensicIndependenceRating, verifiedTimelineCount } from '../gameplay/progression';
 import type { GameState } from '../gameplay/types';
 import { uiCopy } from '../data/uiCopy';
 import { tutorialCaseId, tutorialDuration } from '../data/tutorialData';
@@ -537,6 +537,7 @@ function Explorer({
   consumeAttachmentRequest?: () => void;
 }) {
   const [directory, setDirectory] = useState('/home/vance');
+  const [query, setQuery] = useState('');
   const [showHidden, setShowHidden] = useState(false);
   const [recycle, setRecycle] = useState(initialRecycle);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -580,6 +581,7 @@ function Explorer({
     if (artifact.deleted && !state.handoffRecovered) return false;
     if (artifact.archiveId && !state.extractedArchives.includes(artifact.archiveId)) return false;
     if (state.intrusion.tempPurged && artifact.path.startsWith('/tmp/') && !state.seenArtifacts.includes(artifact.id)) return false;
+    if (query && !`${artifact.title} ${artifact.path}`.toLowerCase().includes(query.toLowerCase())) return false;
     return true;
   });
   return (
@@ -598,6 +600,7 @@ function Explorer({
       <section className="file-browser">
         <div className="toolbar">
           <span className="path-label">{recycle ? '/.recycle-bin' : directory}</span>
+          <input aria-label={uiCopy.explorer.search} onChange={(event) => setQuery(event.target.value)} placeholder={uiCopy.explorer.searchPlaceholder} value={query} />
           <label className="checkbox-label">
             <input checked={showHidden} onChange={(event) => setShowHidden(event.target.checked)} type="checkbox" />
             {uiCopy.explorer.showHidden}
@@ -792,7 +795,7 @@ function Intranet({ state, dispatch }: { state: GameState; dispatch: Dispatch<Pa
   const visibleEmployees = employees.filter((person) => `${person.name} ${person.role} ${person.badge}`.toLowerCase().includes(employeeQuery.toLowerCase()));
   return (
     <div className="app-pane">
-      <div className="tab-row intranet-tabs">{tabs.map(([id, title]) => <button className={tab === id ? 'tab selected' : 'tab'} key={id} onClick={() => setTab(id)} type="button">{title}</button>)}</div>
+      <div className="tab-row intranet-tabs">{tabs.map(([id, title]) => <button className={tab === id ? 'tab selected' : 'tab'} key={id} onClick={() => { setTab(id); if (id === 'wiki') dispatch({ type: 'OPEN_ARTIFACT', id: 'it_memo' }); }} type="button">{title}</button>)}</div>
       {tab === 'wiki' && (
         <article className="document-card">
           <p className="eyebrow">{uiCopy.intranet.wikiCache}</p>
@@ -913,7 +916,7 @@ function Inspectra({ state, dispatch, sound }: { state: GameState; dispatch: Dis
   }
   return (
     <div className="app-pane">
-      <div className="tab-row"><button className={tab === 'cctv' ? 'tab selected' : 'tab'} onClick={() => setTab('cctv')} type="button">{uiCopy.inspectra.cctv}</button><button className={tab === 'audio' ? 'tab selected' : 'tab'} onClick={() => setTab('audio')} type="button">{uiCopy.inspectra.voicemail}</button><button className={tab === 'hex' ? 'tab selected' : 'tab'} onClick={() => setTab('hex')} type="button">{uiCopy.inspectra.hex}</button></div>
+      <div className="tab-row"><button className={tab === 'cctv' ? 'tab selected' : 'tab'} onClick={() => setTab('cctv')} type="button">{uiCopy.inspectra.cctv}</button><button className={tab === 'audio' ? 'tab selected' : 'tab'} onClick={() => setTab('audio')} type="button">{uiCopy.inspectra.voicemail}</button><button className={tab === 'hex' ? 'tab selected' : 'tab'} onClick={() => { setTab('hex'); dispatch({ type: 'OPEN_ARTIFACT', id: selectedHex }); }} type="button">{uiCopy.inspectra.hex}</button></div>
       {tab === 'cctv' && (
         <div className="inspectra-view">
           <div className="toolbar"><select aria-label={uiCopy.accessibility.selectCamera} onChange={(event) => { setCameraId(event.target.value); setFrameIndex(0); dispatch({ type: 'OPEN_ARTIFACT', id: event.target.value }); }} value={camera.id}>{artifacts.filter((artifact) => artifact.id.startsWith('cam')).map((item) => <option key={item.id} value={item.id}>{item.metadata?.camera} / {item.metadata?.location}</option>)}</select><span className="quiet">MAGNIFIER 2.5x</span></div>
@@ -964,7 +967,7 @@ function Inspectra({ state, dispatch, sound }: { state: GameState; dispatch: Dis
       )}
       {tab === 'hex' && (
         <div className="hex-view">
-          <label>{uiCopy.inspectra.selectFile}<select onChange={(event) => setSelectedHex(event.target.value)} value={selectedHex}>{hexItems.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}</select></label>
+          <label>{uiCopy.inspectra.selectFile}<select onChange={(event) => { setSelectedHex(event.target.value); dispatch({ type: 'OPEN_ARTIFACT', id: event.target.value }); }} value={selectedHex}>{hexItems.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}</select></label>
           <div className="hex-panel"><p>{uiCopy.inspectra.fileLabel}: {selected.path}</p><p>{uiCopy.inspectra.declaredExtension}: {selected.spoofedAs ?? uiCopy.inspectra.noExtension}</p><p>{uiCopy.inspectra.magicBytes}: {selected.metadata?.header ?? uiCopy.inspectra.unavailable}</p><p>{uiCopy.inspectra.detectedContent}: {selected.actualType ?? selected.kind}</p><pre>{selected.body}</pre></div>
           <EvidenceActions id={selected.id} state={state} dispatch={dispatch} />
         </div>
@@ -982,8 +985,8 @@ function TaskMonitor({ state, dispatch }: { state: GameState; dispatch: Dispatch
         <>
           <div className="threat-heading"><span className={threat.active ? 'status-light danger' : 'status-light'} />{threat.active ? uiCopy.monitor.active : uiCopy.monitor.routeIsolated}</div>
           <div className="table-scroll"><table className="process-table"><thead><tr><th>{uiCopy.monitor.process}</th><th>{uiCopy.monitor.processId}</th><th>{uiCopy.monitor.status}</th><th>{uiCopy.monitor.remoteIp}</th></tr></thead><tbody>
-            <tr><td>sys_purge.exe</td><td>{threat.activePid ?? '—'}</td><td>{threat.active ? uiCopy.monitor.activeProcess : uiCopy.monitor.dormantProcess}</td><td>{state.vaultMounted ? intrusion.c2Address : '—'}</td></tr>
-            <tr><td>watchdog_svc</td><td>{intrusion.watchdogPid}</td><td>{threat.watchdogRunning ? uiCopy.monitor.activeProcess : threat.firewallBlocked ? uiCopy.monitor.isolatedProcess : uiCopy.monitor.dormantProcess}</td><td>{state.vaultMounted && threat.watchdogRunning ? intrusion.c2Address : '—'}</td></tr>
+            <tr><td>sys_purge.exe</td><td>{threat.activePid ?? '—'}</td><td>{threat.active ? uiCopy.monitor.activeProcess : uiCopy.monitor.dormantProcess}</td><td>{state.xorDecrypted ? intrusion.c2Address : '—'}</td></tr>
+            <tr><td>watchdog_svc</td><td>{intrusion.watchdogPid}</td><td>{threat.watchdogRunning ? uiCopy.monitor.activeProcess : threat.firewallBlocked ? uiCopy.monitor.isolatedProcess : uiCopy.monitor.dormantProcess}</td><td>{state.xorDecrypted && threat.watchdogRunning ? intrusion.c2Address : '—'}</td></tr>
           </tbody></table></div>
           <div className="countdown"><span style={{ width: `${Math.min(100, (threat.secondsRemaining / config.timing.wiperSeconds) * 100)}%` }} /></div>
           <p className="countdown-label">{Math.ceil(threat.secondsRemaining)} {uiCopy.monitor.remaining}</p>
@@ -1005,11 +1008,11 @@ function CaseFile({ state, dispatch }: { state: GameState; dispatch: Dispatch<Pa
   const pinned = state.pinnedEvidence.filter((id) => allEvidenceNames.has(id));
   const [draggedEvidence, setDraggedEvidence] = useState<string | null>(null);
   const visibleHints = state.auditAssistUnlocked ? hintCards[state.currentMilestone].slice(0, state.hintTier) : [];
-  const verified = verifiedTimelineCount(state);
+  const filled = filledTimelineCount(state);
   const sealReady = finalSealUnlocked(state);
-  const coverupBlocked = state.vaultMounted && (!state.intrusion.firewallBlocked || state.intrusion.active);
-  const canSubmitReport = sealReady && !coverupBlocked && !state.intrusion.vaultWiped;
-  const canSubmitMismatch = sealReady && hasMismatchedTimelineEvidence(state) && !state.intrusion.vaultWiped;
+  const routeBlocked = state.intrusion.firewallBlocked && !state.intrusion.active;
+  const canSubmitReport = sealReady && routeBlocked && !state.intrusion.vaultWiped;
+  const canTransmit = sealReady && routeBlocked && !state.intrusion.vaultWiped && state.xorDecrypted;
   function assign(slot: TimelineSlotId, id: string) {
     dispatch({ type: 'SET_TIMELINE_EVIDENCE', slot, evidenceId: id });
   }
@@ -1018,8 +1021,11 @@ function CaseFile({ state, dispatch }: { state: GameState; dispatch: Dispatch<Pa
       <div className="casefile-top">
         <div className="case-overview"><p className="eyebrow">{uiCopy.casefile.caseLabel}</p><h2>{uiCopy.casefile.question}</h2><p>{uiCopy.casefile.brief}</p><div className="phase-indicator">{formatCopy(uiCopy.casefile.phase, { phase: state.phase, current: milestones.findIndex((milestone) => milestone.id === state.currentMilestone) + 1, total: milestones.length })}</div><progress max={milestones.length} value={state.completedMilestones.length} /></div>
         <section className="audit-assist">
-          <header><strong>{uiCopy.casefile.auditAssist}</strong><span>{state.auditAssistUnlocked ? `TIER ${state.hintTier}` : 'LOCKED'}</span></header>
+          <header><strong>{uiCopy.casefile.auditAssist}</strong><span>{state.solutionRevealed ? 'SOLUTION' : state.auditAssistUnlocked ? `TIER ${state.hintTier}` : 'LOCKED'}</span></header>
           {visibleHints.map((hint, index) => <p key={index}>{hint}</p>)}
+          {state.auditAssistUnlocked && state.hintTier >= 2 && !state.solutionRevealed && (
+            <button className="button button-danger" onClick={() => dispatch({ type: 'REVEAL_SOLUTION' })} type="button">{uiCopy.casefile.revealSolution}</button>
+          )}
           {!state.auditAssistUnlocked && <p>{uiCopy.casefile.hiddenHint}</p>}
         </section>
       </div>
@@ -1035,34 +1041,31 @@ function CaseFile({ state, dispatch }: { state: GameState; dispatch: Dispatch<Pa
         </section>
         <section className="verdict-board">
           <h3>{uiCopy.casefile.timeline}</h3>
-          <p>{formatCopy(uiCopy.casefile.timelineProgress, { verified, total: timelineSlots.length })}</p>
+          <p>{formatCopy(uiCopy.casefile.timelineProgress, { filled, total: timelineSlots.length })}</p>
           {timelineSlots.map((slot) => {
             const evidenceId = state.timelineEvidence[slot.id];
-            const matches = Boolean(evidenceId && slot.accepts.includes(evidenceId));
             return (
-              <div className={`verdict-slot${matches ? ' valid' : evidenceId ? ' invalid' : ''}`} key={slot.id} onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); const id = draggedEvidence ?? event.dataTransfer.getData('text/plain'); if (id) assign(slot.id, id); }}>
+              <div className="verdict-slot" key={slot.id} onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); const id = draggedEvidence ?? event.dataTransfer.getData('text/plain'); if (id) assign(slot.id, id); }}>
                 <label htmlFor={`timeline-${slot.id}`}>{slot.timestamp} / {slot.label}<small>{slot.description}</small></label>
                 <select id={`timeline-${slot.id}`} onChange={(event) => event.target.value && assign(slot.id, event.target.value)} value={evidenceId ?? ''}>
                   <option value="">{uiCopy.casefile.selectEvidence}</option>
                   {pinned.map((id) => <option key={id} value={id}>{allEvidenceNames.get(id)}</option>)}
                 </select>
-                {evidenceId && <span aria-label={matches ? uiCopy.accessibility.evidenceAccepted : uiCopy.accessibility.evidenceMismatch} className="slot-status">{matches ? uiCopy.casefile.linked : uiCopy.casefile.check}</span>}
               </div>
             );
           })}
-          {mercerAlibiContradictionVerified(state) && <aside className="contradiction-alert" role="status"><strong>{timelineAlert.title}</strong><p>{timelineAlert.body}</p></aside>}
           <h3 className="seal-heading">{uiCopy.casefile.verdict}</h3>
-          <label className="retainer-choice"><input checked={state.retainerSelected} onChange={(event) => dispatch({ type: 'SELECT_RETAINER', selected: event.target.checked })} type="checkbox" />{uiCopy.casefile.retainer}</label>
           <p className={sealReady ? 'success-text' : 'locked-notice'}>{sealReady ? uiCopy.casefile.sealReady : uiCopy.casefile.sealLocked}</p>
           <div className="button-row verdict-actions">
             <button className="button button-primary" disabled={!canSubmitReport} onClick={() => dispatch({ type: 'SUBMIT_COVERUP' })} type="button">{uiCopy.casefile.submit}</button>
-            <button className="button button-danger" disabled={!canSubmitMismatch} onClick={() => dispatch({ type: 'SUBMIT_MISMATCHED_VERDICT' })} type="button">{uiCopy.casefile.mismatch}</button>
           </div>
+          {sealReady && !routeBlocked && <p className="locked-notice">{uiCopy.casefile.defendFirst}</p>}
           {state.vaultMounted && (
             <div className="archive-choice">
               <label>{uiCopy.casefile.archiveChoice}<select onChange={(event) => setArchiveChoice(event.target.value)} value={archiveChoice}>{vaultArchives.map((archive) => <option key={archive.id} value={archive.path}>{archive.title}</option>)}</select></label>
               <p>{vaultArchives.find((archive) => archive.path === archiveChoice)?.privacy}</p>
-              <button className="button button-danger" disabled={!sealReady || state.intrusion.vaultWiped} onClick={() => dispatch({ type: 'COMMAND', command: `scp ${archiveChoice} press@${intrusion.c2Address}` })} type="button">{uiCopy.casefile.transmit}</button>
+              <button className="button button-danger" disabled={!canTransmit} onClick={() => dispatch({ type: 'COMMAND', command: `scp ${archiveChoice} press@${intrusion.pressAddress}` })} type="button">{uiCopy.casefile.transmit}</button>
+              {!state.xorDecrypted && <p className="locked-notice">{uiCopy.casefile.pressLocked}</p>}
             </div>
           )}
         </section>
@@ -1096,7 +1099,7 @@ function caseDossierText(state: GameState): string {
     `Verified contradictions: ${verifiedTimelineCount(state)} / ${timelineSlots.length}`,
     `${uiCopy.casefile.independence}: ${rating.label}`,
     `Failed attempts logged: ${Object.values(state.failedAttempts).reduce((total, value) => total + value, 0)}`,
-    `Cover-up retainer selected: ${state.retainerSelected ? 'yes' : 'no'}`,
+    `Solution revealed: ${state.solutionRevealed ? 'yes' : 'no'}`,
     `Vault mounted: ${state.vaultMounted ? 'yes' : 'no'}`,
     `Vault wiped: ${state.intrusion.vaultWiped ? 'yes' : 'no'}`,
     `C2 route blocked: ${state.intrusion.firewallBlocked ? 'yes' : 'no'}`,
