@@ -322,8 +322,9 @@ export function executeTerminalCommand(state: GameState, rawCommand: string): Co
     case 'firewall': {
       const [flag, address] = tokens;
       const c2Visible = next.xorDecrypted || next.c2AddressDiscovered || next.intrusion.active;
-      if (flag !== '--block' || address !== intrusion.c2Address || !c2Visible) {
-        return { state: fail(next, 'firewall: discover the live C2 address with netstat, TaskMonitor, or the decrypted manifest.'), output: ['firewall: discover the live C2 address with netstat, TaskMonitor, or the decrypted manifest.'] };
+      // Only a live route can be blocked, so pre-blocking before the vault mounts cannot skip the defense.
+      if (flag !== '--block' || address !== intrusion.c2Address || !c2Visible || !next.intrusion.active) {
+        return { state: fail(next, 'firewall: block the live C2 route while the wiper is active; use netstat, TaskMonitor, or the decrypted manifest to find the address.'), output: ['firewall: block the live C2 route while the wiper is active; use netstat, TaskMonitor, or the decrypted manifest to find the address.'] };
       }
       next = markProgress(next, {
         intrusion: { ...next.intrusion, firewallBlocked: true, watchdogRunning: false, nextRespawnAt: null },

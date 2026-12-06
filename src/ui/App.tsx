@@ -989,7 +989,7 @@ function TaskMonitor({ state, dispatch }: { state: GameState; dispatch: Dispatch
           <p className="countdown-label">{Math.ceil(threat.secondsRemaining)} {uiCopy.monitor.remaining}</p>
           <p className="warning-text">{uiCopy.monitor.block}</p>
           <div className="button-row">
-            <button className="button button-danger" disabled={!state.xorDecrypted && !state.c2AddressDiscovered && !threat.active || threat.firewallBlocked} onClick={() => dispatch({ type: 'COMMAND', command: `firewall --block ${intrusion.c2Address}` })} type="button">{uiCopy.monitor.firewall}</button>
+            <button className="button button-danger" disabled={!threat.active || threat.firewallBlocked} onClick={() => dispatch({ type: 'COMMAND', command: `firewall --block ${intrusion.c2Address}` })} type="button">{uiCopy.monitor.firewall}</button>
             <button className="button" disabled={!threat.active || threat.throttled} onClick={() => dispatch({ type: 'COMMAND', command: `throttle ${threat.activePid}` })} type="button">{uiCopy.monitor.throttle}</button>
             <button className="button" disabled={!threat.active} onClick={() => dispatch({ type: 'COMMAND', command: `kill ${threat.activePid}` })} type="button">{uiCopy.monitor.kill} PID {threat.activePid ?? '—'}</button>
           </div>

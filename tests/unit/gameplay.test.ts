@@ -267,6 +267,22 @@ describe('intrusion clock', () => {
     expect(again.intrusion.secondsRemaining).toBe(throttled.intrusion.secondsRemaining);
   });
 
+  it('refuses to pre-block the C2 route before the vault mounts', () => {
+    const initial = createInitialState();
+    // Knowing the address from the decrypted manifest is not the same as a live route.
+    const informed = { ...initial, xorDecrypted: true };
+
+    const result = executeTerminalCommand(informed, `firewall --block ${intrusion.c2Address}`);
+    expect(result.state.intrusion.firewallBlocked).toBe(false);
+
+    const live = {
+      ...informed,
+      vaultMounted: true,
+      intrusion: { ...initial.intrusion, active: true, activePid: intrusion.initialPid },
+    };
+    expect(executeTerminalCommand(live, `firewall --block ${intrusion.c2Address}`).state.intrusion.firewallBlocked).toBe(true);
+  });
+
   it('applies one artifact gate to purged /tmp files and a wiped vault', () => {
     const initial = createInitialState();
     const purgedArtifact = artifacts.find((entry) => entry.id === 'sys_cache_audio')!;
