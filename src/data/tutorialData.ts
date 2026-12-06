@@ -91,7 +91,7 @@ export const tutorialSteps: TutorialStep[] = [
   {
     id: 'tut_terminal',
     app: 'sh_prompt',
-    directive: 'Run grep -r "GATEWAY" /var/log, then fsck /var/log/test_auth.corrupt.',
+    directive: 'In sh_prompt, type grep -r "GATEWAY" /var/log and press Enter. Then type fsck /var/log/test_auth.corrupt and press Enter.',
     hint: 'The relay address is in the log; the corrupted log needs repair before mount.',
   },
   {
@@ -103,7 +103,7 @@ export const tutorialSteps: TutorialStep[] = [
   {
     id: 'tut_kill',
     app: 'TaskMonitor',
-    directive: 'Mount /sandbox, block 203.0.113.9, then terminate PID 9001.',
+    directive: 'In sh_prompt, type mount /sandbox and press Enter. Then in TaskMonitor click Block C2, then Terminate PID 9001.',
     hint: 'The drill wiper is harmless, but it must be isolated and stopped.',
   },
   {

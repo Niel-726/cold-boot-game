@@ -16,6 +16,7 @@ export const uiCopy = {
     signIn: 'SIGN IN',
     continue: 'CONTINUE INVESTIGATION',
     reset: 'RESET INVESTIGATION',
+    newPlayer: 'New here? CASE #000 teaches every tool in about 10 minutes. No coding needed.',
     offline: 'Local simulation only. No real network or operating-system access.',
   },
   window: {

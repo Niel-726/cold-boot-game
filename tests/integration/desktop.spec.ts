@@ -352,3 +352,23 @@ test('keeps app controls usable while the current step points at another app', a
     Math.max(0, Math.min(coach.y + coach.height, input.y + input.height) - Math.max(coach.y, input.y));
   expect(overlap).toBe(0);
 });
+
+test('explains the basics to players who do not program', async ({ page }) => {
+  await page.goto(build);
+  await expect(page.getByRole('heading', { name: 'COLD BOOT' })).toBeVisible({ timeout: 6000 });
+  await expect(page.getByText('No coding needed', { exact: false })).toBeVisible();
+
+  await page.getByRole('button', { name: 'SIGN IN' }).click();
+  await page.getByRole('button', { name: 'DISMISS NOTICE' }).click();
+  await page.keyboard.press('F1');
+  const manual = page.locator('.field-manual');
+  await expect(manual.getByRole('button', { name: '00. Start Here' })).toBeVisible();
+  await expect(manual).toContainText('Commands are fixed phrases');
+  await page.getByRole('button', { name: 'Close' }).click();
+
+  await page.getByRole('button', { name: 'sh_prompt' }).first().click();
+  const input = page.locator('.terminal-form input');
+  await input.fill('help');
+  await input.press('Enter');
+  await expect(page.locator('.terminal-output')).toContainText('No coding needed');
+});

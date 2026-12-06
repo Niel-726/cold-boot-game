@@ -8,6 +8,18 @@ type ManualSection = {
 
 const sections: ManualSection[] = [
   {
+    id: 'start',
+    title: '00. Start Here',
+    entries: [
+      { term: 'No coding needed', detail: 'Commands are fixed phrases. Type one exactly as a hint shows it, press Enter, and read the reply. You cannot damage the simulation.' },
+      { term: 'Your goal', detail: 'Collect evidence, work out what happened at the facility, and seal the verdict in CaseFile. The case is solved with clues, not code.' },
+      { term: 'Open an app', detail: 'Click an icon on the left rail or an item in the taskbar. Click a window to bring it forward; drag its title bar to move it.' },
+      { term: 'Read and pin', detail: 'Emails, notes and files hold the clues. Open a file to read it, then pin useful items to CaseFile so you can link them later.' },
+      { term: 'Use the terminal', detail: 'sh_prompt is a simulated command line. Type help for the command list. Commands look like: cat /home/vance/handoff_note.txt' },
+      { term: 'Get unstuck', detail: 'Press F1 for this manual, type hint in sh_prompt, or open CaseFile / AUDIT ASSIST. Hints unlock as you play.' },
+    ],
+  },
+  {
     id: 'nav',
     title: '01. Navigation & Files',
     entries: [
@@ -56,6 +68,21 @@ const sections: ManualSection[] = [
       { term: 'Timeline check', detail: 'A slot accepts only matching evidence. A wrong link is marked CHECK, not accepted.' },
       { term: 'Final verdict', detail: 'Requires three verified links plus a mounted vault or an accepted retainer.' },
       { term: 'Open manual', detail: 'Press F1, type manual in sh_prompt, or open the Field Manual from the desktop.' },
+    ],
+  },
+  {
+    id: 'tips',
+    title: '05. Tips & Glossary',
+    entries: [
+      { term: 'Tip: read twice', detail: 'Skim for names, dates, badge numbers and timestamps. Most contradictions hide in small details.' },
+      { term: 'Tip: trust the header', detail: 'A .txt file can really be audio or an image. Inspectra shows the true file type.' },
+      { term: 'Tip: a wrong link is safe', detail: 'A timeline slot marked CHECK is not accepted. Remove it and try another clue; nothing is lost.' },
+      { term: 'Tip: no time pressure offline', detail: 'The wipe timer only starts when you mount the vault. Read first, act second.' },
+      { term: 'Command', detail: 'A fixed instruction typed into sh_prompt, for example grep. Capital letters usually do not matter, but paths do.' },
+      { term: 'Path', detail: 'A file address such as /home/vance/handoff_note.txt. The slashes separate folders.' },
+      { term: 'PID', detail: 'Process ID: the number that identifies a running program, shown by ps or TaskMonitor.' },
+      { term: 'Base64 / XOR', detail: 'Two simple ways to scramble text. Use decode_base64 or xor_decrypt with the key you find.' },
+      { term: 'C2', detail: 'Command-and-control: the remote address an intruder uses. Block it with firewall --block before you kill the process.' },
     ],
   },
 ];

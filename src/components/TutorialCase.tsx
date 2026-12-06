@@ -133,7 +133,7 @@ export default function TutorialCase({
     const lower = command.toLowerCase();
     let response = '';
     if (lower === 'help') {
-      response = 'grep -r <term> <path> | fsck <file> | mount /sandbox <key> | firewall --block <ip> | kill <pid> | manual';
+      response = 'No coding needed - type a command and press Enter. F1 opens the manual. Commands: grep -r <term> <path> | fsck <file> | mount /sandbox <key> | firewall --block <ip> | kill <pid> | manual';
     } else if (lower === 'manual') {
       setManualOpen(true);
       response = 'Field Manual opened.';
@@ -153,7 +153,7 @@ export default function TutorialCase({
       setKilled(true);
       response = `PID ${tutorialCredentials.wiperPid} terminated. Drill complete.`;
     } else {
-      response = `sh_prompt: unknown command "${command}". Type help.`;
+      response = `sh_prompt: unknown command "${command}". Type help, or press F1 for the manual.`;
     }
     setTerminalLines((lines) => [...lines, `operator@training> ${command}`, response].slice(-60));
     setTerminalInput('');

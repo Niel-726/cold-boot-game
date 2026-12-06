@@ -76,6 +76,7 @@ export function executeTerminalCommand(state: GameState, rawCommand: string): Co
   switch (verb) {
     case 'help':
       return finishWithLines(next, [
+        'No coding needed: type a command exactly as shown, then press Enter. F1 opens the plain-English Field Manual.',
         'help | hint | ls -la | cd <path> | cat <file> | grep <term> <file> | grep -r <term> [path] | nmap <subnet>',
         'ssh <user>@<ip> <password> | exit | fsck <file> | decode_base64 <string|file>',
         'ping <host> | netstat | hexview <file> | tar -tzf <archive> | tar -xzf <archive>',
@@ -422,7 +423,7 @@ export function executeTerminalCommand(state: GameState, rawCommand: string): Co
       return { state: fail(next, 'scp: choose a listed archive. The wildcard transfers both archives and exposes private employee data.'), output: ['scp: choose a listed archive. The wildcard transfers both archives and exposes private employee data.'] };
     }
     default:
-      return { state: fail(next, `sh_prompt: unknown command "${verb}". Type help for supported simulated commands.`), output: [`sh_prompt: unknown command "${verb}". Type help for supported simulated commands.`] };
+      return { state: fail(next, `sh_prompt: unknown command "${verb}". Type help for the list, or press F1 for plain-English help.`), output: [`sh_prompt: unknown command "${verb}". Type help for the list, or press F1 for plain-English help.`] };
   }
 }
 
