@@ -1,6 +1,16 @@
-import { milestones, timelineSlots, type MilestoneId } from '../data/worldData';
+import { artifacts, milestones, timelineSlots, type MilestoneId } from '../data/worldData';
 import { config } from '../data/tuning';
 import type { GameState } from './types';
+
+// The single access gate for every artifact read path: Explorer, sh_prompt and the reducer.
+export function canReadArtifact(state: GameState, artifact: (typeof artifacts)[number]): boolean {
+  if (artifact.deleted && !state.handoffRecovered) return false;
+  if (artifact.locked && artifact.path.startsWith('/relay/') && !state.remoteMounted) return false;
+  if (artifact.locked && artifact.path.startsWith('/vault/') && (!state.vaultMounted || state.intrusion.vaultWiped)) return false;
+  if (artifact.archiveId && !state.extractedArchives.includes(artifact.archiveId)) return false;
+  if (state.intrusion.tempPurged && artifact.path.startsWith('/tmp/') && !state.seenArtifacts.includes(artifact.id)) return false;
+  return true;
+}
 
 const REQUIRED_ALIBI_ARTIFACTS = [
   'badge_access',

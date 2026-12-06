@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { createInitialState, gameReducer, gameStateFromUnknown } from '../../src/gameplay/reducer';
 import { executeTerminalCommand } from '../../src/gameplay/commands';
 import { config } from '../../src/data/tuning';
-import { intrusion, securityAnswers, vaultArchives } from '../../src/data/worldData';
-import { advanceClock, finalSealUnlocked, mercerAlibiContradictionVerified } from '../../src/gameplay/progression';
+import { artifacts, intrusion, securityAnswers, vaultArchives } from '../../src/data/worldData';
+import { advanceClock, canReadArtifact, finalSealUnlocked, mercerAlibiContradictionVerified } from '../../src/gameplay/progression';
 
 describe('investigation access gates', () => {
   it('keeps the final report sealed until timeline contradictions are verified', () => {
@@ -247,6 +247,48 @@ describe('intrusion clock', () => {
     state = gameReducer(state, { type: 'TICK', seconds: 1 });
     expect(state.intrusion.firewallBlocked).toBe(true);
     expect(state.intrusion.watchdogRunning).toBe(false);
+  });
+
+  it('adds the throttle bonus even when the wiper is at full time', () => {
+    const initial = createInitialState();
+    const state = {
+      ...initial,
+      vaultMounted: true,
+      intrusion: { ...initial.intrusion, active: true, activePid: intrusion.initialPid },
+    };
+
+    const throttled = executeTerminalCommand(state, `throttle ${intrusion.initialPid}`).state;
+    expect(throttled.intrusion.secondsRemaining).toBe(
+      config.timing.wiperSeconds + config.timing.throttleBonusSeconds,
+    );
+
+    // A second throttle on the same process must not stack.
+    const again = executeTerminalCommand(throttled, `throttle ${intrusion.initialPid}`).state;
+    expect(again.intrusion.secondsRemaining).toBe(throttled.intrusion.secondsRemaining);
+  });
+
+  it('applies one artifact gate to purged /tmp files and a wiped vault', () => {
+    const initial = createInitialState();
+    const purgedArtifact = artifacts.find((entry) => entry.id === 'sys_cache_audio')!;
+    const vaultArtifact = artifacts.find((entry) => entry.path.startsWith('/vault/'))!;
+
+    const purged = {
+      ...initial,
+      intrusion: { ...initial.intrusion, tempPurged: true },
+    };
+    expect(canReadArtifact(purged, purgedArtifact)).toBe(false);
+    expect(gameReducer(purged, { type: 'OPEN_ARTIFACT', id: purgedArtifact.id }).seenArtifacts)
+      .not.toContain(purgedArtifact.id);
+
+    const alreadySeen = { ...purged, seenArtifacts: [purgedArtifact.id] };
+    expect(canReadArtifact(alreadySeen, purgedArtifact)).toBe(true);
+
+    const wiped = {
+      ...initial,
+      vaultMounted: true,
+      intrusion: { ...initial.intrusion, vaultWiped: true },
+    };
+    expect(canReadArtifact(wiped, vaultArtifact)).toBe(false);
   });
 
   it('does not restore an invalid save as a playable session', () => {

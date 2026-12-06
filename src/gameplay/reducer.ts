@@ -12,6 +12,7 @@ import type { GameAction, GameState } from './types';
 import { executeTerminalCommand } from './commands';
 import {
   advanceClock,
+  canReadArtifact,
   evaluateProgress,
   finalSealUnlocked,
   hasMismatchedTimelineEvidence,
@@ -83,16 +84,6 @@ export function createInitialState(): GameState {
     hasSavedState: false,
     resetFeedback: 'none',
   };
-}
-
-function isValidArtifactAccess(state: GameState, id: string): boolean {
-  const artifact = artifacts.find((entry) => entry.id === id);
-  if (!artifact) return true;
-  if (artifact.deleted && !state.handoffRecovered) return false;
-  if (artifact.locked && artifact.path.startsWith('/relay/') && !state.remoteMounted) return false;
-  if (artifact.locked && artifact.path.startsWith('/vault/') && !state.vaultMounted) return false;
-  if (artifact.archiveId && !state.extractedArchives.includes(artifact.archiveId)) return false;
-  return true;
 }
 
 function addSeenEvidence(state: GameState, id: string): GameState {
@@ -226,9 +217,11 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return { ...action.state, hasSavedState: true };
     case 'TOGGLE_PAUSE':
       return { ...state, paused: !state.paused };
-    case 'OPEN_ARTIFACT':
-      if (!isValidArtifactAccess(state, action.id)) return state;
+    case 'OPEN_ARTIFACT': {
+      const artifact = artifacts.find((entry) => entry.id === action.id);
+      if (artifact && !canReadArtifact(state, artifact)) return state;
       return recordArtifactOpened(state, action.id);
+    }
     case 'RECOVER_HANDOFF': {
       const artifact = artifacts.find((entry) => entry.id === 'handoff_note');
       if (!artifact || artifact.deleted && state.handoffRecovered) return state;

@@ -19,7 +19,7 @@ import { createSoundEngine } from '../core/soundEngine';
 import { drawAudioSpectrum, drawAudioWaveform, drawPortrait, drawRasterPortrait, drawRasterStill, drawSurveillance } from '../core/proceduralArt';
 import { clearSavedGame, loadSavedGame, saveGame } from '../core/saveStore';
 import { createInitialState, gameReducer } from '../gameplay/reducer';
-import { finalSealUnlocked, forensicIndependenceRating, hasMismatchedTimelineEvidence, mercerAlibiContradictionVerified, verifiedTimelineCount } from '../gameplay/progression';
+import { canReadArtifact, finalSealUnlocked, forensicIndependenceRating, hasMismatchedTimelineEvidence, mercerAlibiContradictionVerified, verifiedTimelineCount } from '../gameplay/progression';
 import type { GameState } from '../gameplay/types';
 import { uiCopy } from '../data/uiCopy';
 import { tutorialCaseId, tutorialDuration } from '../data/tutorialData';
@@ -91,12 +91,8 @@ const allEvidenceNames = new Map([
 
 function artifactAvailable(state: GameState, id: string): boolean {
   const artifact = artifacts.find((entry) => entry.id === id);
-  if (!artifact) return state.seenArtifacts.includes(id);
-  if (artifact.deleted && !state.handoffRecovered) return false;
-  if (artifact.locked && artifact.path.startsWith('/relay/') && !state.remoteMounted) return false;
-  if (artifact.archiveId && !state.extractedArchives.includes(artifact.archiveId)) return false;
-  if (state.intrusion.tempPurged && artifact.path.startsWith('/tmp/') && !state.seenArtifacts.includes(artifact.id)) return false;
-  return !artifact.path.startsWith('/vault/') || state.vaultMounted;
+  // Synthetic evidence (emails, chats, derived clues) has no file gate.
+  return artifact ? canReadArtifact(state, artifact) : state.seenArtifacts.includes(id);
 }
 
 function formatTime(): string {
@@ -989,7 +985,7 @@ function TaskMonitor({ state, dispatch }: { state: GameState; dispatch: Dispatch
             <tr><td>sys_purge.exe</td><td>{threat.activePid ?? '—'}</td><td>{threat.active ? uiCopy.monitor.activeProcess : uiCopy.monitor.dormantProcess}</td><td>{state.vaultMounted ? intrusion.c2Address : '—'}</td></tr>
             <tr><td>watchdog_svc</td><td>{intrusion.watchdogPid}</td><td>{threat.watchdogRunning ? uiCopy.monitor.activeProcess : threat.firewallBlocked ? uiCopy.monitor.isolatedProcess : uiCopy.monitor.dormantProcess}</td><td>{state.vaultMounted && threat.watchdogRunning ? intrusion.c2Address : '—'}</td></tr>
           </tbody></table></div>
-          <div className="countdown"><span style={{ width: `${(threat.secondsRemaining / config.timing.wiperSeconds) * 100}%` }} /></div>
+          <div className="countdown"><span style={{ width: `${Math.min(100, (threat.secondsRemaining / config.timing.wiperSeconds) * 100)}%` }} /></div>
           <p className="countdown-label">{Math.ceil(threat.secondsRemaining)} {uiCopy.monitor.remaining}</p>
           <p className="warning-text">{uiCopy.monitor.block}</p>
           <div className="button-row">

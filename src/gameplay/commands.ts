@@ -6,7 +6,7 @@ import {
   vaultArchives,
 } from '../data/worldData';
 import type { CommandResult, GameState } from './types';
-import { evaluateProgress, finalSealUnlocked, markProgress, recordArtifactOpened, recordFailure, verifiedTimelineCount } from './progression';
+import { canReadArtifact, evaluateProgress, finalSealUnlocked, markProgress, recordArtifactOpened, recordFailure, verifiedTimelineCount } from './progression';
 
 // Implements the simulated shell and intrusion commands in design/game-brief.md.
 const VIRTUAL_DIRECTORIES = [
@@ -30,15 +30,6 @@ function resolvePath(path: string, cwd: string): string {
 
 function findArtifact(path: string): (typeof artifacts)[number] | undefined {
   return artifacts.find((artifact) => artifact.path === path);
-}
-
-function canReadArtifact(state: GameState, artifact: (typeof artifacts)[number]): boolean {
-  if (artifact.deleted && !state.handoffRecovered) return false;
-  if (artifact.locked && artifact.path.startsWith('/relay/') && !state.remoteMounted) return false;
-  if (artifact.locked && artifact.path.startsWith('/vault/') && (!state.vaultMounted || state.intrusion.vaultWiped)) return false;
-  if (artifact.archiveId && !state.extractedArchives.includes(artifact.archiveId)) return false;
-  if (state.intrusion.tempPurged && artifact.path.startsWith('/tmp/') && !state.seenArtifacts.includes(artifact.id)) return false;
-  return true;
 }
 
 function appendOutput(state: GameState, lines: string[]): GameState {
@@ -358,10 +349,9 @@ export function executeTerminalCommand(state: GameState, rawCommand: string): Co
         intrusion: {
           ...next.intrusion,
           throttled: true,
-          secondsRemaining: Math.min(
-            config.timing.wiperSeconds,
-            next.intrusion.secondsRemaining + config.timing.throttleBonusSeconds,
-          ),
+          // Always add the bonus. Capping at the starting time made an immediate
+          // throttle add nothing, which is the first thing a new player tries.
+          secondsRemaining: next.intrusion.secondsRemaining + config.timing.throttleBonusSeconds,
         },
       };
       return finishWithLines(next, [`PID ${pid} throttled. ${config.timing.throttleBonusSeconds} seconds added to the wipe window.`]);

@@ -21,11 +21,12 @@ Stage: Release candidate hardening on `release/v0.1.0`. No `production/stage.txt
 - Screenshots for the store page: `design/shot-desktop.png`, `design/shot-directory.png`.
 - Tutorial UX pass (2026-12-03): the header and taskbar now take layout space instead of floating over the app nav; file rows give the name the width and keep Open compact; checkboxes no longer inherit the 130px toolbar input width (this also fixes the desktop Explorer); CaseFile slots, Inspectra cards and the terminal form fit the pane. Follow-up (2026-12-06): the floating coach card became a reserved mission bar between the pane and the taskbar, so it can no longer cover a button or field (it used to park over the terminal input when the current step pointed at another app); the compact `<=820px` app-window height override now skips the tutorial pane. Visual record: `design/tut-netcomm.png`, `design/tut-home-dot.png`.
 - Beginner pass (2026-12-06): Field Manual gains `00. Start Here` (no coding needed, goal, apps, terminal, pinning, getting unstuck) and `05. Tips & Glossary`; the boot screen labels CASE #000 as the no-coding starting point; `help` and unknown-command replies point to F1; the tutorial terminal and mount directives spell out exactly what to type. E2E covers the beginner path.
+- Code review + balance pass (2026-12-06): one artifact gate in `progression.ts` now serves Explorer, `sh_prompt` and the reducer (the three copies disagreed on purged `/tmp` files and a wiped vault); `throttle` always adds its 30 seconds (the old cap made the first, obvious throttle do nothing); the TaskMonitor countdown bar is clamped to 100%; new unit tests cover both. Balance audit found no dead end: every timeline slot accepts evidence from `/var/log` or chats, which the `/tmp` purge cannot delete, and a timeout ends the case instead of soft-locking it.
 
 ## Checks that pass
 
-- `npm run test:unit` — 17/17
-- `npm run test:e2e` — 10/10, no console errors
+- `npm run test:unit` — 19/19
+- `npm run test:e2e` — 12/12, no console errors
 - `npm run validate:clues` — 29 dependency nodes, 4 timeline slots, 6 ending paths
 - `npx tsc --noEmit`, `npm run build`, `npm run build:single`
 - No Unicode emoji in `src/`
@@ -41,7 +42,7 @@ Not verified: Rust/Tauri native build (`cargo` absent), performance profiling, h
 1. ~~`src/gameplay/reducer.ts:133-135` — `firewall --block` sets `watchdogRunning = false`, but the next one-second tick sets it back to true because the wipe timer is already below the watchdog threshold.~~ Fixed by gating the watchdog on `!state.intrusion.firewallBlocked`; regression test in `tests/unit/gameplay.test.ts`.
 2. ~~`src/ui/App.tsx:961` and `src/gameplay/reducer.ts:305-307` — "REVEAL FIELD ADVISORY" does not reveal a hint; it only increments `hintsViewed`, which lowers the dossier rank.~~ Fixed by deleting the button, the `REVEAL_HINT` action and its copy.
 
-Known inconsistency, left for after the playtest: the artifact-access gate exists three times with different rules — `isValidArtifactAccess` (`reducer.ts:87-95`) allows a purged `/tmp` file and a wiped vault, `artifactAvailable` (`App.tsx:91-99`) allows a wiped vault, and only `canReadArtifact` (`commands.ts:34-42`) applies both. Collapse all three into one helper in `progression.ts` before the next content change. `probe.tmp.mjs` is gone.
+~~Known inconsistency, left for after the playtest: the artifact-access gate exists three times with different rules — `isValidArtifactAccess` (`reducer.ts:87-95`) allows a purged `/tmp` file and a wiped vault, `artifactAvailable` (`App.tsx:91-99`) allows a wiped vault, and only `canReadArtifact` (`commands.ts:34-42`) applies both.~~ Fixed 2026-12-06: all three call the exported `canReadArtifact` in `progression.ts`. `probe.tmp.mjs` is gone.
 
 ## Image work (done 2026-12-03)
 
