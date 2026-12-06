@@ -333,3 +333,22 @@ test('guides all seven tutorial steps with a non-blocking cursor halo', async ({
   await expect(page.getByRole('heading', { name: 'CALIBRATION COMPLETE' })).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('keeps app controls usable while the current step points at another app', async ({ page }) => {
+  await openTutorial(page);
+  await page.locator('.tutorial-icons').getByRole('button', { name: 'sh_prompt' }).click();
+
+  // Step 1 targets the NetComm pin, so the coach has no on-screen target here.
+  // The terminal must still accept a click and typing, and no bar may cover it.
+  const terminal = page.locator('#tutorial-command');
+  await terminal.click();
+  await terminal.pressSequentially('help');
+  await expect(terminal).toHaveValue('help');
+
+  const coach = (await page.locator('.tutorial-directive').boundingBox())!;
+  const input = (await terminal.boundingBox())!;
+  const overlap =
+    Math.max(0, Math.min(coach.x + coach.width, input.x + input.width) - Math.max(coach.x, input.x)) *
+    Math.max(0, Math.min(coach.y + coach.height, input.y + input.height) - Math.max(coach.y, input.y));
+  expect(overlap).toBe(0);
+});

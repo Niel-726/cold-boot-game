@@ -494,7 +494,7 @@ th { color: var(--amber); }
   .taskbar { height: 48px; }
   .taskbar-item { padding: 0 5px; }
   .system-tray button { font-size: 8px; padding: 0 3px; }
-  .app-window { width: min(calc(100vw - 16px), 780px) !important; height: calc(100vh - 152px) !important; min-width: 0; resize: none; }
+  .app-window:not(.tutorial-pane) { width: min(calc(100vw - 16px), 780px) !important; height: calc(100vh - 152px) !important; min-width: 0; resize: none; }
   .window-content { overflow: auto; }
   .file-browser { grid-template-columns: minmax(0,1fr); }
   .file-browser > .toolbar { grid-column: 1; }
@@ -555,7 +555,9 @@ th { color: var(--amber); }
 .manual-entries label { display: flex; align-items: center; gap: 8px; width: 100%; font-size: 10px; color: #c6ddce; }
 .manual-entries input[type="range"] { flex: 1 1 160px; min-width: 100px; max-width: 380px; }
 
-.tutorial-coach { position: fixed; inset: 0; z-index: 900; pointer-events: none; }
+/* The coach is a reserved mission bar between the pane and the taskbar, so it can
+   never sit on top of a button or field. Only its buttons accept pointer events. */
+.tutorial-coach { position: relative; z-index: 900; flex: 0 0 auto; pointer-events: none; border-top: 1px solid rgba(228, 184, 94, .4); background: rgba(9, 20, 14, .97); }
 .tutorial-reticle {
   position: fixed; left: 0; top: 0; width: 30px; height: 30px; margin: -15px 0 0 -15px;
   border: 2px solid rgba(228, 184, 94, .85); border-radius: 50%;
@@ -576,16 +578,19 @@ th { color: var(--amber); }
 .tutorial-bracket .br { right: -2px; bottom: -2px; border-left: 0; border-top: 0; }
 @keyframes tutorial-bracket-pulse { 50% { filter: drop-shadow(0 0 12px rgba(228, 184, 94, .95)); } }
 
-.tutorial-directive { position: fixed; z-index: 1; padding: 12px 14px; border: 1px solid var(--amber); border-left: 3px solid var(--amber); background: rgba(9, 20, 14, .97); box-shadow: 0 10px 30px rgba(0, 0, 0, .6); pointer-events: none; }
-.tutorial-directive .eyebrow { margin: 0 0 6px; color: var(--green); }
-.tutorial-directive p { margin: 0 0 10px; font-size: 11px; line-height: 1.5; }
-.tutorial-directive .button-row { margin: 0; gap: 6px; flex-wrap: wrap; pointer-events: auto; }
-.tutorial-directive .button { min-height: 26px; padding: 3px 10px; font-size: 10px; }
+.tutorial-directive { display: flex; align-items: center; gap: 14px; padding: 8px 14px; border-left: 3px solid var(--amber); pointer-events: none; }
+.tutorial-directive .eyebrow { flex: 0 0 auto; margin: 0; color: var(--green); }
+.tutorial-directive p { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 11px; line-height: 1.45; }
+.tutorial-directive .button-row { flex: 0 0 auto; margin: 0; gap: 6px; flex-wrap: nowrap; pointer-events: auto; }
+.tutorial-directive .button { min-height: 26px; padding: 3px 10px; font-size: 10px; white-space: nowrap; }
 
 @media (max-width: 900px) {
   .tutorial-icons { flex-basis: 128px; width: 128px; }
   .tutorial-icons .nav-item { font-size: 9px; }
   .tutorial-pane .verdict-slot { grid-template-columns: minmax(0, 1fr); max-width: none; }
+  .tutorial-directive { flex-wrap: wrap; gap: 6px 12px; }
+  .tutorial-directive p { flex-basis: 100%; }
+  .tutorial-directive .button-row { margin-left: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

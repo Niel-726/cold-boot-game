@@ -309,6 +309,15 @@ export default function TutorialCase({
           </div>
         </section>
       </div>
+      <TutorialCoach
+        step={step}
+        total={tutorialSteps.length}
+        targetId={tutorialSteps[step].id}
+        app={tutorialSteps[step].app}
+        directive={tutorialSteps[step].directive}
+        onSkip={skipStep}
+        onExit={onExit}
+      />
       <footer className="taskbar">
         <button className="start-button" onClick={() => setActiveApp('netcomm')} type="button">AegisOS</button>
         <nav aria-label="Tutorial taskbar" className="taskbar-apps">
@@ -322,15 +331,6 @@ export default function TutorialCase({
         </div>
       </footer>
       {manualOpen && <div className="system-overlay"><section><FieldManual onClose={() => setManualOpen(false)} /></section></div>}
-      <TutorialCoach
-        step={step}
-        total={tutorialSteps.length}
-        targetId={tutorialSteps[step].id}
-        app={tutorialSteps[step].app}
-        directive={tutorialSteps[step].directive}
-        onSkip={skipStep}
-        onExit={onExit}
-      />
     </main>
   );
 }

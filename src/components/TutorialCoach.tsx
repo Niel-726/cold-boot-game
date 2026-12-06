@@ -88,20 +88,6 @@ export default function TutorialCoach({
     return () => window.removeEventListener('pointermove', onMove);
   }, []);
 
-  const cardWidth = 264;
-  const cardHeight = 136;
-  const gap = 10;
-  const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(value, max));
-  const cardLeft = rect
-    ? clamp(rect.left, 8, Math.max(8, window.innerWidth - cardWidth - 8))
-    : 192;
-  // Prefer below the target, then above it, so the card never hides the control it points at.
-  // With no target in view, park it bottom-left of the pane, clear of the toolbar and controls.
-  const cardTop = rect
-    ? rect.top + rect.height + gap + cardHeight <= window.innerHeight - 8
-      ? rect.top + rect.height + gap
-      : Math.max(8, rect.top - cardHeight - gap)
-    : Math.max(56, window.innerHeight - cardHeight - 60);
   const bracketStyle = rect
     ? { left: rect.left - 6, top: rect.top - 6, width: rect.width + 12, height: rect.height + 12 }
     : undefined;
@@ -114,7 +100,7 @@ export default function TutorialCoach({
           <i className="bracket tl" /><i className="bracket tr" /><i className="bracket bl" /><i className="bracket br" />
         </div>
       )}
-      <div className="tutorial-directive" style={{ left: cardLeft, top: cardTop, width: cardWidth }}>
+      <div className="tutorial-directive">
         <p className="eyebrow">STEP {step + 1}/{total} // {app.toUpperCase()}</p>
         <p>{directive}</p>
         <div className="button-row">

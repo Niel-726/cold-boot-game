@@ -19,7 +19,7 @@ Stage: Release candidate hardening on `release/v0.1.0`. No `production/stage.txt
 - Smoke: boot → sign-in → retainer notice → desktop → tutorial (7/7 steps) → Explorer, NetComm, Intranet, Inspectra, TaskMonitor, CaseFile, sh_prompt → ending screen render, all covered by `tests/integration/desktop.spec.ts`.
 - Ending reachability for all 6 paths is proven at the logic layer by `scripts/validate-clues.ts`, not by UI clicks.
 - Screenshots for the store page: `design/shot-desktop.png`, `design/shot-directory.png`.
-- Tutorial UX pass (2026-12-03): the header and taskbar now take layout space instead of floating over the app nav; file rows give the name the width and keep Open compact; checkboxes no longer inherit the 130px toolbar input width (this also fixes the desktop Explorer); CaseFile slots, Inspectra cards and the terminal form fit the pane; the coach card is placed below or above its target and re-measures when the app changes. Visual record: `design/tut-netcomm.png`, `design/tut-home-dot.png`.
+- Tutorial UX pass (2026-12-03): the header and taskbar now take layout space instead of floating over the app nav; file rows give the name the width and keep Open compact; checkboxes no longer inherit the 130px toolbar input width (this also fixes the desktop Explorer); CaseFile slots, Inspectra cards and the terminal form fit the pane. Follow-up (2026-12-06): the floating coach card became a reserved mission bar between the pane and the taskbar, so it can no longer cover a button or field (it used to park over the terminal input when the current step pointed at another app); the compact `<=820px` app-window height override now skips the tutorial pane. Visual record: `design/tut-netcomm.png`, `design/tut-home-dot.png`.
 
 ## Checks that pass
 
