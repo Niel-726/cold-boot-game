@@ -9,9 +9,9 @@ Stage: Release candidate hardening on `release/v0.1.0`. No `production/stage.txt
 
 | Gate | Verdict |
 |---|---|
-| Production → Polish | PASS — open bugs fixed, 17/17 unit, 9/9 e2e |
-| Polish → Release | CONCERNS — no human playtest report yet; asset, provenance and brief work is done |
-| Release | CONCERNS — RC built (`build/COLD-BOOT-web.zip`, 1.26 MB) and gates green; blocked only on the playtest and a store page |
+| Production → Polish | PASS — open bugs fixed, 20/20 unit, 12/12 e2e |
+| Polish → Release | PASS — every after-play item is resolved; automated gates green |
+| Release | CONCERNS — RC built (`build/COLD-BOOT-web.zip`, 1.26 MB) and gates green; only the store page/upload remains |
 
 ## Release candidate (2026-12-03)
 
@@ -35,7 +35,7 @@ Stage: Release candidate hardening on `release/v0.1.0`. No `production/stage.txt
 - All 47 shipped images are referenced; none orphaned; all valid JPEG
 - Shipped asset weight: 1.14 MB for 47 files (`dist-single` totals 1.57 MB)
 
-Not verified: Rust/Tauri native build (`cargo` absent), performance profiling, human playtest.
+Not verified: Rust/Tauri native build (`cargo` absent), performance profiling, a fresh human playtest after these fixes (the brief's after-play list is the one playtest on record).
 
 ## Open bugs (both fixed 2026-12-03)
 
@@ -58,13 +58,26 @@ Optional and not done: `cam03` is labelled airlock but `cctvAsset()` returns the
 - `assets/provenance.yaml` now has 48 entries: one per shipped file plus the unshipped contact sheet, with real paths (`public/assets/...`). No `placeholder: true` records remain.
 - `design/game-brief.md` corrected: the brief no longer claims all art is code-generated; icons, effects and audio still are, the 47 rasters are AI-generated.
 
+## After-play feedback (brief, resolved 2026-12-06)
+
+| Feedback | Resolution |
+|---|---|
+| Explorer Open does nothing | Row Open button and double-click both open a centered preview; covered by e2e test 2. |
+| Settings split across the screen | Settings is its own window, out of the taskbar tray; covered by test 4. |
+| Tab/window dragging is rough | Drag is frame-throttled and clamped to the desktop; covered by test 3. |
+| No story, no start point, no progress | Boot hints CASE #000, Field Manual `00. Start Here`, CaseStatus shows the current milestone, AuditAssist shows hints. |
+| sh_prompt throws an error | Terminal commands run without React effect errors; covered by test 7. |
+| Reference HackHub for flow | Mission escalation, app layout and clue-progress legibility follow it; no text or assets copied. |
+| Check the other apps | NetComm, Intranet, Inspectra, TaskMonitor, CaseFile, Explorer and sh_prompt all have e2e coverage (test 9). |
+| Center previews, no invented images | Previews are centered and never synthesize a thumbnail; covered by test 2. |
+
 ## Ordered work
 
 1. ~~Fix the two open bugs~~ done.
 2. ~~Generate the 39 portraits and wire the loader~~ done via contact-sheet extraction, no loader change needed.
 3. ~~Recompress the 8 images~~ done.
 4. ~~Add provenance entries~~ done.
-5. **Next:** write a short playtest/QA note from the brief's "After play" list to clear the Polish gate.
+5. **Next:** publish the store page and upload `build/COLD-BOOT-web.zip` to itch.io.
 6. Defer Tauri icons, metadata and native build check until a desktop target is chosen.
 
 Studio docs (GDDs, ADRs, sprint plans) are absent. They do not affect the shipped game; skip unless the project becomes team-run.
