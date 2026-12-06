@@ -65,6 +65,8 @@ npm run validate:clues
 
 The release artifact is `build/COLD-BOOT-web.zip` (about 1.26 MB), containing `index.html` and `assets/` with relative paths. No server is required.
 
+All answers, commands and ending triggers for QA: `CHEATSHEET.md`.
+
 ## Status
 
 Release candidate on `release/v0.1.0`. Gates green: TypeScript, 20/20 unit, 12/12 e2e, clue validation, and the single-folder build. Outstanding: human playtest and store-page/itch.io upload.
