@@ -260,6 +260,14 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         idleSeconds: 0,
       });
     }
+    case 'CLEAR_TIMELINE_EVIDENCE':
+      return {
+        ...state,
+        timelineEvidence: { ...state.timelineEvidence, [action.slot]: null },
+        stallSeconds: 0,
+        secondsSinceHintTier: 0,
+        idleSeconds: 0,
+      };
     case 'DISMISS_WELCOME':
       return { ...state, welcomeNoticeSeen: true, idleSeconds: 0 };
     case 'USER_ACTIVITY':

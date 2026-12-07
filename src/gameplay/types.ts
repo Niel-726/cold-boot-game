@@ -74,6 +74,7 @@ export type GameAction =
   | { type: 'RESET_ANSWERS'; answers: [string, string, string] }
   | { type: 'PIN_EVIDENCE'; id: string }
   | { type: 'SET_TIMELINE_EVIDENCE'; slot: TimelineSlotId; evidenceId: string }
+  | { type: 'CLEAR_TIMELINE_EVIDENCE'; slot: TimelineSlotId }
   | { type: 'DISMISS_WELCOME' }
   | { type: 'USER_ACTIVITY' }
   | { type: 'SET_NOTES'; notes: string }

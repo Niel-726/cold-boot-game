@@ -68,6 +68,20 @@ describe('investigation access gates', () => {
     expect(result.ending).toBe('incomplete');
   });
 
+  it('lets a player clear a timeline link so a misclick is recoverable', () => {
+    const state = {
+      ...createInitialState(),
+      vaultMounted: true,
+      timelineEvidence: { at_0119: 'chat_krell', at_0155: 'cam01', at_0210: 'chat_mercer_alibi', at_0214: 'cam04_0214' },
+    };
+    const cleared = gameReducer(state, { type: 'CLEAR_TIMELINE_EVIDENCE', slot: 'at_0214' });
+    expect(cleared.timelineEvidence.at_0214).toBeNull();
+    expect(finalSealUnlocked(cleared)).toBe(true);
+
+    const belowThreshold = gameReducer(cleared, { type: 'CLEAR_TIMELINE_EVIDENCE', slot: 'at_0210' });
+    expect(finalSealUnlocked(belowThreshold)).toBe(false);
+  });
+
   it('grades a fully correct timeline as the cover-up verdict without a retainer', () => {
     const state = {
       ...createInitialState(),

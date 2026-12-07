@@ -1052,7 +1052,7 @@ function CaseFile({ state, dispatch }: { state: GameState; dispatch: Dispatch<Pa
                   <option value="">{uiCopy.casefile.selectEvidence}</option>
                   {pinned.map((id) => <option key={id} value={id}>{allEvidenceNames.get(id)}</option>)}
                 </select>
-                <span aria-hidden="true" className="slot-status">{evidenceId ? uiCopy.casefile.linkSet : ''}</span>
+                {evidenceId ? <button aria-label={formatCopy(uiCopy.casefile.clearSlot, { timestamp: slot.timestamp })} className="slot-clear" onClick={() => dispatch({ type: 'CLEAR_TIMELINE_EVIDENCE', slot: slot.id })} type="button">{uiCopy.casefile.clear}</button> : <span aria-hidden="true" />}
               </div>
             );
           })}
@@ -1171,7 +1171,7 @@ function CaseStatus({ state, openApp }: { state: GameState; openApp: (app: AppId
     <aside aria-label={uiCopy.desktop.caseStatus} className="case-status-panel">
       <p className="eyebrow">{uiCopy.desktop.caseStatus} / INCIDENT 02:14</p>
       {threatActive && (
-        <div className="case-action case-action-danger" role="status">
+        <div className="case-action case-action-danger">
           <strong>{uiCopy.desktop.wiperLive} / {Math.ceil(state.intrusion.secondsRemaining)}s</strong>
           <button className="button button-danger" onClick={() => openApp('monitor')} type="button">{uiCopy.desktop.defendNow}</button>
         </div>
@@ -1499,7 +1499,7 @@ export default function App() {
     <main className={desktopClass}>
       <img alt="" aria-hidden className="desktop-wallpaper" onError={(event) => { event.currentTarget.style.display = 'none'; }} src={assetUrl('aegis_wallpaper.jpg')} />
       <div className="desktop-backdrop">
-        <header className="desktop-topbar"><div className="brand"><AegisMark size={23} /><strong>{uiCopy.boot.brand}</strong><span>{uiCopy.desktop.recoveryStatus}</span></div><div className="topbar-status">{threatActive && <button aria-label={uiCopy.desktop.defendNow} className="threat-chip" onClick={() => openApp('monitor')} type="button">{uiCopy.desktop.wiperLive} {Math.ceil(state.intrusion.secondsRemaining)}s</button>}<span className="online-dot" />{uiCopy.desktop.local}<span className="wall-clock">{clock}</span></div></header>
+        <header className="desktop-topbar"><div className="brand"><AegisMark size={23} /><strong>{uiCopy.boot.brand}</strong><span>{uiCopy.desktop.recoveryStatus}</span></div><div className="topbar-status">{threatActive && <button aria-label={`${uiCopy.desktop.defendNow}. ${uiCopy.desktop.wiperLive} ${Math.ceil(state.intrusion.secondsRemaining)} seconds remaining.`} className="threat-chip" onClick={() => openApp('monitor')} type="button">{uiCopy.desktop.wiperLive} {Math.ceil(state.intrusion.secondsRemaining)}s</button>}<span className="online-dot" />{uiCopy.desktop.local}<span className="wall-clock">{clock}</span></div></header>
         <div aria-label={uiCopy.accessibility.desktopApplications} className="desktop-icons">
           {desktopApps.map((app) => (
             <button aria-label={app === attentionApp ? `${appNames[app]} / ${uiCopy.desktop.suggestedApp}` : undefined} className={app === attentionApp ? 'desktop-icon attention' : 'desktop-icon'} key={app} onClick={() => openApp(app)} type="button">
