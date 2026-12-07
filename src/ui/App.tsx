@@ -992,9 +992,9 @@ function TaskMonitor({ state, dispatch }: { state: GameState; dispatch: Dispatch
           <p className="countdown-label">{Math.ceil(threat.secondsRemaining)} {uiCopy.monitor.remaining}</p>
           <p className="warning-text">{uiCopy.monitor.block}</p>
           <div className="button-row">
-            <button className="button button-danger" disabled={!threat.active || threat.firewallBlocked} onClick={() => dispatch({ type: 'COMMAND', command: `firewall --block ${intrusion.c2Address}` })} type="button">{uiCopy.monitor.firewall}</button>
+            <button className={threat.active && !threat.firewallBlocked ? 'button button-danger ready' : 'button button-danger'} disabled={!threat.active || threat.firewallBlocked} onClick={() => dispatch({ type: 'COMMAND', command: `firewall --block ${intrusion.c2Address}` })} type="button">{uiCopy.monitor.firewall}</button>
             <button className="button" disabled={!threat.active || threat.throttled} onClick={() => dispatch({ type: 'COMMAND', command: `throttle ${threat.activePid}` })} type="button">{uiCopy.monitor.throttle}</button>
-            <button className="button" disabled={!threat.active} onClick={() => dispatch({ type: 'COMMAND', command: `kill ${threat.activePid}` })} type="button">{uiCopy.monitor.kill} PID {threat.activePid ?? '—'}</button>
+            <button className={threat.active && threat.firewallBlocked ? 'button button-primary ready' : 'button'} disabled={!threat.active} onClick={() => dispatch({ type: 'COMMAND', command: `kill ${threat.activePid}` })} type="button">{uiCopy.monitor.kill} PID {threat.activePid ?? '-'}</button>
           </div>
         </>
       )}
@@ -1006,6 +1006,7 @@ function TaskMonitor({ state, dispatch }: { state: GameState; dispatch: Dispatch
 function CaseFile({ state, dispatch }: { state: GameState; dispatch: Dispatch<Parameters<typeof gameReducer>[1]> }) {
   const [archiveChoice, setArchiveChoice] = useState<string>(vaultArchives[0].path);
   const pinned = state.pinnedEvidence.filter((id) => allEvidenceNames.has(id));
+  const linkedIds = new Set(Object.values(state.timelineEvidence).filter((id): id is string => Boolean(id)));
   const [draggedEvidence, setDraggedEvidence] = useState<string | null>(null);
   const visibleHints = state.auditAssistUnlocked ? hintCards[state.currentMilestone].slice(0, state.hintTier) : [];
   const filled = filledTimelineCount(state);
@@ -1034,7 +1035,7 @@ function CaseFile({ state, dispatch }: { state: GameState; dispatch: Dispatch<Pa
           <h3>{uiCopy.casefile.evidence}</h3>
           {pinned.length === 0 && <p className="quiet">{uiCopy.casefile.empty}</p>}
           <div className="pinned-list">
-            {pinned.map((id) => <button className="evidence-chip" draggable onDragEnd={() => setDraggedEvidence(null)} onDragStart={() => setDraggedEvidence(id)} key={id} onClick={() => setDraggedEvidence(id)} type="button">{allEvidenceNames.get(id)}</button>)}
+            {pinned.map((id) => <button className={linkedIds.has(id) ? 'evidence-chip used' : 'evidence-chip'} draggable onDragEnd={() => setDraggedEvidence(null)} onDragStart={() => setDraggedEvidence(id)} key={id} onClick={() => setDraggedEvidence(id)} type="button">{allEvidenceNames.get(id)}</button>)}
           </div>
           {draggedEvidence && <p className="quiet">{formatCopy(uiCopy.casefile.selectedEvidence, { evidence: allEvidenceNames.get(draggedEvidence) ?? '' })}</p>}
           <label className="notes-label">{uiCopy.casefile.notes}<textarea onChange={(event) => dispatch({ type: 'SET_NOTES', notes: event.target.value })} value={state.notes} /></label>
@@ -1045,19 +1046,20 @@ function CaseFile({ state, dispatch }: { state: GameState; dispatch: Dispatch<Pa
           {timelineSlots.map((slot) => {
             const evidenceId = state.timelineEvidence[slot.id];
             return (
-              <div className="verdict-slot" key={slot.id} onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); const id = draggedEvidence ?? event.dataTransfer.getData('text/plain'); if (id) assign(slot.id, id); }}>
+              <div className={evidenceId ? 'verdict-slot filled' : 'verdict-slot'} key={slot.id} onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); const id = draggedEvidence ?? event.dataTransfer.getData('text/plain'); if (id) assign(slot.id, id); }}>
                 <label htmlFor={`timeline-${slot.id}`}>{slot.timestamp} / {slot.label}<small>{slot.description}</small></label>
                 <select id={`timeline-${slot.id}`} onChange={(event) => event.target.value && assign(slot.id, event.target.value)} value={evidenceId ?? ''}>
                   <option value="">{uiCopy.casefile.selectEvidence}</option>
                   {pinned.map((id) => <option key={id} value={id}>{allEvidenceNames.get(id)}</option>)}
                 </select>
+                <span aria-hidden="true" className="slot-status">{evidenceId ? uiCopy.casefile.linkSet : ''}</span>
               </div>
             );
           })}
           <h3 className="seal-heading">{uiCopy.casefile.verdict}</h3>
           <p className={sealReady ? 'success-text' : 'locked-notice'}>{sealReady ? uiCopy.casefile.sealReady : uiCopy.casefile.sealLocked}</p>
           <div className="button-row verdict-actions">
-            <button className="button button-primary" disabled={!canSubmitReport} onClick={() => dispatch({ type: 'SUBMIT_COVERUP' })} type="button">{uiCopy.casefile.submit}</button>
+            <button className={canSubmitReport ? 'button button-primary ready' : 'button button-primary'} disabled={!canSubmitReport} onClick={() => dispatch({ type: 'SUBMIT_COVERUP' })} type="button">{uiCopy.casefile.submit}</button>
           </div>
           {sealReady && !routeBlocked && <p className="locked-notice">{uiCopy.casefile.defendFirst}</p>}
           {state.vaultMounted && (
@@ -1161,9 +1163,34 @@ function CaseStatus({ state, openApp }: { state: GameState; openApp: (app: AppId
   if (!currentMilestone) throw new Error(`Unknown active case milestone: ${state.currentMilestone}`);
   const completed = Math.min(state.completedMilestones.length, milestones.length);
   const firstLead = hintCards[state.currentMilestone][0];
+  const threatActive = state.xorDecrypted && state.intrusion.active;
+  const sealReady = finalSealUnlocked(state);
+  const defenseDone = state.intrusion.firewallBlocked && !state.intrusion.active;
+  const remainingLinks = Math.max(0, 3 - filledTimelineCount(state));
   return (
     <aside aria-label={uiCopy.desktop.caseStatus} className="case-status-panel">
       <p className="eyebrow">{uiCopy.desktop.caseStatus} / INCIDENT 02:14</p>
+      {threatActive && (
+        <div className="case-action case-action-danger" role="status">
+          <strong>{uiCopy.desktop.wiperLive} / {Math.ceil(state.intrusion.secondsRemaining)}s</strong>
+          <button className="button button-danger" onClick={() => openApp('monitor')} type="button">{uiCopy.desktop.defendNow}</button>
+        </div>
+      )}
+      {!threatActive && sealReady && defenseDone && (
+        <div className="case-action case-action-ready" role="status">
+          <strong>{uiCopy.desktop.reportReady}</strong>
+          <button className="button button-primary" onClick={() => openApp('casefile')} type="button">{uiCopy.desktop.submitReport}</button>
+        </div>
+      )}
+      {!threatActive && sealReady && !defenseDone && (
+        <div className="case-action case-action-danger" role="status">
+          <strong>{uiCopy.desktop.defendFirst}</strong>
+          <button className="button button-danger" onClick={() => openApp('monitor')} type="button">{uiCopy.desktop.defendNow}</button>
+        </div>
+      )}
+      {!threatActive && !sealReady && state.phase >= 4 && remainingLinks > 0 && (
+        <p className="case-action case-action-hint">{formatCopy(uiCopy.desktop.linkMore, { remaining: remainingLinks })}</p>
+      )}
       <p className="case-status-summary">{uiCopy.desktop.caseSummary}</p>
       <p className="eyebrow">{uiCopy.desktop.currentMission}</p>
       <h2>{currentMilestone.title}</h2>
@@ -1461,14 +1488,25 @@ export default function App() {
     state.intrusion.fakeSessionVisible ? 'crt-glitch' : '',
     state.intrusion.active && state.intrusion.elapsedSeconds % 18 < 2 ? 'cursor-hijack' : '',
   ].filter(Boolean).join(' ');
+  const threatActive = state.xorDecrypted && state.intrusion.active;
+  const attentionApp: AppId = threatActive
+    ? 'monitor'
+    : finalSealUnlocked(state) && state.intrusion.firewallBlocked && !state.intrusion.active
+      ? 'casefile'
+      : firstLeadApps[state.currentMilestone];
 
   return (
     <main className={desktopClass}>
       <img alt="" aria-hidden className="desktop-wallpaper" onError={(event) => { event.currentTarget.style.display = 'none'; }} src={assetUrl('aegis_wallpaper.jpg')} />
       <div className="desktop-backdrop">
-        <header className="desktop-topbar"><div className="brand"><AegisMark size={23} /><strong>{uiCopy.boot.brand}</strong><span>{uiCopy.desktop.recoveryStatus}</span></div><div className="topbar-status"><span className="online-dot" />{uiCopy.desktop.local}<span className="wall-clock">{clock}</span></div></header>
+        <header className="desktop-topbar"><div className="brand"><AegisMark size={23} /><strong>{uiCopy.boot.brand}</strong><span>{uiCopy.desktop.recoveryStatus}</span></div><div className="topbar-status">{threatActive && <button aria-label={uiCopy.desktop.defendNow} className="threat-chip" onClick={() => openApp('monitor')} type="button">{uiCopy.desktop.wiperLive} {Math.ceil(state.intrusion.secondsRemaining)}s</button>}<span className="online-dot" />{uiCopy.desktop.local}<span className="wall-clock">{clock}</span></div></header>
         <div aria-label={uiCopy.accessibility.desktopApplications} className="desktop-icons">
-          {desktopApps.map((app) => <button className="desktop-icon" key={app} onClick={() => openApp(app)} type="button"><AppIcon app={app} size={32} /><span>{appNames[app]}</span></button>)}
+          {desktopApps.map((app) => (
+            <button aria-label={app === attentionApp ? `${appNames[app]} / ${uiCopy.desktop.suggestedApp}` : undefined} className={app === attentionApp ? 'desktop-icon attention' : 'desktop-icon'} key={app} onClick={() => openApp(app)} type="button">
+              {app === attentionApp && <span aria-hidden="true" className="attention-dot" />}
+              <AppIcon app={app} size={32} /><span>{appNames[app]}</span>
+            </button>
+          ))}
         </div>
         <div className="desktop-watermark"><span>{uiCopy.boot.title}</span><small>{uiCopy.desktop.watermark}</small></div>
         <CaseStatus state={state} openApp={openApp} />

@@ -130,6 +130,7 @@ test('shows case guidance and keeps settings out of the taskbar tray', async ({ 
   const caseStatus = page.getByRole('complementary', { name: 'CASE STATUS' });
   await expect(caseStatus).toContainText('Recover the shift handoff');
   await expect(caseStatus.getByRole('progressbar')).toHaveAttribute('max', '8');
+  await expect(page.locator('.desktop-icon.attention')).toHaveAttribute('aria-label', /Suggested next app/);
   await caseStatus.getByRole('button', { name: 'OPEN FIRST LEAD' }).click();
   const recycle = page.getByRole('region', { name: 'Recycle Bin window' });
   await expect(recycle.locator('.path-label')).toHaveText('/.recycle-bin');

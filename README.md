@@ -25,6 +25,7 @@ You are the contractor auditing the recovery from Dr. Elena Vance's account. Col
 - **Vault and intrusion** - decrypting the XOR manifest starts a 120-second wipe countdown. Block the C2 route from the manifest, throttle the wiper once for +30 seconds, and terminate the active PID before mounting and submitting. The watchdog respawns the wiper until the route is blocked, and the press node (a separate address in the manifest) stays sealed until the manifest is decrypted. Pre-blocking before the wiper is live is refused, so the defense cannot be skipped.
 - **Persistence** - progress saves automatically; Settings can reset the investigation with a two-click confirm.
 - **Onboarding** - `CASE #000: AEGIS CALIBRATION SANDBOX` is a 10-minute guided tutorial that teaches every tool without blocking controls. The Field Manual has a `00. Start Here` section and a `05. Tips & Glossary` for non-programmers.
+- **Guidance and emphasis** - the desktop icon for the suggested next app carries an amber marker, the case panel promotes the one action that matters now (defend, submit, or link entries), a live wiper chip stays in the topbar while the countdown runs, filled timeline slots are marked, pinned evidence already in a slot is outlined, and TaskMonitor spotlights the next defense button.
 - **Accessibility** - mute, pause (`P` / `Esc`), CRT scanline and high-contrast toggles, large text, keyboard `F1` manual, and an audio clue that stays solvable while muted.
 
 ## Tech

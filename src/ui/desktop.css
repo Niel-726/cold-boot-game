@@ -107,6 +107,18 @@ button:disabled { cursor: not-allowed; opacity: .45; }
 }
 .online-dot, .status-light { width: 7px; height: 7px; border-radius: 50%; display: inline-block; background: var(--green); box-shadow: 0 0 10px var(--green); }
 .wall-clock { padding-left: 12px; color: var(--green); }
+.threat-chip {
+  padding: 3px 8px;
+  border: 1px solid #9c4c43;
+  background: #3a211d;
+  color: #ffd2ca;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  animation: threat-pulse 1.2s ease-in-out infinite;
+}
+.threat-chip:hover, .threat-chip:focus-visible { background: #4d2823; border-color: var(--red); }
+@keyframes threat-pulse { 50% { box-shadow: 0 0 0 1px rgba(239,119,113,.7), 0 0 14px rgba(239,119,113,.4); } }
 
 .desktop-icons {
   position: absolute;
@@ -118,6 +130,7 @@ button:disabled { cursor: not-allowed; opacity: .45; }
   gap: 12px;
 }
 .desktop-icon {
+  position: relative;
   min-height: 68px;
   display: grid;
   justify-items: center;
@@ -131,6 +144,8 @@ button:disabled { cursor: not-allowed; opacity: .45; }
   font-size: 10px;
 }
 .desktop-icon:hover, .desktop-icon:focus-visible { border-color: var(--line); background: rgba(21,46,32,.8); }
+.desktop-icon.attention { border-color: rgba(228,184,94,.65); background: rgba(44,39,20,.55); }
+.attention-dot { position: absolute; top: 7px; right: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 9px var(--amber); }
 .app-icon { color: var(--green); flex: 0 0 auto; }
 .desktop-watermark {
   position: absolute;
@@ -245,7 +260,9 @@ button:disabled { cursor: not-allowed; opacity: .45; }
 }
 .button:hover { border-color: var(--green); background: #253d2e; }
 .button-primary { border-color: var(--green); background: #21432d; color: #e6ffec; }
+.button-primary.ready { box-shadow: 0 0 0 1px rgba(141,232,168,.55), 0 0 16px rgba(141,232,168,.28); }
 .button-danger { border-color: #9c4c43; background: #3a211d; color: #ffd2ca; }
+.button-danger.ready { box-shadow: 0 0 0 1px rgba(239,119,113,.55), 0 0 16px rgba(239,119,113,.28); }
 .button-muted { opacity: .65; }
 .button-row { flex-wrap: wrap; margin: 8px 0; }
 .toolbar { min-height: 38px; justify-content: space-between; flex-wrap: wrap; padding: 5px 0; border-bottom: 1px solid rgba(81,112,92,.5); }
@@ -415,6 +432,11 @@ th { color: var(--amber); }
   font-size: 10px;
 }
 .case-status-panel > .eyebrow { margin: 0 0 7px; }
+.case-action { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 10px; padding: 7px 9px; border-left: 3px solid var(--amber); background: rgba(119,87,26,.16); color: #e6ca8c; font-size: 10px; }
+.case-action .button { padding: 5px 8px; font-size: 9px; }
+.case-action-danger { border-left-color: var(--red); background: rgba(119,38,32,.25); color: #ffd2ca; }
+.case-action-ready { border-left-color: var(--green); background: rgba(33,67,45,.32); color: #d8ffe2; }
+.case-action-hint { display: block; }
 .case-status-summary, .case-status-lead { color: #c7ddcd; line-height: 1.55; }
 .case-status-panel h2 { margin: 4px 0 8px; color: var(--green); font-size: 13px; line-height: 1.4; }
 .case-status-panel progress { width: 100%; height: 7px; accent-color: var(--green); }
@@ -440,11 +462,11 @@ th { color: var(--amber); }
 .evidence-board h3, .verdict-board h3 { margin-top: 0; color: var(--green); }
 .pinned-list { display: flex; flex-wrap: wrap; gap: 5px; }
 .evidence-chip { padding: 6px; border: 1px dashed #5e8569; background: #17271c; color: #cae0d0; cursor: grab; font-size: 9px; }
+.evidence-chip.used { border-style: solid; border-color: var(--amber); color: #ffe1a6; }
 .notes-label textarea { min-height: 115px; resize: vertical; }
 .verdict-slot { position: relative; display: grid; grid-template-columns: minmax(130px,.7fr) minmax(140px,1.2fr) 42px; gap: 7px; align-items: center; padding: 7px 0; border-bottom: 1px solid #2a4332; }
-.verdict-slot.valid { border-left: 2px solid var(--green); padding-left: 5px; }
-.verdict-slot.invalid { border-left: 2px solid var(--red); padding-left: 5px; }
-.verdict-slot.invalid .slot-status { color: var(--red); }
+.verdict-slot.filled { border-left: 2px solid var(--amber); padding-left: 5px; }
+.verdict-slot .slot-status { color: var(--amber); font-size: 8px; letter-spacing: .08em; }
 .verdict-slot label { color: #d2e7d8; font-size: 10px; }
 .verdict-slot small { display: block; color: var(--muted); font-size: 9px; margin-top: 3px; }
 .verdict-slot select { min-width: 0; font-size: 9px; }
